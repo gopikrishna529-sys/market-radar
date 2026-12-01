@@ -7,8 +7,10 @@ legacy: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_mar
   legacy: 50,000 rows
   legacy: 100,000 rows
   legacy: 150,000 rows
+  CFTC request failed (HTTPSConnectionPool(host='publicreporting.cftc.gov', port=443): Read timed out. (read timeout=180)) - retrying
   legacy: 177,974 rows
 tff: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'dealer_long': 'dealer_positions_long_all', 'dealer_short': 'dealer_positions_short_all', 'am_long': 'asset_mgr_positions_long', 'am_short': 'asset_mgr_positions_short', 'lev_long': 'lev_money_positions_long', 'lev_short': 'lev_money_positions_short'}
   tff: 19,462 rows
 prices: 43/43 tickers (all ok)
 wrote 261 week files, 358 market files
+COT e-mail sent to gopikrishna529@gmail.com: COT 24-Nov-26: buy NG, 6M, LE · sell ZB, 6J, 6S, 6C · 11 on watch
