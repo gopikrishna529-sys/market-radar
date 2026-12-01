@@ -1,6 +1,6 @@
 {
   "tickers_updated": "2026-11-27",
-  "splits_updated": "2026-11-27",
+  "splits_updated": "2026-12-01",
   "splits_from": "2024-11-01",
   "ticker_types": [
     "CS",
@@ -10,5 +10,5 @@
     "ETS",
     "ETN"
   ],
-  "profiles_updated": "2026-11-28"
+  "profiles_updated": "2026-12-01"
 }
