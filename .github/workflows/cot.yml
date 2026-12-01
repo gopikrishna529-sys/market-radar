@@ -1,0 +1,83 @@
+name: Weekly COT report
+
+# The CFTC publishes the Commitments of Traders report at 3:30 pm New York time:
+#   now:        Friday (positions as of Tuesday); a federal holiday on Wed/Thu/Fri moves it to Monday (or Tuesday)
+#   announced:  twice a week "by the end of 2026" - Wednesday (Monday positions) and Friday (Wednesday positions)
+# Every run below first checks the CFTC for a NEW report date and stops if there isn't one,
+# so the extra runs only matter in holiday weeks or once the twice-weekly schedule starts.
+#   21:15 UTC = 4:15 pm New York in winter, 5:15 pm in summer  (Melbourne: next morning ~7-8 am)
+on:
+  schedule:
+    - cron: "15 21 * * 5"     # Friday release
+    - cron: "15 21 * * 3"     # Wednesday release (twice-weekly schedule)
+    - cron: "15 21 * * 1,2"   # Monday / Tuesday: holiday-delayed releases
+    - cron: "0 14 * * 6"      # Saturday catch-up
+  push:
+    branches: [main]
+    paths: ["cot/**", ".github/workflows/cot.yml"]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and e-mail the latest report again even if it was already sent"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write          # to start the website rebuild (Daily stock scan, "site" mode) after a new report
+
+concurrency:
+  group: cot
+  cancel-in-progress: false
+
+jobs:
+  cot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        timeout-minutes: 10
+        run: |
+          for i in 1 2 3; do
+            timeout 240 python -m pip install --disable-pip-version-check -q -r cot/requirements.txt && break
+            echo "install attempt $i failed - retrying"
+          done
+
+      - name: Build COT data and e-mail the report
+        id: build
+        env:
+          PYTHONUNBUFFERED: "1"
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          mkdir -p data/cot
+          set -o pipefail
+          python -m cot.build ${{ inputs.force && '--force' || '' }} 2>&1 | tee data/cot/last_run.log
+          if [ -n "$(git status --porcelain data/cot/index.json)" ]; then echo "new=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Save COT data to the repository
+        if: always()
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "scanner-bot@users.noreply.github.com"
+          git add -A data/cot
+          git diff --cached --quiet && exit 0
+          git commit -m "COT $(TZ=America/New_York date +%d-%b-%y)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && break
+            echo "push failed, retrying in 15s"; sleep 15
+          done
+
+      - name: Rebuild the website with the new COT data
+        if: steps.build.outputs.new == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily-scan.yml --ref main -f mode=site

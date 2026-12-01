@@ -213,6 +213,7 @@ tbody tr:hover td{background:#1a2533}
     <a href="#chart" data-r="chart">Chart</a>
     <a href="#zacks" data-r="zacks">Zacks</a>
     <a href="#etfs" data-r="etfs">ETFs</a>
+    <a href="#cot" data-r="cot" title="Commitments of Traders – futures positioning, Larry Williams style">COT</a>
     <a href="#watchlist" data-r="watchlist">Watchlist</a>
     <span class="navmore"><a href="javascript:void 0" id="morebtn">More ▾</a><span class="moremenu" id="moremenu">
       <a href="#sectors" data-r="sectors">Sectors</a>
@@ -227,6 +228,7 @@ tbody tr:hover td{background:#1a2533}
 <div id="mbanner"></div>
 <main id="main"><div class="loading">Loading…</div></main>
 
+<script src="cot_view.js"></script>
 <script>
 const EMA = __EMA__;
 const SECTOR_ETFS = __SECTORS__, INDUSTRY_ETFS = __INDUSTRIES__;
@@ -1648,7 +1650,7 @@ async function route(){
   if(PF.eq&&r!=="backtest"){ PF.eq.destroy(); PF.eq=null; }
   try{
     if(r==="scanner") await viewScanner(); else if(r==="chart") await viewChart(arg&&decodeURIComponent(arg),arg2);
-    else if(r==="watchlist") await viewWatchlist(); else if(r==="download") await viewDownload(); else if(r==="sectors") await viewSectors(arg==="group"?decodeURIComponent(arg2||""):""); else if(r==="rotation") await viewRotation(); else if(r==="zacks") await viewZacks(); else if(r==="etfs") await viewETFs(arg); else if(r==="ai") await viewAI(arg); else if(r==="backtest") await viewPortfolio(); else await viewZPortfolio();
+    else if(r==="watchlist") await viewWatchlist(); else if(r==="download") await viewDownload(); else if(r==="sectors") await viewSectors(arg==="group"?decodeURIComponent(arg2||""):""); else if(r==="rotation") await viewRotation(); else if(r==="zacks") await viewZacks(); else if(r==="etfs") await viewETFs(arg); else if(r==="ai") await viewAI(arg); else if(r==="cot") await viewCOT(arg,arg2); else if(r==="backtest") await viewPortfolio(); else await viewZPortfolio();
   }catch(e){ console.error(e); $("#main").innerHTML=`<div class="empty">Could not load this page (${esc(e.message)}).</div>`; }
 }
 window.addEventListener("hashchange",route);

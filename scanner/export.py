@@ -171,6 +171,17 @@ def build_site(w, ind):
             "rows": zr}, separators=(",", ":")))
         print(f"zacks: {len(zr)} stocks in the {z['date']} screen, {len(z['new'])} new")
 
+    try:                                                    # COT tab (built weekly by cot/build.py)
+        cot = ROOT / "data" / "cot"
+        if (cot / "index.json").exists():
+            (data / "cot").mkdir(exist_ok=True)
+            shutil.copy(cot / "index.json", data / "cot" / "index.json")
+            for sub in ("weeks", "markets"):
+                if (cot / sub).exists():
+                    shutil.copytree(cot / sub, data / "cot" / sub, dirs_exist_ok=True)
+        shutil.copy(Path(__file__).resolve().parent / "cot_view.js", SITE / "cot_view.js")
+    except Exception as e:
+        print(f"COT tab: skipped ({e})")
     html = TEMPLATE.read_text().replace("__TITLE__", CONFIG["report"]["site_title"])
     html = html.replace("__EMA__", jsonsafe.dumps(CONFIG["ema"]))
     html = html.replace("__SECTORS__", jsonsafe.dumps(CONFIG.get("sectors") or {}))
