@@ -8,8 +8,8 @@ const cotStatus = s => s == null ? null : s === "W" ? "Waiting for price" : s ==
   : s[0] === "T" ? `Triggered ${s.slice(1)} wk${s.slice(1) === "1" ? "" : "s"} ago` : s;
 const cotBias = s => s >= 5 ? "Strong bullish" : s >= 3 ? "Bullish" : s >= 1 ? "Leaning bullish" : s <= -5 ? "Strong bearish" : s <= -3 ? "Bearish" : s <= -1 ? "Leaning bearish" : "Neutral";
 const cotCol = s => s >= 3 ? "var(--up)" : s >= 1 ? "#7fcfc6" : s <= -3 ? "var(--down)" : s <= -1 ? "#f19b99" : "var(--muted)";
-const cotIdx = v => v == null ? '<span class="muted">–</span>'
-  : `<span style="color:${v >= COT_HI ? "var(--up)" : v <= COT_LO ? "var(--down)" : "var(--text)"};font-weight:${v >= COT_HI || v <= COT_LO ? 700 : 400}">${Math.round(v)}</span>`;
+const cotIdx = (v, rev) => v == null ? '<span class="muted">–</span>'
+  : `<span style="color:${(rev ? v <= COT_LO : v >= COT_HI) ? "var(--up)" : (rev ? v >= COT_HI : v <= COT_LO) ? "var(--down)" : "var(--text)"};font-weight:${v >= COT_HI || v <= COT_LO ? 700 : 400}">${Math.round(v)}</span>`;
 const cotPill = r => `<span class="pill" style="background:${cotCol(r.score)}22;color:${cotCol(r.score)}" data-tip="${esc(cotWhy(r).join("<br>") || "No points either way")}">${cotBias(r.score)} ${r.score > 0 ? "+" : ""}${r.score}</span>`;
 const cotK = v => v == null ? "–" : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(1) + "k" : Math.round(v).toLocaleString();
 const cotTrig = st => (st || "").startsWith("Triggered");
@@ -51,12 +51,54 @@ function cotSays(r, m){
   }
   return t;
 }
+/* "Natural Gas (NG · NYMEX)" - symbol links to TradingView; the exchange is shown only when it isn't CME */
+function cotLabel(m, opt = {}){
+  const ex = m.ex && m.ex !== "CME" ? m.ex : "";
+  const tag = m.sym ? (m.tv ? `<a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(m.tv)}" target="_blank" rel="noopener" class="cotsym" data-tip="Open ${esc(m.tv)} on TradingView (type ${esc(m.sym)}1! in TradingView)" onclick="event.stopPropagation()">${esc(m.sym)}</a>` : esc(m.sym)) + (ex ? " · " + esc(ex) : "")
+                    : ex ? esc(ex) : "";
+  return `${opt.bold === false ? esc(m.name) : `<b>${esc(m.name)}</b>`}${tag ? ` <span class="muted" style="font-weight:400">(${tag})</span>` : ""}`;
+}
+const cotLabelTxt = m => m.name + (m.sym ? ` (${m.sym}${m.ex && m.ex !== "CME" ? " · " + m.ex : ""})` : m.ex && m.ex !== "CME" ? ` (${m.ex})` : "");
+const cotTrigAgo = st => !st || !st.startsWith("Triggered") ? null : st === "Triggered this week" ? 0 : +st.split(" ")[1];
+/* the plain-English action for a setup */
+function cotAction(r){
+  if(!r.setup) return null;
+  const L = r.setup === "LONG", ago = cotTrigAgo(r.status), strong = Math.abs(r.score) >= 3;
+  if(r.status === "No price data") return { k: "nopx", tag: "No price data", txt: "No price feed for this market – check the chart yourself." };
+  const e = r.m ? cotEdge(r.m, L ? "long" : "short") : null;
+  if(e && e.d <= -5 && e.n >= 10) return { k: "weak", tag: "Weak history",
+    txt: `${ago != null ? "Price confirmed, but in" : "In"} this market these signals were right only ${e.win}% of the time vs ${e.base}% for a normal week – skip.` };
+  if(ago != null && ago <= 2 && strong) return { k: "take", tag: `${L ? "Buy" : "Sell"} candidate`,
+    txt: `Price confirmed ${ago === 0 ? "this week" : ago === 1 ? "last week" : "2 weeks ago"}. ${L ? "Stop under the recent swing low." : "Stop above the recent swing high."}` };
+  if(ago != null && ago <= 2) return { k: "weak", tag: "Mild", txt: "Price confirmed, but the bias is only mild – lower conviction." };
+  if(ago != null) return { k: "late", tag: "Late", txt: `Confirmed ${ago} weeks ago – already moving. Wait for a pullback or the next signal.` };
+  return { k: "watch", tag: "Watch", txt: r.lvl != null ? `${L ? "Buy" : "Sell"} only on a weekly close ${L ? "above" : "below"} ${fmtPx(r.lvl)}.` : "Wait for price to turn." };
+}
+const COT_ACT_STYLE = { take: "background:#f5c54233;color:var(--gold)", watch: "background:#4c9ffe22;color:var(--accent)", late: "background:#8794a322;color:var(--muted)",
+  weak: "background:#8794a322;color:var(--muted)", nopx: "background:#8794a322;color:var(--muted)" };
+const cotActPill = a => a ? `<span class="pill" style="${COT_ACT_STYLE[a.k]}">${esc(a.tag)}</span>` : "";
+/* how this market's own past signals did 8 weeks later vs a normal week */
+function cotEdge(m, side){
+  const st = (m && m.stats) || {}, t = st[side + "_trig"] || {}, s = st[side + "_setup"] || {}, b = (st.base || {}).up8;
+  if(b == null || (!t.n8 && !s.n8)) return null;
+  const base = side === "long" ? b : 100 - b, x = t.n8 ? t : s;
+  return { win: Math.round(x.win8), base: Math.round(base), d: Math.round(x.win8 - base), n: x.n8, kind: t.n8 ? "triggered" : "setup", t, s };
+}
 function cotHist(m, side){
-  const st = (m && m.stats) || {}, s = st[side + "_setup"] || {}, t = st[side + "_trig"] || {}, b = (st.base || {}).up8;
-  if(!s.n && !t.n) return '<span class="muted">–</span>';
-  const base = b == null ? null : side === "long" ? b : 100 - b;
-  const one = (x, l) => x.n8 ? `${l} <b class="${x.win8 >= (base ?? 50) + 5 ? "up" : x.win8 <= (base ?? 50) - 5 ? "down" : ""}">${Math.round(x.win8)}%</b> <span class="muted">(n=${x.n8})</span>` : "";
-  return `<span data-tip="${esc(`How this market's own past ${side} signals did 8 weeks later, since 2006.<br>Setups: ${s.n8 ? Math.round(s.win8) + "% won, avg " + pct(s.avg8, 1) + ", n=" + s.n8 : "–"}<br>Triggered: ${t.n8 ? Math.round(t.win8) + "% won, avg " + pct(t.avg8, 1) + ", n=" + t.n8 : "–"}<br>Any week: ${base == null ? "–" : Math.round(base) + "%"} went ${side === "long" ? "up" : "down"}`)}">${[one(t, "Trig"), one(s, "Setup")].filter(Boolean).join(" · ")}${base != null ? ` <span class="muted">· any wk ${Math.round(base)}%</span>` : ""}</span>`;
+  const e = cotEdge(m, side); if(!e) return '<span class="muted">–</span>';
+  const c = e.d >= 5 ? "up" : e.d <= -5 ? "down" : "muted";
+  const tip = `How this market's past ${side} signals did 8 weeks later (since 2006):<br>Triggered: ${e.t.n8 ? Math.round(e.t.win8) + "% right, avg " + pct(e.t.avg8, 1) + ", " + e.t.n8 + " signals" : "–"}<br>Setup only: ${e.s.n8 ? Math.round(e.s.win8) + "% right, avg " + pct(e.s.avg8, 1) + ", " + e.s.n8 + " signals" : "–"}<br>A normal week: ${e.base}%<br><b>Edge = the difference.</b> Under ~15 signals it's unreliable.`;
+  return `<span data-tip="${esc(tip)}"><b class="${c}">${e.d > 0 ? "+" : ""}${e.d} pts</b> <span class="muted">(${e.win}% vs ${e.base}%)</span></span>`;
+}
+/* one line for NQ / ES: what COT says and whether it matters */
+function cotEqLine(r){
+  if(!r) return "";
+  const m = r.m, a = cotAction(r), e = cotEdge(m, r.score >= 0 ? "long" : "short");
+  let t = `${cotLabel(m)}: <span style="color:${cotCol(r.score)}">${cotBias(r.score)} (${r.score > 0 ? "+" : ""}${r.score})</span>`;
+  t += a ? ` · ${r.setup === "LONG" ? "bullish" : "bearish"} setup – ${esc(a.txt)}` : " · no COT setup";
+  if(r.lev26 != null && (r.lev26 >= COT_HI || r.lev26 <= COT_LO)) t += ` · hedge funds crowded ${r.lev26 >= COT_HI ? "long (flush risk)" : "short (squeeze fuel)"}`;
+  if(e && Math.abs(e.d) < 5) t += ` · <span class="muted">COT has had no real edge here (${e.win}% vs ${e.base}% normal)</span>`;
+  return t;
 }
 
 async function viewCOT(date, sel){
@@ -68,90 +110,104 @@ async function viewCOT(date, sel){
   if(!date || !idx.dates.includes(date)) date = idx.latest;
   const wk = await J(`data/cot/weeks/${date}.json`);
   const MK = Object.fromEntries(idx.markets.map(m => [m.id, m]));
-  const rows = wk.rows.map(a => { const o = {}; wk.cols.forEach((c, i) => { if(a[i] != null) o[c] = a[i]; }); o.status = cotStatus(o.status); o.score = o.score || 0; o.m = MK[o.id] || {name: o.id, group: "Other"}; return o; });
+  const rows = wk.rows.map(a => { const o = {}; wk.cols.forEach((c, i) => { if(a[i] != null) o[c] = a[i]; }); o.status = cotStatus(o.status); o.score = o.score || 0; o.m = MK[o.id] || {name: o.id, group: "Other"}; o.act = cotAction(o); return o; });
   COT.sel = sel || null;
   const s = wk.summary || {}, latest = date === idx.latest;
   const nxt = (idx.next || []).find(x => x.asof > idx.latest);
-  const order = r => [cotTrig(r.status) ? 0 : 1, r.m.major ? 0 : 1, -Math.abs(r.score)];
-  const cmp = (a, b) => { const x = order(a), y = order(b); for(let i = 0; i < 3; i++) if(x[i] !== y[i]) return x[i] - y[i]; return 0; };
+  const RANK = { take: 0, watch: 1, weak: 2, late: 3, nopx: 4 };
+  const cmp = (a, b) => (RANK[a.act?.k] ?? 9) - (RANK[b.act?.k] ?? 9) || (b.m.major ? 1 : 0) - (a.m.major ? 1 : 0) || Math.abs(b.score) - Math.abs(a.score);
   const show = r => !COT.major || r.m.major;
   const L = rows.filter(r => r.setup === "LONG" && show(r)).sort(cmp), S = rows.filter(r => r.setup === "SHORT" && show(r)).sort(cmp);
   const groups = [...new Set(idx.markets.map(m => m.group))].sort();
-  const li = (a, f = x => esc(x), max = 15) => a && a.length ? a.slice(0, max).map(f).join(", ") + (a.length > max ? ` <span class="muted">+${a.length - max} more</span>` : "") : '<span class="muted">none</span>';
+  const li = (a, f = x => esc(x), max = 12) => a && a.length ? a.slice(0, max).map(f).join(", ") + (a.length > max ? ` <span class="muted">+${a.length - max} more</span>` : "") : '<span class="muted">none</span>';
   const pool = (idx.pooled || {})["All majors"] || {}, base8 = (idx.pooled || {})._base_up8;
+  // the three-line "what to do" box (major markets only)
+  const maj = rows.filter(r => r.m.major && r.act);
+  const chip = r => `<span class="chip" data-cot="${r.id}" data-tip="${esc(cotSays(r, r.m))}">${cotLabel(r.m)} <span style="color:${cotCol(r.score)}">${r.score > 0 ? "+" : ""}${r.score}</span></span>`;
+  const watchChip = r => `<span class="chip" data-cot="${r.id}" data-tip="${esc(cotSays(r, r.m))}">${cotLabel(r.m)} <span class="muted">${r.setup === "LONG" ? "buy above" : "sell below"}</span> <b>${fmtPx(r.lvl)}</b></span>`;
+  const takeL = maj.filter(r => r.act.k === "take" && r.setup === "LONG").sort(cmp), takeS = maj.filter(r => r.act.k === "take" && r.setup === "SHORT").sort(cmp);
+  const watch = maj.filter(r => r.act.k === "watch" && r.lvl != null && Math.abs(r.score) >= 3).sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
+  const nq = rows.find(r => r.m.sym === "NQ"), es = rows.find(r => r.m.sym === "ES");
 
-  const setupTable = (list, side) => list.length ? `<div class="tbl-wrap"><table class="cot-set"><thead><tr><th>Market</th><th>Bias</th><th class="r" data-tip="Commercials' COT Index: 26 weeks / 3 years">Comm. 26w / 3y</th><th class="r" data-tip="Large speculators (funds) / small speculators (public), 26-week COT Index – read in reverse">Funds / public</th><th>Status</th><th>History (8 wks)</th></tr></thead><tbody>
-    ${list.map(r => `<tr data-cot="${r.id}" class="${COT.sel === r.id ? "sel" : ""}" style="cursor:pointer"><td><b>${esc(r.m.name)}</b>${r.fresh ? ' <span class="pill" style="background:#4c9ffe22;color:var(--accent)">NEW</span>' : ""}${r.one ? ' <span class="pill" style="background:#f5c54222;color:var(--gold)" data-tip="Commercials at an extreme with funds and the public both at the opposite extreme">ONE-SIDED</span>' : ""}<div class="muted" style="font-size:11.5px">${esc(r.m.group)}${r.m.major ? "" : " · " + esc(r.m.exch || "")}${r.wk != null ? ` · week <span class="${cls(r.wk)}">${pct(r.wk, 1)}</span>` : ""}</div></td>
-      <td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)} / ${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.s26)} / ${cotIdx(r.n26)}</td>
-      <td>${cotTrig(r.status) ? `<span class="pill" style="background:#f5c54233;color:var(--gold)">${esc(r.status)}</span>` : r.status === "Waiting for price" && r.lvl != null ? `<span class="muted">Waiting – weekly close ${side === "long" ? "above" : "below"}</span> <b>${fmtPx(r.lvl)}</b>` : `<span class="muted">${esc(r.status || "")}</span>`}</td>
-      <td style="font-size:12.5px">${cotHist(r.m, side)}</td></tr>
-      <tr data-cot="${r.id}" style="cursor:pointer"><td colspan="6" class="note" style="white-space:normal;padding-top:0;border-bottom:1px solid var(--line)">💬 ${esc(cotSays(r, r.m))}</td></tr>`).join("")}</tbody></table></div>`
+  const setupTable = (list, side) => list.length ? `<div class="tbl-wrap"><table><thead><tr><th>Market</th><th>Action</th><th>Bias</th>
+      <th class="r" data-tip="Commercials (producers, hedgers – the 'smart money'): where their net position sits vs the last 26 weeks · 3 years, 0–100.<br><b>80+ = bullish</b>, 20 or less = bearish.">Hedgers 26w · 3y</th>
+      <th class="r" data-tip="Large speculators (funds) · small speculators (public) on the same 0–100 scale, read the other way round.<br><b>20 or less = crowd heavily short = bullish</b>; 80+ = crowd heavily long = bearish.">Crowd: funds · public</th>
+      <th data-tip="How this market's past ${side} signals did 8 weeks later vs a normal week">Edge (history)</th></tr></thead><tbody>
+    ${list.map(r => `<tr data-cot="${r.id}" class="${COT.sel === r.id ? "sel" : ""}" style="cursor:pointer">
+      <td>${cotLabel(r.m)}${r.one ? ' <span class="pill" style="background:#f5c54222;color:var(--gold)" data-tip="Hedgers at an extreme while funds AND the public are at the opposite extreme – the strongest version">ONE-SIDED</span>' : ""}${r.fresh ? ' <span class="pill" style="background:#4c9ffe22;color:var(--accent)">NEW</span>' : ""}
+        <div class="muted" style="font-size:11.5px">${esc(r.m.group)}${r.wk != null ? ` · this week <span class="${cls(r.wk)}">${pct(r.wk, 1)}</span>` : ""}</div></td>
+      <td style="white-space:normal;min-width:230px">${cotActPill(r.act)} <span style="font-size:12.5px">${esc(r.act ? r.act.txt : "")}</span></td>
+      <td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)} · ${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.s26, 1)} · ${cotIdx(r.n26, 1)}</td>
+      <td style="font-size:12.5px">${cotHist(r.m, side)}</td></tr>`).join("")}</tbody></table></div>`
     : `<div class="empty" style="padding:18px 0">No ${side === "long" ? "bullish" : "bearish"} setups${COT.major ? " in the major markets" : ""} this week.</div>`;
 
   const eq = rows.filter(r => r.m.group === "Equities" && r.m.major);
   main.innerHTML = `
+  <style>.cotsym{color:var(--accent);font-weight:650}.cotdo>div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.cotdo>div:last-child{border:0}
+   .cotdo .lab{min-width:150px;font-weight:650}.cotdo .chip{cursor:pointer}.cotkey{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:-4px 0 10px}.cotkey b{color:var(--text)}</style>
   <div class="row" style="margin-bottom:14px;gap:14px">
     <h2>COT · Commitments of Traders</h2>
     ${dateBtn("cotd", date, idx.latest)}
-    <span class="muted">Positions as of <b style="color:var(--text)">${cotDay(date)} ${fd(date)}</b>${wk.midweek ? " (mid-week report)" : ""} · released by the CFTC ${cotDay(wk.release)} ${fd(wk.release)} 3:30 pm New York${wk.release_note ? ` <span class="gold">(${esc(wk.release_note)})</span>` : ""}</span>
+    <span class="muted">Positions as of <b style="color:var(--text)">${cotDay(date)} ${fd(date)}</b>${wk.midweek ? " (mid-week report)" : ""} · released ${cotDay(wk.release)} ${fd(wk.release)}${wk.release_note ? ` <span class="gold">(${esc(wk.release_note)})</span>` : ""}
+      · next: ${nxt ? `<b style="color:var(--text)">${cotDay(nxt.release)} ${fd(nxt.release)}</b>${nxt.note ? ` <span class="gold">(${esc(nxt.note)})</span>` : ""}` : "–"}</span>
     ${!latest ? `<button id="cotlatest">Latest ▸</button>` : ""}
     <span style="margin-left:auto" class="seg" id="cotmaj"><button data-v="1" class="${COT.major ? "on" : ""}">Major markets</button><button data-v="0" class="${COT.major ? "" : "on"}">All ${idx.markets.length} markets</button></span>
   </div>
-  <div class="kpis">
-    <div class="kpi"><div class="l">Bullish setups</div><div class="v up">${COT.major ? s.long_major : s.long}</div><div class="s">${s.long_trig} triggered (all markets)</div></div>
-    <div class="kpi"><div class="l">Bearish setups</div><div class="v down">${COT.major ? s.short_major : s.short}</div><div class="s">${s.short_trig} triggered (all markets)</div></div>
-    <div class="kpi"><div class="l">One-sided (all markets)</div><div class="v gold">${(s.one_sided || []).length}</div><div class="s">commercials vs everyone else</div></div>
-    <div class="kpi"><div class="l">Majors bullish / bearish</div><div class="v"><span class="up">${s.bull_major}</span> / <span class="down">${s.bear_major}</span></div><div class="s">bias score ±3 or more, of ${s.n_major}</div></div>
-    <div class="kpi"><div class="l">Next report</div><div class="v" style="font-size:17px">${nxt ? cotDay(nxt.release) + " " + fd(nxt.release) : "–"}</div><div class="s">${nxt ? `positions as of ${fd(nxt.asof)}${nxt.note ? " · " + esc(nxt.note) : ""}` : ""}${idx.twice_weekly ? " · twice-weekly schedule" : ""}</div></div>
-  </div>
   <div id="cotdet"></div>
-  <div class="card"><h3>The week in brief <small>${fd(date)}</small></h3>
-    <ul class="note" style="margin:0;padding-left:18px;font-size:13.5px;color:var(--text);line-height:1.75">
-      <li><b class="up">${s.long}</b> markets have a bullish COT setup (${s.long_major} majors) and <b class="down">${s.short}</b> a bearish one (${s.short_major} majors). Price has confirmed on <b>${s.long_trig}</b> long and <b>${s.short_trig}</b> short setups.</li>
-      <li>New this week – longs: ${li(s.new_long)}; shorts: ${li(s.new_short)}.</li>
-      <li>One-sided (commercials at an extreme, funds and the public on the other side): ${li(s.one_sided)}.</li>
-      <li class="muted" style="list-style:none;margin-left:-18px;font-size:12px">Counts and lists here leave out electricity and environmental-credit contracts (they're still in the All markets table). Majors are listed first.</li>
-      <li>Commercials bought the most (% of open interest): ${li(s.comm_buy, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}. Sold the most: ${li(s.comm_sell, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
-      <li>Biggest price moves this week (majors): ${li(s.up, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}; ${li(s.down, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
-    </ul></div>
-  <div>
-    <div class="card"><h3><span class="up">▲ Bullish setups</span> <small>commercials' COT Index ≥ ${COT_HI} · click a market for its chart</small></h3>${setupTable(L, "long")}</div>
-    <div class="card"><h3><span class="down">▼ Bearish setups</span> <small>commercials' COT Index ≤ ${COT_LO}</small></h3>${setupTable(S, "short")}</div>
+  <div class="card"><h3>What to do this week <small>major futures · click a market for its chart · symbols open TradingView</small></h3>
+    <div class="cotdo">
+      <div><span class="lab up">▲ Buy candidates</span>${takeL.length ? takeL.map(chip).join(" ") : '<span class="muted">none – no bullish setup has been confirmed by price in the last 2 weeks</span>'}</div>
+      <div><span class="lab down">▼ Sell candidates</span>${takeS.length ? takeS.map(chip).join(" ") : '<span class="muted">none – no bearish setup has been confirmed by price in the last 2 weeks</span>'}</div>
+      <div><span class="lab" style="color:var(--accent)">👀 Watchlist</span>${watch.length ? watch.slice(0, 10).map(watchChip).join(" ") + (watch.length > 10 ? ` <span class="muted">+${watch.length - 10} more below</span>` : "") : '<span class="muted">none</span>'}</div>
+      <div><span class="lab">NQ / ES</span><span>${cotEqLine(nq)}<br>${cotEqLine(es)}</span></div>
+    </div>
+    <p class="note" style="margin:8px 0 0"><b>Candidate</b> = hedgers at an extreme (bias ±3 or more) <i>and</i> price confirmed in the last 2 weeks <i>and</i> this market's past signals haven't done worse than a normal week – still needs your own chart check and a stop. <b>Watchlist</b> = the setup is there but price hasn't turned; it becomes a candidate on a weekly close past the level shown.</p>
+    <details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:12.5px">More detail for this week</summary>
+      <ul class="note" style="margin:8px 0 0;padding-left:18px;line-height:1.7">
+        <li>Setups in all markets: <b class="up">${s.long}</b> bullish, <b class="down">${s.short}</b> bearish (majors: ${s.long_major} / ${s.short_major}). Price confirmed this week on ${s.long_trig} long and ${s.short_trig} short setups.</li>
+        <li>One-sided (hedgers vs everyone else): ${li(s.one_sided)}.</li>
+        <li>New this week – bullish: ${li(s.new_long)}; bearish: ${li(s.new_short)}.</li>
+        <li>Biggest price moves (majors): ${li(s.up, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}; ${li(s.down, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
+        <li class="muted">Leaves out electricity and environmental-credit contracts.</li></ul></details>
   </div>
-  <div class="card"><h3>Stock index futures <small>incl. NQ · with the Traders in Financial Futures report</small></h3>
-    <div class="tbl-wrap"><table><thead><tr><th>Market</th><th>Bias</th><th class="r">Comm. 26w / 3y</th><th class="r" data-tip="Hedge funds, CTAs – trend followers. High = crowded long (contrarian bearish), low = crowded short (squeeze fuel)">Leveraged funds</th><th class="r" data-tip="Pension funds, mutual funds – slow, mostly long">Asset managers</th><th class="r" data-tip="Banks / dealers – the other side of client trades">Dealers</th><th class="r">Week</th><th>Read</th></tr></thead><tbody>
-    ${eq.map(r => `<tr data-cot="${r.id}" style="cursor:pointer"><td><b>${esc(r.m.name)}</b></td><td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)} / ${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.lev26)}</td><td class="r">${cotIdx(r.am26)}</td><td class="r">${cotIdx(r.dealer26)}</td><td class="r ${cls(r.wk)}">${pct(r.wk, 1)}</td><td class="note" style="white-space:normal;min-width:340px">${esc(cotSays(r, r.m))}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note" style="margin:10px 0 0"><b>NQ / stock indices:</b> COT is weaker here than in commodities – the "commercials" are dealers and big portfolios hedging stock, not producers. Use it as a <b>weekly lean</b> for your day trading: favour intraday longs when the bias is bullish and shorts when bearish, and step aside from fading a strong trend. A crowded leveraged-fund position (≤ 20 or ≥ 80) is the most useful part: crowded shorts fuel squeezes, crowded longs fuel flushes. Never an entry signal on its own.</p></div>
+  <div class="cotkey"><span><b>Hedgers</b> 80+ = bullish, 20 or less = bearish</span><span><b>Crowd</b> (funds · public) read in reverse: 20 or less = bullish (shown green)</span><span><b>Bias</b> +5 or more = strong bullish, –5 or less = strong bearish (hover for the points)</span><span><b>Edge</b> = past signals vs a normal week</span></div>
+  <div class="card"><h3><span class="up">▲ Bullish setups</span> <small>hedgers' COT Index ≥ ${COT_HI} · best first</small></h3>${setupTable(L, "long")}</div>
+  <div class="card"><h3><span class="down">▼ Bearish setups</span> <small>hedgers' COT Index ≤ ${COT_LO}</small></h3>${setupTable(S, "short")}</div>
+  <div class="card"><h3>Stock index futures <small>with the Traders in Financial Futures report</small></h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Market</th><th>Bias</th><th class="r">Hedgers 26w · 3y</th><th class="r" data-tip="Hedge funds, CTAs – trend followers. 80+ = crowded long (flush risk), 20 or less = crowded short (squeeze fuel)">Hedge funds</th><th class="r" data-tip="Pension and mutual funds – slow, mostly long">Asset managers</th><th class="r">This week</th><th>Edge (history)</th></tr></thead><tbody>
+    ${eq.map(r => `<tr data-cot="${r.id}" style="cursor:pointer"><td>${cotLabel(r.m)}</td><td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)} · ${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.lev26, 1)}</td><td class="r">${cotIdx(r.am26)}</td><td class="r ${cls(r.wk)}">${pct(r.wk, 1)}</td><td style="font-size:12.5px">${cotHist(r.m, r.score >= 0 ? "long" : "short")}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note" style="margin:10px 0 0">For NQ and ES, COT is a <b>weekly lean, not a trade signal</b> – in stock indices the "hedgers" are dealers and big portfolios, and history shows little edge. Use it only to favour one side intraday; the most useful part is hedge funds at an extreme.</p></div>
   <div class="card"><h3>All markets <small id="cotcnt"></small></h3>
     <div class="row" style="margin-bottom:10px"><select id="cotgrp"><option value="">All groups</option>${groups.map(g => `<option ${COT.group === g ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
-      <input id="cotq" placeholder="Filter market…" value="${esc(COT.q)}" style="width:220px"><span class="muted" style="font-size:12px">Click a column title to sort · hover a bias for its points</span></div>
+      <input id="cotq" placeholder="Filter market or symbol…" value="${esc(COT.q)}" style="width:220px"><span class="muted" style="font-size:12px">Click a column title to sort</span></div>
     <div class="tbl-wrap scroll" id="cotall" style="max-height:720px"></div></div>
-  <div class="card" id="cothelp">${cotHelp(idx, pool, base8)}</div>`;
+  <details class="card" id="cothelp"><summary style="cursor:pointer;font-weight:650">How to read this tab – and when to take a trade</summary>${cotHelp(idx, pool, base8)}</details>`;
 
   datePicker($("#cotd"), idx.dates, v => { location.hash = "#cot/" + v + (COT.sel ? "/" + COT.sel : ""); });
   $("#cotlatest") && ($("#cotlatest").onclick = () => { location.hash = "#cot" + (COT.sel ? "/" + idx.latest + "/" + COT.sel : ""); });
   document.querySelectorAll("#cotmaj button").forEach(b => b.onclick = () => { COT.major = b.dataset.v === "1"; viewCOT(date, COT.sel); });
-  const cols = [["name","Market"],["group","Group"],["score","Bias"],["c26","Comm. 26w"],["c156","Comm. 3y"],["s26","Funds"],["n26","Public"],["lev26","Lev. funds"],["cnet","Comm. net"],["cchg","Δ week"],["cpoi","% of OI"],["oi","Open int."],["px","Close"],["wk","Week"],["setup","Setup / status"]];
+  const cols = [["name","Market"],["group","Group"],["actk","Action"],["score","Bias"],["c26","Hedgers 26w"],["c156","Hedgers 3y"],["s26","Funds"],["n26","Public"],["lev26","Hedge funds"],["cchg","Hedgers Δ week"],["oi","Open int."],["px","Close"],["wk","Week"]];
   const draw = () => {
     const q = COT.q.trim().toUpperCase();
-    let R = rows.filter(r => show(r) && (!COT.group || r.m.group === COT.group) && (!q || r.m.name.toUpperCase().includes(q) || (r.m.cftc || "").includes(q)))
-      .map(r => Object.assign(r, { name: r.m.name, group: r.m.group }));
+    let R = rows.filter(r => show(r) && (!COT.group || r.m.group === COT.group) && (!q || r.m.name.toUpperCase().includes(q) || (r.m.sym || "") === q || (r.m.cftc || "").includes(q)))
+      .map(r => Object.assign(r, { name: r.m.name, group: r.m.group, actk: r.act ? RANK[r.act.k] : null }));
     R = sortRows(R, COT.sort.k, COT.sort.d);
     $("#cotcnt").textContent = `${R.length} markets`;
-    $("#cotall").innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${["name","group","setup","score"].includes(k) ? "" : "r"}">${l}${COT.sort.k === k ? (COT.sort.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>
-      ${R.map(r => `<tr data-cot="${r.id}" class="${COT.sel === r.id ? "sel" : ""}" style="cursor:pointer"><td><b>${esc(r.m.name)}</b>${r.m.major ? "" : `<span class="muted" style="font-size:11px"> · ${esc(r.m.exch || "")}</span>`}</td><td class="muted">${esc(r.m.group)}</td>
-        <td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)}</td><td class="r">${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.s26)}</td><td class="r">${cotIdx(r.n26)}</td><td class="r">${cotIdx(r.lev26)}</td>
-        <td class="r">${cotK(r.cnet)}</td><td class="r ${cls(r.cchg)}">${r.cchg == null ? "–" : (r.cchg > 0 ? "+" : "") + cotK(r.cchg)}</td><td class="r">${r.cpoi == null ? "–" : r.cpoi.toFixed(1) + "%"}</td><td class="r">${cotK(r.oi)}</td>
-        <td class="r">${fmtPx(r.px)}</td><td class="r ${cls(r.wk)}">${pct(r.wk, 1)}</td>
-        <td>${r.setup ? `<span class="pill ${r.setup === "LONG" ? "L" : "S"}">${r.setup}</span> <span class="${cotTrig(r.status) ? "gold" : "muted"}" style="font-size:12px">${esc(r.status || "")}</span>` : '<span class="muted">–</span>'}</td></tr>`).join("")}</tbody></table>`;
-    $("#cotall").querySelectorAll("th[data-k]").forEach(h => h.onclick = () => { const k = h.dataset.k; COT.sort.d = COT.sort.k === k ? -COT.sort.d : (["name","group","setup"].includes(k) ? 1 : -1); COT.sort.k = k; draw(); });
+    $("#cotall").innerHTML = `<table><thead><tr>${cols.map(([k, l]) => `<th data-k="${k}" class="${["name","group","actk","score"].includes(k) ? "" : "r"}">${l}${COT.sort.k === k ? (COT.sort.d > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>
+      ${R.map(r => `<tr data-cot="${r.id}" class="${COT.sel === r.id ? "sel" : ""}" style="cursor:pointer"><td>${cotLabel(r.m)}</td><td class="muted">${esc(r.m.group)}</td>
+        <td>${r.act ? `<span class="${r.setup === "LONG" ? "up" : "down"}">${r.setup === "LONG" ? "▲" : "▼"}</span> ${cotActPill(r.act)}` : '<span class="muted">–</span>'}</td>
+        <td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)}</td><td class="r">${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.s26, 1)}</td><td class="r">${cotIdx(r.n26, 1)}</td><td class="r">${cotIdx(r.lev26, 1)}</td>
+        <td class="r ${cls(r.cchg)}">${r.cchg == null ? "–" : (r.cchg > 0 ? "+" : "") + cotK(r.cchg)}</td><td class="r">${cotK(r.oi)}</td>
+        <td class="r">${fmtPx(r.px)}</td><td class="r ${cls(r.wk)}">${pct(r.wk, 1)}</td></tr>`).join("")}</tbody></table>`;
+    $("#cotall").querySelectorAll("th[data-k]").forEach(h => h.onclick = () => { const k = h.dataset.k; COT.sort.d = COT.sort.k === k ? -COT.sort.d : (["name","group","actk"].includes(k) ? 1 : -1); COT.sort.k = k; draw(); });
   };
   draw();
   $("#cotgrp").onchange = e => { COT.group = e.target.value; draw(); };
   $("#cotq").oninput = e => { COT.q = e.target.value; draw(); };
-  main.onclick = e => { const tr = e.target.closest("[data-cot]"); if(tr && main.contains(tr)){ location.hash = `#cot/${date}/${tr.dataset.cot}`; } };
+  main.onclick = e => { const tr = e.target.closest("[data-cot]"); if(tr && main.contains(tr) && !e.target.closest("a")){ location.hash = `#cot/${date}/${tr.dataset.cot}`; } };
   if(COT.sel) cotDetail(COT.sel, date, rows.find(r => r.id === COT.sel), MK[COT.sel], idx);
 }
+
 
 async function cotDetail(id, date, r, m, idx){
   const box = $("#cotdet"); if(!box || !m) return;
@@ -164,12 +220,12 @@ async function cotDetail(id, date, r, m, idx){
   const H = mf.h, n = H.d.length, i0 = H.d.indexOf(date);
   const last = [...Array(Math.min(12, (i0 < 0 ? n : i0 + 1)))].map((_, k) => (i0 < 0 ? n - 1 : i0) - k);
   box.innerHTML = `<div class="card" style="border-color:#2b4a6b">
-    <div class="row" style="margin-bottom:8px"><h3 style="margin:0;font-size:17px">${esc(m.name)}</h3><span class="muted">${esc(m.cftc)}</span>
-      ${r ? cotPill(r) : ""}${r && r.setup ? `<span class="pill ${r.setup === "LONG" ? "L" : "S"}">${r.setup} setup</span> <span class="${cotTrig(r.status) ? "gold" : "muted"}">${esc(r.status || "")}</span>` : ""}
-      ${m.ticker ? `<span class="muted">price: ${esc(m.ticker)}</span>` : '<span class="muted">no price data for this market</span>'}
+    <div class="row" style="margin-bottom:8px"><h3 style="margin:0;font-size:17px">${cotLabel(m)}</h3><span class="muted" style="font-size:12px">${esc(m.cftc)}</span>
+      ${r ? cotPill(r) : ""}${r && r.setup ? `<span class="pill ${r.setup === "LONG" ? "L" : "S"}">${r.setup} setup</span> ${cotActPill(cotAction(r))} <span class="muted">${esc((cotAction(r) || {}).txt || "")}</span>` : ""}
+      ${m.ticker ? "" : '<span class="muted">no price data for this market</span>'}
       <button id="cotclose" style="margin-left:auto">✕ Close</button></div>
-    ${r ? `<p style="margin:4px 0 10px;line-height:1.55">💬 ${esc(cotSays(r, m))}</p>
-    <div class="note" style="margin-bottom:10px"><b>Bias points:</b> ${cotWhy(r).map(esc).join(" · ") || "none"}</div>` : `<p class="muted">No report for this market on ${fd(date)}.</p>`}
+    ${r ? `<p style="margin:4px 0 10px;line-height:1.55"><b>Larry Williams' read:</b> ${esc(cotSays(r, m))}</p>
+    <div class="note" style="margin-bottom:10px"><b>Why ${cotBias(r.score).toLowerCase()} ${r.score > 0 ? "+" : ""}${r.score}:</b> ${cotWhy(r).map(esc).join(" · ") || "none"}</div>` : `<p class="muted">No report for this market on ${fd(date)}.</p>`}
     <div class="row" style="margin-bottom:6px"><span class="seg" id="cotrng">${[[52,"1Y"],[156,"3Y"],[260,"5Y"],[520,"10Y"],[0,"All"]].map(([v, l]) => `<button data-v="${v}" class="${COT.range === v ? "on" : ""}">${l}</button>`).join("")}</span>
       <span class="note"><span style="color:#4c9ffe">━ Commercials 26w</span> · <span style="color:#f5a623">━ Funds</span> · <span style="color:#8794a3">━ Public</span>${H.lev26 ? ' · <span style="color:#c77dff">━ Leveraged funds</span>' : ""} · ▲▼ setup starts · ● price trigger</span></div>
     <div id="cotchart" style="position:relative"><canvas id="cotcv"></canvas><div id="cottip" style="position:absolute;top:6px;left:8px;font-size:12px;pointer-events:none;background:#0b0f14cc;padding:4px 8px;border-radius:6px"></div></div>
@@ -184,7 +240,7 @@ async function cotDetail(id, date, r, m, idx){
         <p class="note">Compare each row with "any week": a signal only has an edge if it beats what you'd get by buying (or shorting) on a random week. Under ~15 signals the % is unreliable.</p>`
         : '<p class="note">No price history for this market, so no win rates.</p>'}</div>
       <div><h3 style="font-size:13px;margin:0 0 6px">Last 12 reports</h3><div class="tbl-wrap"><table><thead><tr><th>As of</th><th class="r">Close</th><th class="r">Comm. 26w</th><th class="r">Funds</th><th class="r">Public</th>${H.lev26 ? '<th class="r">Lev.</th>' : ""}<th class="r">Comm. net</th><th class="r">Bias</th><th>Setup</th></tr></thead><tbody>
-        ${last.map(k => `<tr><td>${fd(H.d[k])}</td><td class="r">${fmtPx(H.px ? H.px[k] : null)}</td><td class="r">${cotIdx(H.c26[k])}</td><td class="r">${cotIdx(H.s26[k])}</td><td class="r">${cotIdx(H.n26[k])}</td>${H.lev26 ? `<td class="r">${cotIdx(H.lev26[k])}</td>` : ""}<td class="r">${cotK(H.cnet[k])}</td>
+        ${last.map(k => `<tr><td>${fd(H.d[k])}</td><td class="r">${fmtPx(H.px ? H.px[k] : null)}</td><td class="r">${cotIdx(H.c26[k])}</td><td class="r">${cotIdx(H.s26[k], 1)}</td><td class="r">${cotIdx(H.n26[k], 1)}</td>${H.lev26 ? `<td class="r">${cotIdx(H.lev26[k], 1)}</td>` : ""}<td class="r">${cotK(H.cnet[k])}</td>
           <td class="r" style="color:${cotCol(H.bias[k])}">${H.bias[k] > 0 ? "+" : ""}${H.bias[k]}</td><td>${H.setup[k] === "L" ? `<span class="up">LONG</span>` : H.setup[k] === "S" ? `<span class="down">SHORT</span>` : ""}${H.trig[k] === "T" ? ' <span class="gold">● trig</span>' : ""}</td></tr>`).join("")}</tbody></table></div></div>
     </div></div>`;
   $("#cotclose").onclick = () => { location.hash = `#cot/${date}`; };
@@ -245,8 +301,9 @@ let cotIdxDates = new Set();
 function cotHelp(idx, pool, base8){
   const p = k => pool[k] || {};
   const w = (x, h = 8) => x["win" + h] == null ? "–" : x["win" + h] + "%";
-  return `<h3>How to read this tab <small>and the Larry Williams method behind it</small></h3>
-  <div class="note" style="font-size:13px;color:#c8d0da;line-height:1.7;columns:2 420px;column-gap:28px">
+  return `<div class="note" style="margin-top:10px;font-size:13px;color:#c8d0da;line-height:1.7;columns:2 420px;column-gap:28px">
+  <p><b>Reading a row – example.</b> "NZ Dollar (6N) · Hedgers 98 · 98 · Crowd 3 · 15 · Strong bullish +7": hedgers are about as long as they've been in 6 months (98) and in 3 years (98); funds (3) and the public (15) are about as short as they've been – the crowd is on the other side. The score adds it up: +3 hedgers, +1 hedgers 3y, +1 funds, +1 public, +1 hedgers buying into a falling price = +7. Then the <b>Action</b> column tells you whether price has confirmed it.</p>
+  <p><b>Symbols.</b> Shown in brackets – e.g. Corn (ZC · CBOT), Gold (GC · COMEX), Cocoa (CC · ICE US); no exchange shown = CME. In TradingView type the symbol plus <b>1!</b> for the continuous contract (6N1!, ZC1!, NQ1!), or click the symbol here.</p>
   <p><b>What the COT report is.</b> Every week the CFTC publishes who holds futures positions: <b>commercials</b> (producers and users hedging their business – farmers, miners, oil companies, banks), <b>large speculators</b> (funds, CTAs – mostly trend followers) and <b>small speculators</b> (the public). Positions are as of Tuesday's close and released Friday 3:30 pm New York – Saturday morning in Melbourne. The CFTC has announced a move to two reports a week (Monday positions on Wednesday, Wednesday positions on Friday); this tab picks that up by itself when it starts, and marks Monday reports as "mid-week".</p>
   <p><b>Holidays.</b> When a US federal holiday falls on the Wednesday, Thursday or Friday of the week, the release moves to the next business day (usually Monday) – e.g. Thanksgiving, Christmas, New Year. If Tuesday is a holiday, Monday's positions are used. The "Next report" box shows the expected date with the reason.</p>
   <p><b>Williams' idea.</b> Commercials buy when prices are low and sell when prices are high – it's their business. So when they are buying more than at any time in the last 6 months, the downside is usually getting tired; when they are selling more than ever, the upside is. They are not good timers – they are often weeks early – which is why the COT is a <b>setup</b>, never an entry.</p>

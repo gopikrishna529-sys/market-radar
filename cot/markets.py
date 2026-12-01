@@ -84,3 +84,31 @@ NAME_RULES = [
     (r"MILK|BUTTER|CHEESE|WHEY", "Dairy"),
     (r"LUMBER", "Other commodities"),
 ]
+
+# Futures symbol (what you type in TradingView, add "1!" for the continuous contract) and exchange, by CFTC code.
+# The exchange is only shown on the website / e-mail when it isn't CME.
+SYMBOLS = {
+    "002602": ("ZC", "CBOT"), "005602": ("ZS", "CBOT"), "001602": ("ZW", "CBOT"), "001612": ("KE", "CBOT"),
+    "007601": ("ZL", "CBOT"), "026603": ("ZM", "CBOT"), "004603": ("ZO", "CBOT"), "039601": ("ZR", "CBOT"),
+    "073732": ("CC", "ICE US"), "083731": ("KC", "ICE US"), "080732": ("SB", "ICE US"), "033661": ("CT", "ICE US"),
+    "040701": ("OJ", "ICE US"),
+    "057642": ("LE", "CME"), "061641": ("GF", "CME"), "054642": ("HE", "CME"),
+    "088691": ("GC", "COMEX"), "084691": ("SI", "COMEX"), "085692": ("HG", "COMEX"),
+    "076651": ("PL", "NYMEX"), "075651": ("PA", "NYMEX"),
+    "067651": ("CL", "NYMEX"), "022651": ("HO", "NYMEX"), "111659": ("RB", "NYMEX"), "023651": ("NG", "NYMEX"),
+    "099741": ("6E", "CME"), "097741": ("6J", "CME"), "096742": ("6B", "CME"), "092741": ("6S", "CME"),
+    "090741": ("6C", "CME"), "232741": ("6A", "CME"), "112741": ("6N", "CME"), "095741": ("6M", "CME"),
+    "098662": ("DX", "ICE US"),
+    "042601": ("ZT", "CBOT"), "044601": ("ZF", "CBOT"), "043602": ("ZN", "CBOT"), "020601": ("ZB", "CBOT"),
+    "13874A": ("ES", "CME"), "209742": ("NQ", "CME"), "124603": ("YM", "CBOT"), "239742": ("RTY", "CME"),
+    "1170E1": ("VX", "CFE"), "133741": ("BTC", "CME"), "146021": ("ETH", "CME"),
+}
+TV_PREFIX = {"CME": "CME", "CBOT": "CBOT", "NYMEX": "NYMEX", "COMEX": "COMEX", "ICE US": "ICEUS", "CFE": "CBOE"}
+
+# CFTC exchange names -> short names
+EXCH_SHORT = {
+    "CHICAGO MERCANTILE EXCHANGE": "CME", "CHICAGO BOARD OF TRADE": "CBOT", "NEW YORK MERCANTILE EXCHANGE": "NYMEX",
+    "COMMODITY EXCHANGE INC.": "COMEX", "ICE FUTURES U.S.": "ICE US", "ICE FUTURES ENERGY DIV": "ICE Energy",
+    "CBOE FUTURES EXCHANGE": "CFE", "MIAX FUTURES EXCHANGE": "MIAX", "COINBASE DERIVATIVES, LLC": "Coinbase",
+    "NODAL EXCHANGE": "Nodal", "MINNEAPOLIS GRAIN EXCHANGE": "MGEX", "ICE FUTURES EUROPE": "ICE Europe",
+}

@@ -1,4 +1,6 @@
-"""Weekly COT e-mail (uses the same Gmail secrets as the daily scan: SMTP_USER, SMTP_PASSWORD, EMAIL_TO)."""
+"""Weekly COT e-mail - short and actionable, same rules as the COT tab.
+Uses the daily scan's Gmail secrets: SMTP_USER, SMTP_PASSWORD, EMAIL_TO."""
+import datetime as dt
 import os
 import smtplib
 import ssl
@@ -9,192 +11,207 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import schedule
+
 ROOT = Path(__file__).resolve().parent.parent
 TH = 'style="text-align:left;padding:6px 8px;border-bottom:2px solid #ddd;font-size:12px;color:#555;white-space:nowrap"'
 TD = 'style="padding:6px 8px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top"'
-H2 = 'style="font-size:17px;margin:24px 0 6px"'
-GREEN, RED, GREY = "#0a7d38", "#c62828", "#666"
+H2 = 'style="font-size:16px;margin:22px 0 6px"'
+GREEN, RED, GREY, BLUE = "#0a7d38", "#c62828", "#777", "#1a5fb4"
+HI, LO = 80, 20
 
 
 def fd(d):
     return pd.Timestamp(d).strftime("%d-%b-%y")
 
 
-def _n(v, d=0):
-    return "–" if v is None else f"{v:,.{d}f}"
+def day(d):
+    return pd.Timestamp(d).strftime("%a")
 
 
-def _idx(v):
+def px(v):
+    if v is None:
+        return "–"
+    a = abs(v)
+    return f"{v:,.0f}" if a >= 1000 else f"{v:,.2f}" if a >= 1 else f"{v:.4f}"
+
+
+def label(m):
+    """Natural Gas (NG · NYMEX) - exchange only when it isn't CME; the symbol links to TradingView."""
+    name = escape(m.get("name", ""))
+    sym, ex = m.get("sym"), m.get("ex")
+    ex = ex if ex and ex != "CME" else ""
+    if sym:
+        s = escape(sym)
+        if m.get("tv"):
+            s = f'<a href="https://www.tradingview.com/chart/?symbol={escape(m["tv"])}" style="color:{BLUE};text-decoration:none">{s}</a>'
+        return f"<b>{name}</b> <span style='color:{GREY}'>({s}{' · ' + escape(ex) if ex else ''})</span>"
+    return f"<b>{name}</b>" + (f" <span style='color:{GREY}'>({escape(ex)})</span>" if ex else "")
+
+
+def idx(v, rev=False):
     if v is None:
         return f'<span style="color:{GREY}">–</span>'
-    c = GREEN if v >= 80 else RED if v <= 20 else "#333"
-    return f'<span style="color:{c};font-weight:{700 if v >= 80 or v <= 20 else 400}">{v:.0f}</span>'
+    good = v <= LO if rev else v >= HI
+    bad = v >= HI if rev else v <= LO
+    c = GREEN if good else RED if bad else "#333"
+    return f'<span style="color:{c};font-weight:{700 if good or bad else 400}">{v:.0f}</span>'
 
 
-def _bias(r):
+def bias(r):
     s = r.get("score", 0)
     c = GREEN if s >= 1 else RED if s <= -1 else GREY
-    return f'<span style="color:{c};font-weight:700">{escape(r.get("bias", "Neutral"))}</span> <span style="color:{GREY}">({s:+d})</span>'
+    return f'<span style="color:{c};font-weight:700;white-space:nowrap">{escape(r.get("bias", "Neutral"))} {s:+d}</span>'
 
 
-def _hist(m, side):
+def edge(m, side):
     st = (m or {}).get("stats") or {}
-    t, s = st.get(f"{side}_trig") or {}, st.get(f"{side}_setup") or {}
-    base = (st.get("base") or {}).get("up8")
-    if not s.get("n"):
-        return f'<span style="color:{GREY}">no price history</span>'
-    def one(x, lab):
-        if not x.get("n8"):
-            return ""
-        w = x["win8"]
-        return f"{lab}: <b>{w:.0f}%</b> won after 8 wks (n={x['n8']})<br>"
-    b = base if side == "long" else (None if base is None else 100 - base)
-    return (one(s, "Setups") + one(t, "Triggered")
-            + (f'<span style="color:{GREY}">any week: {b:.0f}%</span>' if b is not None else ""))
+    t, s, b = st.get(f"{side}_trig") or {}, st.get(f"{side}_setup") or {}, (st.get("base") or {}).get("up8")
+    x = t if t.get("n8") else s
+    if b is None or not x.get("n8"):
+        return None
+    base = b if side == "long" else 100 - b
+    return {"win": round(x["win8"]), "base": round(base), "d": round(x["win8"] - base), "n": x["n8"]}
 
 
-def _status(r):
-    st = r.get("status") or ""
-    lvl = r.get("lvl")
-    if st.startswith("Triggered"):
-        return f'<b style="background:#fff3b0;padding:1px 4px">{escape(st)}</b>'
-    if st == "Waiting for price" and lvl is not None:
-        return f'Waiting – weekly close {"above" if r["setup"] == "LONG" else "below"} <b>{lvl:,.4g}</b>'
-    return escape(st)
+def trig_ago(st):
+    if not st or not st.startswith("Triggered"):
+        return None
+    return 0 if st == "Triggered this week" else int(st.split()[1])
 
 
-def _setup_table(rows, mk, side):
+def action(r, m):
+    """Same rules as cotAction() on the website."""
+    if not r.get("setup"):
+        return None
+    L = r["setup"] == "LONG"
+    if r.get("status") == "No price data":
+        return ("nopx", "No price data", "No price feed – check the chart yourself.")
+    ago, strong = trig_ago(r.get("status")), abs(r.get("score", 0)) >= 3
+    e = edge(m, "long" if L else "short")
+    if e and e["d"] <= -5 and e["n"] >= 10:
+        return ("weak", "Weak history", f"{'Price confirmed, but in' if ago is not None else 'In'} this market these signals were right only "
+                f"{e['win']}% of the time vs {e['base']}% for a normal week – skip.")
+    if ago is not None and ago <= 2 and strong:
+        when = "this week" if ago == 0 else "last week" if ago == 1 else "2 weeks ago"
+        return ("take", "Buy candidate" if L else "Sell candidate",
+                f"Price confirmed {when}. Stop {'under the recent swing low' if L else 'above the recent swing high'}.")
+    if ago is not None and ago <= 2:
+        return ("weak", "Mild", "Price confirmed, but the bias is only mild – lower conviction.")
+    if ago is not None:
+        return ("late", "Late", f"Confirmed {ago} weeks ago – already moving. Wait for a pullback or the next signal.")
+    lv = r.get("lvl")
+    return ("watch", "Watch", f"{'Buy' if L else 'Sell'} only on a weekly close {'above' if L else 'below'} {px(lv)}." if lv is not None
+            else "Wait for price to turn.")
+
+
+PILL = {"take": "background:#fff3b0;color:#6b4e00", "watch": "background:#e3f0ff;color:#1a5fb4", "late": "background:#eee;color:#555",
+        "weak": "background:#eee;color:#555", "nopx": "background:#eee;color:#555"}
+RANK = {"take": 0, "watch": 1, "weak": 2, "late": 3, "nopx": 4}
+
+
+def pill(a):
+    return f'<span style="{PILL[a[0]]};padding:1px 6px;border-radius:9px;font-size:11.5px;font-weight:700;white-space:nowrap">{escape(a[1])}</span>'
+
+
+def eq_line(r, m):
+    if not r:
+        return ""
+    s = r.get("score", 0)
+    a = action(r, m)
+    t = f"{label(m)}: <span style='color:{GREEN if s >= 1 else RED if s <= -1 else GREY}'>{escape(r.get('bias', 'Neutral'))} ({s:+d})</span>"
+    t += f" · {'bullish' if r['setup'] == 'LONG' else 'bearish'} setup – {escape(a[2])}" if a else " · no COT setup"
+    lev = r.get("lev26")
+    if lev is not None and (lev >= HI or lev <= LO):
+        t += f" · hedge funds crowded {'long (flush risk)' if lev >= HI else 'short (squeeze fuel)'}"
+    e = edge(m, "long" if s >= 0 else "short")
+    if e and abs(e["d"]) < 5:
+        t += f" · <span style='color:{GREY}'>COT has had no real edge here ({e['win']}% vs {e['base']}% normal)</span>"
+    return t
+
+
+def setup_table(rows, mk, side):
     if not rows:
-        return '<p style="color:#666">None this week.</p>'
-    out = [f'<table cellspacing="0" style="border-collapse:collapse;width:100%"><tr>'
-           + "".join(f"<th {TH}>{h}</th>" for h in
-                     ["Market", "Bias", "Comm. COT 26w / 3y", "Funds / public", "Status", "History", "What Williams would say"]) + "</tr>"]
+        return f'<p style="color:{GREY};margin:4px 0">None this week.</p>'
+    h = (f'<table cellspacing="0" style="border-collapse:collapse;width:100%"><tr>'
+         + "".join(f"<th {TH}>{x}</th>" for x in ["Market", "Action", "Bias", "Hedgers 26w · 3y", "Crowd: funds · public", "Edge (history)"]) + "</tr>")
     for r in rows:
-        m = mk.get(r["id"], {})
-        tags = ("" if not r.get("fresh") else ' <span style="background:#e3f0ff;color:#1a5fb4;font-size:11px;padding:0 4px;border-radius:3px">NEW</span>') + \
-               ("" if not r.get("one") else ' <span style="background:#fde7c8;color:#8a4b00;font-size:11px;padding:0 4px;border-radius:3px">ONE-SIDED</span>')
-        wk = r.get("wk")
-        out.append(
-            f"<tr><td {TD}><b>{escape(m.get('name', r['id']))}</b>{tags}<br><span style='color:{GREY};font-size:12px'>{escape(m.get('group', ''))}"
-            + (f" · week {wk:+.1f}%" if wk is not None else "") + f"</span></td>"
-            f"<td {TD}>{_bias(r)}</td><td {TD}>{_idx(r.get('c26'))} / {_idx(r.get('c156'))}</td>"
-            f"<td {TD}>{_idx(r.get('s26'))} / {_idx(r.get('n26'))}</td><td {TD}>{_status(r)}</td>"
-            f"<td {TD} style='font-size:12px'>{_hist(m, side)}</td>"
-            f"<td {TD} style='font-size:12px;color:#333;min-width:260px'>{escape(r.get('says', ''))}</td></tr>")
-    return "".join(out) + "</table>"
-
-
-def build(idx, rows, mk, dates):
-    d = idx["latest"]
-    week = next((x for x in idx.get("next", []) if x["asof"] > d), None)
-    from . import schedule
-    import datetime as dt
-    rel, note = schedule.release_for(dt.date.fromisoformat(d), twice_weekly=pd.Timestamp(d).weekday() == 0)
-    order = lambda r: (0 if (r.get("status") or "").startswith("Triggered") else 1, 0 if mk.get(r["id"], {}).get("major") else 1,
-                       -abs(r.get("score", 0)))
-    L = sorted([r for r in rows if r.get("setup") == "LONG"], key=order)
-    S = sorted([r for r in rows if r.get("setup") == "SHORT"], key=order)
-    Lm, Sm = [r for r in L if mk.get(r["id"], {}).get("major")], [r for r in S if mk.get(r["id"], {}).get("major")]
-    skip = {"Power", "Emissions & credits"}
-    oth = lambda xs: sorted([r for r in xs if not mk.get(r["id"], {}).get("major") and mk.get(r["id"], {}).get("group") not in skip],
-                            key=lambda r: -abs(r.get("score", 0)))
-    Lo_all, So_all = oth(L), oth(S)
-    Lo, So = Lo_all[:25], So_all[:25]
-    from .build import week_summary
-    sm = week_summary(rows, mk)
-    eq = [r for r in rows if mk.get(r["id"], {}).get("group") == "Equities" and mk.get(r["id"], {}).get("major")]
-    nq = next((r for r in eq if mk[r["id"]].get("ticker") == "NQ=F"), None)
-    site = os.environ.get("SITE_URL", "")
-
-    subject = (f"COT {fd(d)}: {len(Lm)} long ({sum(1 for r in Lm if (r.get('status') or '').startswith('Triggered'))} triggered) · "
-               f"{len(Sm)} short ({sum(1 for r in Sm if (r.get('status') or '').startswith('Triggered'))} triggered) in major futures"
-               + (f" · NQ {nq['bias']}" if nq else ""))
-
-    def li(items, f, mx=15):
-        return (", ".join(f(x) for x in items[:mx]) + (f" +{len(items) - mx} more" if len(items) > mx else "")) if items else "none"
-    brief = [
-        f"<b>{len(L)}</b> markets have a <span style='color:{GREEN}'>bullish COT setup</span> ({sm['long_major']} of them majors) and "
-        f"<b>{len(S)}</b> a <span style='color:{RED}'>bearish</span> one ({sm['short_major']} majors). "
-        f"Price has confirmed on <b>{sm['long_trig']}</b> long and <b>{sm['short_trig']}</b> short setups.",
-        f"New this week: longs – {escape(li(sm['new_long'], str))}; shorts – {escape(li(sm['new_short'], str))}.",
-        f"One-sided markets (commercials at an extreme, funds and public on the other side): {escape(li(sm['one_sided'], str))}.",
-        f"Commercials bought the most (as % of open interest): {escape(li(sm['comm_buy'], lambda x: f'{x[0]} {x[1]:+.1f}%'))}.",
-        f"Commercials sold the most: {escape(li(sm['comm_sell'], lambda x: f'{x[0]} {x[1]:+.1f}%'))}.",
-        f"Biggest price moves this week (majors): up – {escape(li(sm['up'], lambda x: f'{x[0]} {x[1]:+.1f}%'))}; "
-        f"down – {escape(li(sm['down'], lambda x: f'{x[0]} {x[1]:+.1f}%'))}.",
-        f"Of {sm['n_major']} major markets, {sm['bull_major']} have a bullish and {sm['bear_major']} a bearish Williams bias (score ±3 or more).",
-    ]
-    pooled = (idx.get("pooled") or {}).get("All majors") or {}
-    lt, st_ = pooled.get("long_trig") or {}, pooled.get("short_trig") or {}
-    ls, ss = pooled.get("long_setup") or {}, pooled.get("short_setup") or {}
-    base = (idx.get("pooled") or {}).get("_base_up8")
-
-    eq_rows = []
-    for r in eq:
         m = mk[r["id"]]
-        eq_rows.append(f"<tr><td {TD}><b>{escape(m['name'])}</b></td><td {TD}>{_bias(r)}</td><td {TD}>{_idx(r.get('c26'))} / {_idx(r.get('c156'))}</td>"
-                       f"<td {TD}>{_idx(r.get('lev26'))}</td><td {TD}>{_idx(r.get('am26'))}</td><td {TD}>{_idx(r.get('dealer26'))}</td>"
-                       f"<td {TD}>{'' if r.get('wk') is None else f'{r['wk']:+.1f}%'}</td>"
-                       f"<td {TD} style='font-size:12px'>{escape(r.get('says', ''))}</td></tr>")
-    maj = sorted([r for r in rows if mk.get(r["id"], {}).get("major")], key=lambda r: (mk[r["id"]]["group"], -r.get("score", 0)))
-    maj_rows = "".join(
-        f"<tr><td {TD}>{escape(mk[r['id']]['group'])}</td><td {TD}><b>{escape(mk[r['id']]['name'])}</b></td><td {TD}>{_bias(r)}</td>"
-        f"<td {TD}>{_idx(r.get('c26'))}</td><td {TD}>{_idx(r.get('c156'))}</td><td {TD}>{_idx(r.get('s26'))}</td><td {TD}>{_idx(r.get('n26'))}</td>"
-        f"<td {TD}>{'–' if r.get('px') is None else f'{r['px']:,.4g}'}</td><td {TD}>{'' if r.get('wk') is None else f'{r['wk']:+.1f}%'}</td></tr>"
-        for r in maj)
+        a = r["_act"]
+        e = edge(m, side)
+        ed = "–" if not e else (f"<b style='color:{GREEN if e['d'] >= 5 else RED if e['d'] <= -5 else GREY}'>{e['d']:+d} pts</b> "
+                                f"<span style='color:{GREY}'>({e['win']}% vs {e['base']}%)</span>")
+        tags = " <span style='background:#fde7c8;color:#8a4b00;font-size:10.5px;padding:0 4px;border-radius:3px'>ONE-SIDED</span>" if r.get("one") else ""
+        wk = r.get("wk")
+        h += (f"<tr><td {TD}>{label(m)}{tags}<br><span style='color:{GREY};font-size:11.5px'>{escape(m.get('group', ''))}"
+              + (f" · this week {wk:+.1f}%" if wk is not None else "") + "</span></td>"
+              f"<td {TD}>{pill(a)}<br><span style='font-size:12px'>{escape(a[2])}</span></td><td {TD}>{bias(r)}</td>"
+              f"<td {TD}>{idx(r.get('c26'))} · {idx(r.get('c156'))}</td><td {TD}>{idx(r.get('s26'), True)} · {idx(r.get('n26'), True)}</td>"
+              f"<td {TD} style='font-size:12px'>{ed}</td></tr>")
+    return h + "</table>"
 
-    html = f"""<meta charset="utf-8"><div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:1000px;color:#222">
-<h1 style="font-size:21px;margin:0">COT report – positions as of {pd.Timestamp(d).strftime('%a')} {fd(d)}</h1>
-<p style="color:#666;margin:4px 0 0">Released by the CFTC {pd.Timestamp(rel).strftime('%a')} {fd(rel)} 3:30 pm New York{(' (' + note + ')') if note else ''}.
-{('Next report: positions as of ' + fd(week['asof']) + ', expected ' + pd.Timestamp(week['release']).strftime('%a') + ' ' + fd(week['release']) + (' – ' + week['note'] if week['note'] else '') + '.') if week else ''}
-{('<a href="' + site + '#cot">Open the COT tab →</a>') if site else ''}</p>
 
-<h2 {H2}>The week in brief</h2>
-<ul style="margin:4px 0;padding-left:20px;line-height:1.6;font-size:14px">{''.join(f'<li>{b}</li>' for b in brief)}</ul>
+def build(idx_, rows, mk, dates):
+    d = idx_["latest"]
+    rel, note = schedule.release_for(dt.date.fromisoformat(d), twice_weekly=pd.Timestamp(d).weekday() == 0)
+    nxt = next((x for x in idx_.get("next", []) if x["asof"] > d), None)
+    site = os.environ.get("SITE_URL", "")
+    for r in rows:
+        r["_act"] = action(r, mk.get(r["id"], {}))
+    maj = [r for r in rows if mk.get(r["id"], {}).get("major") and r["_act"]]
+    key = lambda r: (RANK[r["_act"][0]], -abs(r.get("score", 0)))
+    L = sorted([r for r in maj if r["setup"] == "LONG"], key=key)
+    S = sorted([r for r in maj if r["setup"] == "SHORT"], key=key)
+    takeL = [r for r in L if r["_act"][0] == "take"]
+    takeS = [r for r in S if r["_act"][0] == "take"]
+    watch = sorted([r for r in maj if r["_act"][0] == "watch" and r.get("lvl") is not None and abs(r.get("score", 0)) >= 3],
+                   key=lambda r: -abs(r.get("score", 0)))
+    nq = next((r for r in rows if mk.get(r["id"], {}).get("sym") == "NQ"), None)
+    es = next((r for r in rows if mk.get(r["id"], {}).get("sym") == "ES"), None)
 
-<h2 {H2} style="color:{GREEN}">▲ Bullish setups – major markets</h2>{_setup_table(Lm, mk, 'long')}
-<h2 {H2} style="color:{RED}">▼ Bearish setups – major markets</h2>{_setup_table(Sm, mk, 'short')}
+    def names(xs):
+        return ", ".join(x["sym"] or x["name"] for x in (mk[r["id"]] for r in xs))
+    subject = f"COT {fd(d)}: buy {names(takeL) or 'none'} · sell {names(takeS) or 'none'} · {len(watch)} on watch"
 
-<h2 {H2}>Stock index futures (incl. NQ)</h2>
-<table cellspacing="0" style="border-collapse:collapse;width:100%"><tr>{''.join(f'<th {TH}>{h}</th>' for h in ['Market','Bias','Comm. COT 26w / 3y','Leveraged funds','Asset managers','Dealers','Week','Read'])}</tr>{''.join(eq_rows)}</table>
-<p style="font-size:12.5px;color:#444;line-height:1.55;margin:6px 0">For stock indices the 'commercials' are mostly dealers and big portfolios hedging stock,
-so COT is a weaker signal here than in grains, metals or energy. The Traders in Financial Futures columns help: <b>leveraged funds</b> (hedge funds, CTAs) chase trends,
-so a very high reading = crowded long (contrarian warning) and very low = crowded short (fuel for a squeeze); <b>asset managers</b> are slow long-only money.
-For day trading NQ, use this only as a <b>weekly lean</b>: favour intraday longs when the bias is bullish and shorts when bearish – never as an entry signal on its own.</p>
+    chip = lambda r: (f"<span style='display:inline-block;border:1px solid #ddd;border-radius:12px;padding:2px 9px;margin:2px 4px 2px 0'>"
+                      f"{label(mk[r['id']])} <span style='color:{GREEN if r['score'] > 0 else RED}'>{r['score']:+d}</span></span>")
+    wchip = lambda r: (f"<span style='display:inline-block;border:1px solid #ddd;border-radius:12px;padding:2px 9px;margin:2px 4px 2px 0'>"
+                       f"{label(mk[r['id']])} <span style='color:{GREY}'>{'buy above' if r['setup'] == 'LONG' else 'sell below'}</span> <b>{px(r['lvl'])}</b></span>")
+    row = lambda lab, col, body: (f"<tr><td style='padding:7px 10px;font-weight:700;color:{col};white-space:nowrap;vertical-align:top;width:90px'>{lab}</td>"
+                                  f"<td style='padding:7px 8px 7px 0;font-size:13px;line-height:1.7'>{body}</td></tr>")
+    todo = ("<table cellspacing='0' style='border-collapse:collapse;width:100%;background:#fafafa;border:1px solid #eee'>"
+            + row("▲ Buy", GREEN, "".join(chip(r) for r in takeL) or f"<span style='color:{GREY}'>none – no bullish setup confirmed by price in the last 2 weeks</span>")
+            + row("▼ Sell", RED, "".join(chip(r) for r in takeS) or f"<span style='color:{GREY}'>none – no bearish setup confirmed by price in the last 2 weeks</span>")
+            + row("👀 Watch", BLUE, "".join(wchip(r) for r in watch[:10]) or f"<span style='color:{GREY}'>none</span>")
+            + row("NQ / ES", "#222", eq_line(nq, mk.get(nq["id"], {}) if nq else {}) + "<br>" + eq_line(es, mk.get(es["id"], {}) if es else {}))
+            + "</table>")
 
-<h2 {H2}>All major markets</h2>
-<table cellspacing="0" style="border-collapse:collapse;width:100%"><tr>{''.join(f'<th {TH}>{h}</th>' for h in ['Group','Market','Bias','Comm. 26w','Comm. 3y','Funds','Public','Close','Week'])}</tr>{maj_rows}</table>
+    html = f"""<meta charset="utf-8"><div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:960px;color:#222">
+<h1 style="font-size:20px;margin:0">COT report – positions as of {day(d)} {fd(d)}</h1>
+<p style="color:{GREY};margin:4px 0 14px;font-size:13px">Released {day(rel)} {fd(rel)}{(' (' + note + ')') if note else ''} ·
+next report {(day(nxt['release']) + ' ' + fd(nxt['release']) + (' (' + nxt['note'] + ')' if nxt['note'] else '')) if nxt else '–'}
+{(' · <a href="' + site + '#cot">Open the COT tab →</a>') if site else ''}</p>
 
-<h2 {H2}>Other markets with a setup</h2>
-<p style="font-size:13px;line-height:1.6">{('<b>Bullish:</b> ' + escape(', '.join(f"{mk[r['id']]['name']} ({mk[r['id']]['exch']}, COT {r.get('c26', 0):.0f})" for r in Lo))) if Lo else 'Bullish: none'}<br>
-{('<b>Bearish:</b> ' + escape(', '.join(f"{mk[r['id']]['name']} ({mk[r['id']]['exch']}, COT {r.get('c26', 0):.0f})" for r in So))) if So else 'Bearish: none'}<br>
-<span style="color:#666">Strongest {len(Lo)} of {len(Lo_all)} bullish and {len(So)} of {len(So_all)} bearish (power and environmental-credit contracts left out).
-No price data for these, so no trigger or history – see the COT tab for all of them.</span></p>
+<h2 {H2} style="margin-top:0">What to do this week</h2>
+{todo}
+<p style="font-size:12px;color:#555;margin:6px 0 0"><b>Buy / Sell</b> = hedgers at an extreme (bias ±3 or more), price confirmed in the last 2 weeks, and this market's
+past signals haven't done worse than a normal week. Still check the chart and use a stop. <b>Watch</b> = the setup is there but price hasn't turned –
+it becomes a candidate on a weekly close past the level.</p>
 
-<h2 {H2}>How to read this – and should you take the trade?</h2>
-<div style="font-size:13px;line-height:1.6;color:#333">
-<p><b>COT Index (0–100)</b>: where this week's net position sits in its range of the last 26 weeks (3y = last 156 weeks).
-<b style="color:{GREEN}">80+</b> = most long in 6 months, <b style="color:{RED}">20 or less</b> = most short. For commercials (hedgers) high is bullish;
-for funds and the public it is read the other way round.</p>
-<p><b>Bias score</b>: commercials 26w (±1 to ±3) + commercials 3y (±1) + funds (±1, reversed) + public (±1, reversed) + leveraged funds for financials (±1, reversed)
-+ commercials buying into falling prices / selling into rising prices (±1). +5 or more = strong bullish, –5 or less = strong bearish.
-<b>One-sided</b> = commercials at an extreme and both funds and the public at the opposite extreme – the setup Williams likes most.</p>
-<p><b>Should you take it?</b> Not on COT alone. Commercials are often weeks early. Williams' rule: COT gives the direction, price gives the entry.
-Take a long only when the setup is there <i>and</i> price has turned (weekly close above the prior week's high – "Triggered"), put the stop under the recent swing low,
-and size it so a loss is small. "Waiting for price" means watch it, don't buy it. Skip setups where price is still crashing, where the history column shows
-no edge over "any week", or where the market is illiquid.</p>
-<p><b>History column</b>: how this market's own past signals did 8 weeks later (since 2006). Across all majors: bullish setups won
-{lt.get('win8', '–')}% of the time once triggered (n={lt.get('n', 0)}) and {ls.get('win8', '–')}% as plain setups (n={ls.get('n', 0)});
-bearish triggered {st_.get('win8', '–')}% (n={st_.get('n', 0)}), plain {ss.get('win8', '–')}% (n={ss.get('n', 0)}); any random week was up {base if base is not None else '–'}% of the time.
-Small samples are noisy, and past results don't promise future ones.</p>
-<p style="color:#666">Data: CFTC Commitments of Traders (Legacy and Traders in Financial Futures, futures only), positions as of the report date.
-Prices: Yahoo Finance continuous contracts, weekly close of the release week. Not financial advice.</p>
-</div></div>"""
+<h2 {H2} style="color:{GREEN}">▲ Bullish setups (major futures)</h2>{setup_table(L, mk, 'long')}
+<h2 {H2} style="color:{RED}">▼ Bearish setups (major futures)</h2>{setup_table(S, mk, 'short')}
+
+<p style="font-size:12px;color:#555;line-height:1.6;margin:14px 0 0">
+<b>Hedgers</b> (commercials) 80+ = bullish, 20 or less = bearish · <b>Crowd</b> (funds · public) is read the other way: 20 or less = bullish (green) ·
+<b>Bias</b> +5 or more = strong bullish, –5 or less = strong bearish · <b>Edge</b> = how this market's past signals did 8 weeks later vs a normal week.
+<b>Symbols</b>: type the symbol plus 1! in TradingView (6N1!, ZC1!, NQ1!), or click it; no exchange shown = CME.
+Full notes and all markets are on the COT tab. Not financial advice.</p>
+</div>"""
     return subject, html
 
 
-def send(idx, rows, mk, dates):
-    subject, html = build(idx, rows, mk, dates)
+def send(idx_, rows, mk, dates):
+    subject, html = build(idx_, rows, mk, dates)
     (ROOT / "data" / "cot" / "last_email.html").write_text(html)
     user, pwd, to = (os.environ.get(k) for k in ("SMTP_USER", "SMTP_PASSWORD", "EMAIL_TO"))
     if not (user and pwd and to):

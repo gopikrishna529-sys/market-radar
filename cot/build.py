@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from .markets import MAJORS, NAME_RULES, SUBGROUP_MAP
+from .markets import EXCH_SHORT, MAJORS, NAME_RULES, SUBGROUP_MAP, SYMBOLS, TV_PREFIX
 from . import schedule
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -469,7 +469,12 @@ def main():
         st, ev = market_stats(rows) if m.get("ticker") in prices else (None, [])
         if st:
             stats_pool.append((group, ev))
+        sym, ex = SYMBOLS.get(code, (None, None))
+        if not ex:
+            raw = cname.split(" - ")[-1].strip().upper() if " - " in cname else ""
+            ex = EXCH_SHORT.get(raw) or raw.title()
         info = {"id": code, "name": nice, "cftc": cname, "exch": exch, "group": group, "major": bool(m),
+                "sym": sym, "ex": ex, "tv": f"{TV_PREFIX[ex]}:{sym}1!" if sym and ex in TV_PREFIX else None,
                 "ticker": m.get("ticker"), "fin": bool(tg is not None and len(tg)), "stats": st}
         markets.append(info)
         # market file (chart + history)
