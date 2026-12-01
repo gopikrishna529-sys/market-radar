@@ -77,7 +77,7 @@ async function viewCOT(date, sel){
   const show = r => !COT.major || r.m.major;
   const L = rows.filter(r => r.setup === "LONG" && show(r)).sort(cmp), S = rows.filter(r => r.setup === "SHORT" && show(r)).sort(cmp);
   const groups = [...new Set(idx.markets.map(m => m.group))].sort();
-  const li = (a, f = x => esc(x)) => a && a.length ? a.map(f).join(", ") : '<span class="muted">none</span>';
+  const li = (a, f = x => esc(x), max = 15) => a && a.length ? a.slice(0, max).map(f).join(", ") + (a.length > max ? ` <span class="muted">+${a.length - max} more</span>` : "") : '<span class="muted">none</span>';
   const pool = (idx.pooled || {})["All majors"] || {}, base8 = (idx.pooled || {})._base_up8;
 
   const setupTable = (list, side) => list.length ? `<div class="tbl-wrap"><table class="cot-set"><thead><tr><th>Market</th><th>Bias</th><th class="r" data-tip="Commercials' COT Index: 26 weeks / 3 years">Comm. 26w / 3y</th><th class="r" data-tip="Large speculators (funds) / small speculators (public), 26-week COT Index – read in reverse">Funds / public</th><th>Status</th><th>History (8 wks)</th></tr></thead><tbody>
@@ -100,7 +100,7 @@ async function viewCOT(date, sel){
   <div class="kpis">
     <div class="kpi"><div class="l">Bullish setups</div><div class="v up">${COT.major ? s.long_major : s.long}</div><div class="s">${s.long_trig} triggered (all markets)</div></div>
     <div class="kpi"><div class="l">Bearish setups</div><div class="v down">${COT.major ? s.short_major : s.short}</div><div class="s">${s.short_trig} triggered (all markets)</div></div>
-    <div class="kpi"><div class="l">One-sided markets</div><div class="v gold">${(s.one_sided || []).length}</div><div class="s">commercials vs everyone else</div></div>
+    <div class="kpi"><div class="l">One-sided (all markets)</div><div class="v gold">${(s.one_sided || []).length}</div><div class="s">commercials vs everyone else</div></div>
     <div class="kpi"><div class="l">Majors bullish / bearish</div><div class="v"><span class="up">${s.bull_major}</span> / <span class="down">${s.bear_major}</span></div><div class="s">bias score ±3 or more, of ${s.n_major}</div></div>
     <div class="kpi"><div class="l">Next report</div><div class="v" style="font-size:17px">${nxt ? cotDay(nxt.release) + " " + fd(nxt.release) : "–"}</div><div class="s">${nxt ? `positions as of ${fd(nxt.asof)}${nxt.note ? " · " + esc(nxt.note) : ""}` : ""}${idx.twice_weekly ? " · twice-weekly schedule" : ""}</div></div>
   </div>
@@ -110,6 +110,7 @@ async function viewCOT(date, sel){
       <li><b class="up">${s.long}</b> markets have a bullish COT setup (${s.long_major} majors) and <b class="down">${s.short}</b> a bearish one (${s.short_major} majors). Price has confirmed on <b>${s.long_trig}</b> long and <b>${s.short_trig}</b> short setups.</li>
       <li>New this week – longs: ${li(s.new_long)}; shorts: ${li(s.new_short)}.</li>
       <li>One-sided (commercials at an extreme, funds and the public on the other side): ${li(s.one_sided)}.</li>
+      <li class="muted" style="list-style:none;margin-left:-18px;font-size:12px">Counts and lists here leave out electricity and environmental-credit contracts (they're still in the All markets table). Majors are listed first.</li>
       <li>Commercials bought the most (% of open interest): ${li(s.comm_buy, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}. Sold the most: ${li(s.comm_sell, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
       <li>Biggest price moves this week (majors): ${li(s.up, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}; ${li(s.down, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
     </ul></div>

@@ -110,8 +110,8 @@ def build(idx, rows, mk, dates):
                f"{len(Sm)} short ({sum(1 for r in Sm if (r.get('status') or '').startswith('Triggered'))} triggered) in major futures"
                + (f" · NQ {nq['bias']}" if nq else ""))
 
-    def li(items, f):
-        return ", ".join(f(x) for x in items) if items else "none"
+    def li(items, f, mx=15):
+        return (", ".join(f(x) for x in items[:mx]) + (f" +{len(items) - mx} more" if len(items) > mx else "")) if items else "none"
     brief = [
         f"<b>{len(L)}</b> markets have a <span style='color:{GREEN}'>bullish COT setup</span> ({sm['long_major']} of them majors) and "
         f"<b>{len(S)}</b> a <span style='color:{RED}'>bearish</span> one ({sm['short_major']} majors). "

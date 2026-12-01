@@ -584,21 +584,27 @@ def _short(v):
     return v
 
 
+SUMMARY_SKIP = {"Power", "Emissions & credits"}   # left out of the weekly brief and counts (still in the table)
+
+
 def week_summary(rows, mk):
     def nm(r):
         return mk.get(r["id"], {}).get("name", r["id"])
+    rows = [r for r in rows if mk.get(r["id"], {}).get("group") not in SUMMARY_SKIP]
+    rank = lambda xs: sorted(xs, key=lambda r: (0 if mk.get(r["id"], {}).get("major") else 1, -abs(r.get("score", 0))))
     majors = [r for r in rows if mk.get(r["id"], {}).get("major")]
     L = [r for r in rows if r.get("setup") == "LONG"]
     S = [r for r in rows if r.get("setup") == "SHORT"]
     trig = lambda xs: [r for r in xs if (r.get("status") or "").startswith("Triggered")]
     mv = sorted([r for r in majors if "wk" in r], key=lambda r: r["wk"])
-    flow = sorted([r for r in rows if "cchg" in r and r.get("oi")], key=lambda r: r["cchg"] / r["oi"])
+    flow = sorted([r for r in rows if "cchg" in r and (r.get("oi") or 0) >= 20000], key=lambda r: r["cchg"] / r["oi"])
     return {
         "long": len(L), "short": len(S), "long_trig": len(trig(L)), "short_trig": len(trig(S)),
         "long_major": sum(1 for r in L if mk.get(r["id"], {}).get("major")),
         "short_major": sum(1 for r in S if mk.get(r["id"], {}).get("major")),
-        "one_sided": [nm(r) for r in rows if r.get("one")],
-        "new_long": [nm(r) for r in L if r.get("fresh")], "new_short": [nm(r) for r in S if r.get("fresh")],
+        "one_sided": [nm(r) for r in rank([r for r in rows if r.get("one")])],
+        "new_long": [nm(r) for r in rank([r for r in L if r.get("fresh")])],
+        "new_short": [nm(r) for r in rank([r for r in S if r.get("fresh")])],
         "up": [[nm(r), r["wk"]] for r in mv[::-1][:5] if r["wk"] > 0],
         "down": [[nm(r), r["wk"]] for r in mv[:5] if r["wk"] < 0],
         "comm_buy": [[nm(r), round(100 * r["cchg"] / r["oi"], 1)] for r in flow[::-1][:5] if r["cchg"] > 0],
