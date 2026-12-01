@@ -11,6 +11,9 @@ const cotCol = s => s >= 3 ? "var(--up)" : s >= 1 ? "#7fcfc6" : s <= -3 ? "var(-
 const cotIdx = (v, rev) => v == null ? '<span class="muted">–</span>'
   : `<span style="color:${(rev ? v <= COT_LO : v >= COT_HI) ? "var(--up)" : (rev ? v >= COT_HI : v <= COT_LO) ? "var(--down)" : "var(--text)"};font-weight:${v >= COT_HI || v <= COT_LO ? 700 : 400}">${Math.round(v)}</span>`;
 const cotPill = r => `<span class="pill" style="background:${cotCol(r.score)}22;color:${cotCol(r.score)}" data-tip="${esc(cotWhy(r).join("<br>") || "No points either way")}">${cotBias(r.score)} ${r.score > 0 ? "+" : ""}${r.score}</span>`;
+const cotNet = (v, who) => v == null ? "" : `${who} net ${v >= 0 ? "LONG" : "SHORT"} ${Math.abs(Math.round(v)).toLocaleString()} contracts`;
+function cotTipH(r){ return esc(`<b>Hedgers (commercials)</b><br>${cotNet(r.cnet, "Now")}<br>26w ${r.c26 ?? "–"} = ${r.c26 ?? "–"}% of the way from their most short (0) to their most long (100) of the last 26 weeks<br>3y ${r.c156 ?? "–"} = the same over 3 years<br>80+ = bullish, 20 or less = bearish`); }
+function cotTipC(r){ return esc(`<b>Crowd</b> – same 0–100 scale vs their own last 26 weeks, read in reverse<br>Funds ${r.s26 ?? "–"}: ${cotNet(r.snet, "") || "–"}<br>Public ${r.n26 ?? "–"}: ${cotNet(r.nnet, "") || "–"}<br>20 or less = near their most short = bullish; 80+ = near their most long = bearish`); }
 const cotK = v => v == null ? "–" : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.abs(v) >= 1e4 ? (v / 1e3).toFixed(1) + "k" : Math.round(v).toLocaleString();
 const cotTrig = st => (st || "").startsWith("Triggered");
 
@@ -51,14 +54,14 @@ function cotSays(r, m){
   }
   return t;
 }
-/* "Natural Gas (NG · NYMEX)" - symbol links to TradingView; the exchange is shown only when it isn't CME */
+/* "Natural Gas (NG · NYMEX)" - symbol links to TradingView; followed by its exchange */
 function cotLabel(m, opt = {}){
-  const ex = m.ex && m.ex !== "CME" ? m.ex : "";
+  const ex = m.ex || "";
   const tag = m.sym ? (m.tv ? `<a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(m.tv)}" target="_blank" rel="noopener" class="cotsym" data-tip="Open ${esc(m.tv)} on TradingView (type ${esc(m.sym)}1! in TradingView)" onclick="event.stopPropagation()">${esc(m.sym)}</a>` : esc(m.sym)) + (ex ? " · " + esc(ex) : "")
                     : ex ? esc(ex) : "";
   return `${opt.bold === false ? esc(m.name) : `<b>${esc(m.name)}</b>`}${tag ? ` <span class="muted" style="font-weight:400">(${tag})</span>` : ""}`;
 }
-const cotLabelTxt = m => m.name + (m.sym ? ` (${m.sym}${m.ex && m.ex !== "CME" ? " · " + m.ex : ""})` : m.ex && m.ex !== "CME" ? ` (${m.ex})` : "");
+const cotLabelTxt = m => m.name + (m.sym ? ` (${m.sym}${m.ex ? " · " + m.ex : ""})` : m.ex ? ` (${m.ex})` : "");
 const cotTrigAgo = st => !st || !st.startsWith("Triggered") ? null : st === "Triggered this week" ? 0 : +st.split(" ")[1];
 /* the plain-English action for a setup */
 function cotAction(r){
@@ -137,7 +140,7 @@ async function viewCOT(date, sel){
       <td>${cotLabel(r.m)}${r.one ? ' <span class="pill" style="background:#f5c54222;color:var(--gold)" data-tip="Hedgers at an extreme while funds AND the public are at the opposite extreme – the strongest version">ONE-SIDED</span>' : ""}${r.fresh ? ' <span class="pill" style="background:#4c9ffe22;color:var(--accent)">NEW</span>' : ""}
         <div class="muted" style="font-size:11.5px">${esc(r.m.group)}${r.wk != null ? ` · this week <span class="${cls(r.wk)}">${pct(r.wk, 1)}</span>` : ""}</div></td>
       <td style="white-space:normal;min-width:230px">${cotActPill(r.act)} <span style="font-size:12.5px">${esc(r.act ? r.act.txt : "")}</span></td>
-      <td>${cotPill(r)}</td><td class="r">${cotIdx(r.c26)} · ${cotIdx(r.c156)}</td><td class="r">${cotIdx(r.s26, 1)} · ${cotIdx(r.n26, 1)}</td>
+      <td>${cotPill(r)}</td><td class="r" data-tip="${cotTipH(r)}">${cotIdx(r.c26)} · ${cotIdx(r.c156)}</td><td class="r" data-tip="${cotTipC(r)}">${cotIdx(r.s26, 1)} · ${cotIdx(r.n26, 1)}</td>
       <td style="font-size:12.5px">${cotHist(r.m, side)}</td></tr>`).join("")}</tbody></table></div>`
     : `<div class="empty" style="padding:18px 0">No ${side === "long" ? "bullish" : "bearish"} setups${COT.major ? " in the major markets" : ""} this week.</div>`;
 
@@ -170,7 +173,7 @@ async function viewCOT(date, sel){
         <li>Biggest price moves (majors): ${li(s.up, x => `${esc(x[0])} <span class="up">${pct(x[1], 1)}</span>`)}; ${li(s.down, x => `${esc(x[0])} <span class="down">${pct(x[1], 1)}</span>`)}.</li>
         <li class="muted">Leaves out electricity and environmental-credit contracts.</li></ul></details>
   </div>
-  <div class="cotkey"><span><b>Hedgers</b> 80+ = bullish, 20 or less = bearish</span><span><b>Crowd</b> (funds · public) read in reverse: 20 or less = bullish (shown green)</span><span><b>Bias</b> +5 or more = strong bullish, –5 or less = strong bearish (hover for the points)</span><span><b>Edge</b> = past signals vs a normal week</span></div>
+  <div class="cotkey"><span><b>Hedgers</b> 0–100 = where their net position sits between their most short (0) and most long (100) of the last 26 wks · 3 yrs; 80+ = bullish</span><span><b>Crowd</b> (funds · public) read in reverse: 20 or less = bullish (shown green)</span><span><b>Bias</b> max +7 (+8 for financial futures); +5 or more = strong bullish, –5 or less = strong bearish (hover for the points)</span><span><b>Edge</b> = past signals vs a normal week</span></div>
   <div class="card"><h3><span class="up">▲ Bullish setups</span> <small>hedgers' COT Index ≥ ${COT_HI} · best first</small></h3>${setupTable(L, "long")}</div>
   <div class="card"><h3><span class="down">▼ Bearish setups</span> <small>hedgers' COT Index ≤ ${COT_LO}</small></h3>${setupTable(S, "short")}</div>
   <div class="card"><h3>Stock index futures <small>with the Traders in Financial Futures report</small></h3>
@@ -303,14 +306,14 @@ function cotHelp(idx, pool, base8){
   const w = (x, h = 8) => x["win" + h] == null ? "–" : x["win" + h] + "%";
   return `<div class="note" style="margin-top:10px;font-size:13px;color:#c8d0da;line-height:1.7;columns:2 420px;column-gap:28px">
   <p><b>Reading a row – example.</b> "NZ Dollar (6N) · Hedgers 98 · 98 · Crowd 3 · 15 · Strong bullish +7": hedgers are about as long as they've been in 6 months (98) and in 3 years (98); funds (3) and the public (15) are about as short as they've been – the crowd is on the other side. The score adds it up: +3 hedgers, +1 hedgers 3y, +1 funds, +1 public, +1 hedgers buying into a falling price = +7. Then the <b>Action</b> column tells you whether price has confirmed it.</p>
-  <p><b>Symbols.</b> Shown in brackets – e.g. Corn (ZC · CBOT), Gold (GC · COMEX), Cocoa (CC · ICE US); no exchange shown = CME. In TradingView type the symbol plus <b>1!</b> for the continuous contract (6N1!, ZC1!, NQ1!), or click the symbol here.</p>
+  <p><b>Symbols.</b> Shown in brackets – e.g. Corn (ZC · CBOT), Gold (GC · COMEX), Cocoa (CC · ICE US), NZ Dollar (6N · CME). In TradingView type the symbol plus <b>1!</b> for the continuous contract (6N1!, ZC1!, NQ1!), or click the symbol here.</p>
   <p><b>What the COT report is.</b> Every week the CFTC publishes who holds futures positions: <b>commercials</b> (producers and users hedging their business – farmers, miners, oil companies, banks), <b>large speculators</b> (funds, CTAs – mostly trend followers) and <b>small speculators</b> (the public). Positions are as of Tuesday's close and released Friday 3:30 pm New York – Saturday morning in Melbourne. The CFTC has announced a move to two reports a week (Monday positions on Wednesday, Wednesday positions on Friday); this tab picks that up by itself when it starts, and marks Monday reports as "mid-week".</p>
   <p><b>Holidays.</b> When a US federal holiday falls on the Wednesday, Thursday or Friday of the week, the release moves to the next business day (usually Monday) – e.g. Thanksgiving, Christmas, New Year. If Tuesday is a holiday, Monday's positions are used. The "Next report" box shows the expected date with the reason.</p>
   <p><b>Williams' idea.</b> Commercials buy when prices are low and sell when prices are high – it's their business. So when they are buying more than at any time in the last 6 months, the downside is usually getting tired; when they are selling more than ever, the upside is. They are not good timers – they are often weeks early – which is why the COT is a <b>setup</b>, never an entry.</p>
   <p><b>COT Index (0–100).</b> Where this week's net position (longs – shorts) sits between its lowest and highest of the last 26 weeks (Williams' lookback); "3y" uses 156 weeks for context. <span class="up">80+</span> = most long in 6 months, <span class="down">20 or less</span> = most short. For commercials, high is bullish. For funds and the public it's the opposite: when they are the most long they've been, there's no one left to buy.</p>
   <p><b>Setups.</b> <span class="up">Bullish</span> when the commercials' 26-week index is ≥ 80, <span class="down">bearish</span> when ≤ 20. <b>NEW</b> = it reached the zone this week. <b>ONE-SIDED</b> = commercials at an extreme and both funds and the public at the opposite extreme – the strongest version.</p>
   <p><b>Triggers.</b> The price confirmation: a weekly close (the Friday of the release week) above the previous week's high for longs, below the previous week's low for shorts. "Waiting" shows the level that would trigger it. "Triggered 2 wks ago" = it fired recently and the setup is still on.</p>
-  <p><b>Bias score</b> (hover any bias to see its points): commercials 26w ±1 to ±3, commercials 3y ±1, funds ±1 (reversed), public ±1 (reversed), leveraged funds ±1 (reversed, financial futures only), and ±1 when commercials have been buying into a falling market (or selling into a rising one) over 4 weeks. <b>+5 or more = strong bullish</b>, +3/+4 bullish, +1/+2 leaning; the same below zero for bearish.</p>
+  <p><b>Bias score</b> (hover any bias to see its points): commercials 26w ±1 to ±3, commercials 3y ±1, funds ±1 (reversed), public ±1 (reversed), leveraged funds ±1 (reversed, financial futures only), and ±1 when commercials have been buying into a falling market (or selling into a rising one) over 4 weeks. <b>+5 or more = strong bullish</b>, +3/+4 bullish, +1/+2 leaning; the same below zero for bearish. The highest possible is +7 (+8 for financial futures, which also count hedge funds).</p>
   <p><b>History / probability.</b> For every market with prices we replay the same rules since 2006 – using only the data that was out at the time – and count how often the price was higher (longs) or lower (shorts) 4, 8 and 13 weeks after the release. Compare with "any week": the edge is the difference, not the % itself. Across all major markets: bullish triggered setups won <b>${w(p("long_trig"))}</b> after 8 weeks (n=${p("long_trig").n || 0}), plain bullish setups <b>${w(p("long_setup"))}</b> (n=${p("long_setup").n || 0}); bearish triggered <b>${w(p("short_trig"))}</b> (n=${p("short_trig").n || 0}), plain <b>${w(p("short_setup"))}</b> (n=${p("short_setup").n || 0}); a random week was up ${base8 ?? "–"}% of the time. Few signals = unreliable numbers, and the past doesn't promise the future.</p>
   <p><b>Should I take the trade?</b> Only when all of these line up: (1) a setup – ideally one-sided or a bias of ±5; (2) the price trigger has fired; (3) this market's history shows its signals beat "any week"; (4) you can place a stop beyond the recent swing (Williams uses the swing low/high) and the size keeps the loss small. "Waiting for price" = put it on a watchlist, don't trade it. Skip it if price is still crashing (or rocketing) against the setup, if the market is thin, or if the trigger is far away. COT works best in commodities (grains, softs, meats, metals, energy) and reasonably in currencies and bonds.</p>
   <p><b>Stock indices and NQ.</b> In equity futures the commercials are dealers and portfolio hedgers, so the classic signal is weaker – a bullish COT bias is a <b>lean, not a buy signal</b>. Read it with the Traders in Financial Futures columns: leveraged funds ≤ 20 (crowded short) has often come before sharp squeezes higher; ≥ 80 (crowded long) before shake-outs. For day trading NQ: when the weekly bias is bullish, prefer long setups intraday and be quicker to take profit on shorts; when bearish, the reverse; when neutral, trade your intraday signals as usual. Never hold a day trade overnight because of COT.</p>

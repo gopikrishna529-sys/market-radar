@@ -37,10 +37,10 @@ def px(v):
 
 
 def label(m):
-    """Natural Gas (NG · NYMEX) - exchange only when it isn't CME; the symbol links to TradingView."""
+    """Natural Gas (NG · NYMEX) - always with its exchange; the symbol links to TradingView."""
     name = escape(m.get("name", ""))
     sym, ex = m.get("sym"), m.get("ex")
-    ex = ex if ex and ex != "CME" else ""
+    ex = ex or ""
     if sym:
         s = escape(sym)
         if m.get("tv"):
@@ -202,9 +202,9 @@ it becomes a candidate on a weekly close past the level.</p>
 <h2 {H2} style="color:{RED}">▼ Bearish setups (major futures)</h2>{setup_table(S, mk, 'short')}
 
 <p style="font-size:12px;color:#555;line-height:1.6;margin:14px 0 0">
-<b>Hedgers</b> (commercials) 80+ = bullish, 20 or less = bearish · <b>Crowd</b> (funds · public) is read the other way: 20 or less = bullish (green) ·
-<b>Bias</b> +5 or more = strong bullish, –5 or less = strong bearish · <b>Edge</b> = how this market's past signals did 8 weeks later vs a normal week.
-<b>Symbols</b>: type the symbol plus 1! in TradingView (6N1!, ZC1!, NQ1!), or click it; no exchange shown = CME.
+<b>Hedgers</b> (commercials): where their net position sits between their most short (0) and most long (100) of the last 26 weeks · 3 years – 80+ = bullish · <b>Crowd</b> (funds · public) is read the other way: 20 or less = bullish (green) ·
+<b>Bias</b> max +7 (+8 for financial futures); +5 or more = strong bullish · <b>Edge</b> = how this market's past signals did 8 weeks later vs a normal week.
+<b>Symbols</b>: type the symbol plus 1! in TradingView (6N1!, ZC1!, NQ1!), or click it.
 Full notes and all markets are on the COT tab. Not financial advice.</p>
 </div>"""
     return subject, html
