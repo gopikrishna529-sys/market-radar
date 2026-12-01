@@ -11,9 +11,4 @@ legacy: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_mar
 tff: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'dealer_long': 'dealer_positions_long_all', 'dealer_short': 'dealer_positions_short_all', 'am_long': 'asset_mgr_positions_long', 'am_short': 'asset_mgr_positions_short', 'lev_long': 'lev_money_positions_long', 'lev_short': 'lev_money_positions_short'}
   tff: 19,462 rows
 prices: 43/43 tickers (all ok)
-/home/runner/work/market-radar/market-radar/cot/build.py:446: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
-  twice = bool(((leg["date"] >= latest - pd.Timedelta(days=21)) & (leg["date"].dt.weekday.isin([0, 2]))).any())
-/home/runner/work/market-radar/market-radar/cot/build.py:546: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  idx = {"updated_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "latest": latest.strftime("%Y-%m-%d"),
 wrote 261 week files, 358 market files
-COT e-mail sent to gopikrishna529@gmail.com: COT 24-Nov-26: 135 long (8 triggered) · 78 short (6 triggered) · NQ Leaning bearish
