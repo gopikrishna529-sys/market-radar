@@ -721,7 +721,9 @@
    "vs_ema": 6.6,
    "to_target": 15.0,
    "chg": -0.03,
-   "cost": 164.74
+   "cost": 164.74,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "DD",
@@ -742,7 +744,9 @@
    "vs_ema": 7.6,
    "to_target": 10.6,
    "chg": -1.72,
-   "cost": 154.58
+   "cost": 154.58,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "ITT",
@@ -763,7 +767,9 @@
    "vs_ema": 8.8,
    "to_target": 15.6,
    "chg": 1.78,
-   "cost": 224.5
+   "cost": 224.5,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "OUT",
@@ -784,7 +790,9 @@
    "vs_ema": 3.2,
    "to_target": 16.1,
    "chg": 0.22,
-   "cost": 32.39
+   "cost": 32.39,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
