@@ -12,7 +12,7 @@ on:
     - cron: "15 21 * * 3"     # Wednesday release (twice-weekly schedule)
     - cron: "15 21 * * 1,2"   # Monday / Tuesday: holiday-delayed releases
     - cron: "0 14 * * 6"      # Saturday catch-up
-  push:
+  push:                     # code changes: rebuild the data and website, no e-mail
     branches: [main]
     paths: ["cot/**", ".github/workflows/cot.yml"]
   workflow_dispatch:
@@ -60,7 +60,7 @@ jobs:
         run: |
           mkdir -p data/cot
           set -o pipefail
-          python -m cot.build ${{ inputs.force && '--force' || '' }} 2>&1 | tee data/cot/last_run.log
+          python -m cot.build ${{ github.event_name == 'push' && '--force --no-email' || (inputs.force && '--force' || '') }} 2>&1 | tee data/cot/last_run.log
           if [ -n "$(git status --porcelain data/cot/index.json)" ]; then echo "new=1" >> "$GITHUB_OUTPUT"; fi
 
       - name: Save COT data to the repository

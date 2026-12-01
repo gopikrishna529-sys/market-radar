@@ -95,15 +95,19 @@ def build(idx, rows, mk, dates):
     L = sorted([r for r in rows if r.get("setup") == "LONG"], key=order)
     S = sorted([r for r in rows if r.get("setup") == "SHORT"], key=order)
     Lm, Sm = [r for r in L if mk.get(r["id"], {}).get("major")], [r for r in S if mk.get(r["id"], {}).get("major")]
-    Lo, So = [r for r in L if not mk.get(r["id"], {}).get("major")], [r for r in S if not mk.get(r["id"], {}).get("major")]
+    skip = {"Power", "Emissions & credits"}
+    oth = lambda xs: sorted([r for r in xs if not mk.get(r["id"], {}).get("major") and mk.get(r["id"], {}).get("group") not in skip],
+                            key=lambda r: -abs(r.get("score", 0)))
+    Lo_all, So_all = oth(L), oth(S)
+    Lo, So = Lo_all[:25], So_all[:25]
     from .build import week_summary
     sm = week_summary(rows, mk)
     eq = [r for r in rows if mk.get(r["id"], {}).get("group") == "Equities" and mk.get(r["id"], {}).get("major")]
     nq = next((r for r in eq if mk[r["id"]].get("ticker") == "NQ=F"), None)
     site = os.environ.get("SITE_URL", "")
 
-    subject = (f"COT {fd(d)}: {len(L)} long ({sum(1 for r in L if (r.get('status') or '').startswith('Triggered'))} triggered) · "
-               f"{len(S)} short ({sum(1 for r in S if (r.get('status') or '').startswith('Triggered'))} triggered)"
+    subject = (f"COT {fd(d)}: {len(Lm)} long ({sum(1 for r in Lm if (r.get('status') or '').startswith('Triggered'))} triggered) · "
+               f"{len(Sm)} short ({sum(1 for r in Sm if (r.get('status') or '').startswith('Triggered'))} triggered) in major futures"
                + (f" · NQ {nq['bias']}" if nq else ""))
 
     def li(items, f):
@@ -164,7 +168,8 @@ For day trading NQ, use this only as a <b>weekly lean</b>: favour intraday longs
 <h2 {H2}>Other markets with a setup</h2>
 <p style="font-size:13px;line-height:1.6">{('<b>Bullish:</b> ' + escape(', '.join(f"{mk[r['id']]['name']} ({mk[r['id']]['exch']}, COT {r.get('c26', 0):.0f})" for r in Lo))) if Lo else 'Bullish: none'}<br>
 {('<b>Bearish:</b> ' + escape(', '.join(f"{mk[r['id']]['name']} ({mk[r['id']]['exch']}, COT {r.get('c26', 0):.0f})" for r in So))) if So else 'Bearish: none'}<br>
-<span style="color:#666">No price data for these, so no trigger or history – see the COT tab for details.</span></p>
+<span style="color:#666">Strongest {len(Lo)} of {len(Lo_all)} bullish and {len(So)} of {len(So_all)} bearish (power and environmental-credit contracts left out).
+No price data for these, so no trigger or history – see the COT tab for all of them.</span></p>
 
 <h2 {H2}>How to read this – and should you take the trade?</h2>
 <div style="font-size:13px;line-height:1.6;color:#333">

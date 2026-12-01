@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from .markets import MAJORS, SUBGROUP_MAP
+from .markets import MAJORS, NAME_RULES, SUBGROUP_MAP
 from . import schedule
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -443,7 +443,7 @@ def main():
         tff = None
     prices = fetch_prices([m["ticker"] for m in majors.values() if m.get("ticker")])
 
-    twice = bool(((leg["date"] >= latest - pd.Timedelta(days=21)) & (leg["date"].dt.weekday.isin([0, 2]))).any())
+    twice = bool(((leg["date"] >= latest - pd.Timedelta(days=21)) & (leg["date"].dt.day_of_week.isin([0, 2]))).any())
     names = leg.sort_values("date").groupby("code").last()
 
     markets, per_week, stats_pool = [], {}, []
@@ -455,8 +455,11 @@ def main():
         m = majors.get(code, {})
         nrow = names.loc[code]
         cname = str(nrow["name"])
-        group = m.get("group") or SUBGROUP_MAP.get(str(nrow.get("subgroup", "")).upper().strip()) or \
-            str(nrow.get("group", "Other")).title() or "Other"
+        group = m.get("group") or next((gname for rx, gname in NAME_RULES if re.search(rx, cname.split(" - ")[0], re.I)), None) \
+            or SUBGROUP_MAP.get(str(nrow.get("subgroup", "")).upper().strip())
+        if not group:
+            cg = str(nrow.get("group", "")).strip().upper()
+            group = {"AGRICULTURE": "Other commodities", "NATURAL RESOURCES": "Energy", "FINANCIAL INSTRUMENTS": "Other financial"}.get(cg, "Other")
         nice = m.get("name") or re.sub(r"\s+", " ", cname.split(" - ")[0]).title()
         exch = cname.split(" - ")[-1].title() if " - " in cname else ""
         equity = group == "Equities"
@@ -543,7 +546,7 @@ def main():
     for f in (OUT / "weeks").glob("*.json"):
         if f.stem not in keep:
             f.unlink()
-    idx = {"updated_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"), "latest": latest.strftime("%Y-%m-%d"),
+    idx = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "latest": latest.strftime("%Y-%m-%d"),
            "dates": [d.strftime("%Y-%m-%d") for d in dates], "twice_weekly": twice,
            "next": schedule.next_releases(latest.date(), twice, dt.date.today()),
            "markets": [{k: v for k, v in m.items()} for m in markets], "pooled": pooled,

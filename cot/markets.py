@@ -68,8 +68,19 @@ MAJORS = [
 # CFTC subgroup names -> the groups used on the website (for the markets that are not in MAJORS)
 SUBGROUP_MAP = {
     "GRAINS": "Grains", "OILSEED AND PRODUCTS": "Grains", "SOFTS": "Softs", "LIVESTOCK": "Livestock",
-    "DAIRY PRODUCTS": "Livestock", "PRECIOUS METALS": "Metals", "BASE METALS": "Metals",
-    "PETROLEUM AND PRODUCTS": "Energy", "NATURAL GAS AND PRODUCTS": "Energy", "ELECTRICITY": "Energy",
+    "DAIRY PRODUCTS": "Dairy", "PRECIOUS METALS": "Metals", "BASE METALS": "Metals",
+    "PETROLEUM AND PRODUCTS": "Energy", "NATURAL GAS AND PRODUCTS": "Energy", "ELECTRICITY": "Power",
     "CURRENCY": "Currencies", "CURRENCY(NON-MAJOR)": "Currencies", "INTEREST RATES": "Rates",
-    "STOCK INDICES": "Equities", "OTHER FINANCIAL INSTRUMENTS": "Other financial", "EMISSIONS": "Other",
+    "STOCK INDICES": "Equities", "OTHER FINANCIAL INSTRUMENTS": "Other financial", "EMISSIONS": "Emissions & credits",
 }
+
+# Name rules for the other markets (checked first, in order) - the CFTC's own groups are too broad
+NAME_RULES = [
+    (r"\bRECS?\b|SREC|\bRINS?\b|CARBON|LOW CARBON|RGGI|EMISSION|ALTER ENERGY CREDIT|SOLAR|ALLOWANCE", "Emissions & credits"),
+    (r"PEAK|OFF-PK|OFF PK|\bPJM\b|MISO|ERCOT|CAISO|\bSP-?15\b|MID-C|NEPOOL|ISO NE|NYISO|PALO VERDE|\bHUB\b.*\b(DA|RT)\b|ELECTRIC|POWER", "Power"),
+    (r"BITCOIN|ETHER|\bPERP\b|SOLANA|\bSOL\b|XRP|CARDANO|DOGECOIN|LITECOIN|AVALANCHE|POLKADOT|CHAINLINK|STELLAR|SHIBA|SUI\b|ZCASH|ONDO|HBAR|CRYPTO", "Crypto"),
+    (r"\bUST\b|TREASURY|FED FUNDS|SOFR|SHORT TERM RATE|EURODOLLAR|\bERIS\b|SWAP|T-NOTE|T-BOND|\bBOND\b|INT RATE", "Rates"),
+    (r"E-MINI|S&P|NASDAQ|DJIA|DOW JONES|RUSSELL|NIKKEI|MSCI|\bVIX\b|STOCK INDEX|\bINDEX\b", "Equities"),
+    (r"MILK|BUTTER|CHEESE|WHEY", "Dairy"),
+    (r"LUMBER", "Other commodities"),
+]
