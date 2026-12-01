@@ -93,9 +93,9 @@ def fetch(url, kind, codes=None, since=START, where_extra=""):
         raise RuntimeError(f"{kind}: CFTC API returned nothing")
     cols = list(sample[0].keys())
     pick = {
-        "date": _find(cols, ["report_date_as_yyyy_mm_dd"]) or _find(cols, ["report_date"]),
-        "code": _find(cols, ["cftc_contract_market_code"]),
-        "name": _find(cols, ["market_and_exchange_names"]),
+        "date": _find(cols, ["report_date_as_yyyy_mm_dd"], avoid=()) or _find(cols, ["report_date"]),
+        "code": _find(cols, ["cftc_contract_market_code"], avoid=()),
+        "name": _find(cols, ["market_and_exchange_names"], avoid=()),
         "oi": _find(cols, ["open_interest_all"]) or _find(cols, ["open_interest"]),
         "group": _find(cols, ["commodity_group_name"]),
         "subgroup": _find(cols, ["commodity_subgroup_name"]),
