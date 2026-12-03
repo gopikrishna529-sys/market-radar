@@ -465,7 +465,7 @@
    "signal_close": 1077.32,
    "last": 1055.26,
    "rank_now": 2,
-   "broker_now": 1.47,
+   "broker_now": 1.35,
    "sector_etf": "XLV",
    "sector": "Health Care",
    "vs_ema": 4.4,
@@ -549,7 +549,7 @@
    "signal_close": 21.67,
    "last": 25.59,
    "rank_now": 2,
-   "broker_now": 1.67,
+   "broker_now": null,
    "sector_etf": "XLV",
    "sector": "Health Care",
    "vs_ema": 40.5,
@@ -660,8 +660,8 @@
    "rs": 96,
    "signal_close": 48.24,
    "last": 53.06,
-   "rank_now": 1,
-   "broker_now": 1.25,
+   "rank_now": 2,
+   "broker_now": 1.24,
    "sector_etf": "XLK",
    "sector": "Technology",
    "vs_ema": 15.8,
@@ -1003,7 +1003,9 @@
    "vs_ema": 4.5,
    "to_target": 23.4,
    "chg": 2.36,
-   "cost": 67.64
+   "cost": 67.64,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "RAL",
@@ -1024,7 +1026,9 @@
    "vs_ema": 8.6,
    "to_target": 10.6,
    "chg": 2.91,
-   "cost": 73.99
+   "cost": 73.99,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
