@@ -27,6 +27,16 @@ from scanner.holdings import update_holdings
 EMAIL_STATE = Path(__file__).parent / "data" / "email_state.json"
 
 
+def _mood_status(st):
+    from scanner import status
+    m = (st or {}).get("summary") or {}
+    vix = ((st or {}).get("vix") or {}).get("VIX") or {}
+    pcr = (st or {}).get("pcr") or {}
+    vd, pd_ = (max(vix) if vix else None), (max(pcr) if pcr else None)
+    status.record("vix", bool(vd), day=vd, msg=None if vd else "VIX download failed", value=m.get("vix"))
+    status.record("pcr", bool(pd_), day=pd_, msg=None if pd_ else "put/call download failed", value=m.get("pcr_total"))
+
+
 def _emailed():
     try:
         return json.loads(EMAIL_STATE.read_text()).get("last_emailed", "")
@@ -40,14 +50,37 @@ def _mood_ready(st, day):
     return (m.get("vix_date") or "") >= day and (m.get("pcr_date") or "") >= day
 
 
+def _too_early():
+    """Automatic runs wait for 4:25 am New York: prices, VIX, put/call and the Zacks download are all in by then,
+    and the website + e-mail go out together at ~4:30 am."""
+    import os
+    from zoneinfo import ZoneInfo
+    from datetime import datetime
+    if os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_run"):
+        t = datetime.now(ZoneInfo("America/New_York"))
+        return t.hour < 4 or (t.hour == 4 and t.minute < 25)
+    return False
+
+
 def main():
     force = "--force" in sys.argv
     no_email = "--no-email" in sys.argv
+    if _too_early():
+        print("Before 4:25 am New York - the 4:30 am run does everything. Nothing to do.")
+        return
+    from scanner import status
     client = Massive(base_url=CONFIG["api"]["base_url"],
                      requests_per_minute=CONFIG["api"]["requests_per_minute"])
-    added = update_prices(client)
-    if force:
-        added += backfill_history(client)
+    try:
+        added = update_prices(client)
+        if force:
+            added += backfill_history(client)
+    except Exception as e:
+        status.record("massive", False, day=(stored_dates() or [None])[-1] and stored_dates()[-1].isoformat(), msg=str(e)[:160])
+        raise
+    _sd = stored_dates()
+    status.record("massive", True, day=_sd[-1].isoformat() if _sd else None,
+                  msg=f"{len(added)} new day(s)" if added else "no new day yet")
     have = stored_dates()
     last_day = have[-1].isoformat() if have else ""
     pending = bool(last_day) and _emailed() < last_day and not no_email   # prices are in, e-mail still waiting
@@ -59,6 +92,7 @@ def main():
         try:                                        # cheap check first: are VIX and put/call in yet?
             from scanner.sentiment import update as update_mood
             st0 = update_mood([d.isoformat() for d in have])
+            _mood_status(st0)
         except Exception as e:
             print(f"market mood: {e}")
             st0 = None
@@ -83,6 +117,7 @@ def main():
         try:
             from scanner.sentiment import update as update_mood, OUT as MOOD_FILE
             st = update_mood([d.strftime("%Y-%m-%d") for d in w["close"].index])
+            _mood_status(st)
             if daily_email is None:
                 daily_email = _mood_ready(st, w["close"].index[-1].strftime("%Y-%m-%d"))
             m = st.get("summary") or {}
@@ -103,6 +138,7 @@ def main():
         ind = compute(w)
         zportfolio.update(w, ind)                   # marks to market; buys only on a new price day
         ai_picks(w, ind)
+        status.record("site", True, day=w["close"].index[-1].strftime("%Y-%m-%d"))
         build_site(w, ind)
         return
     update_reference(client)
@@ -119,6 +155,11 @@ def main():
     md = mood(w, daily_email=False if no_email else (True if force else None))
     send_now = not no_email and (force or (_mood_ready(md, day) and _emailed() < day))
     ai_picks(w, ind)
+    status.record("site", True, day=day)
+    if not send_now and not no_email:
+        m = (md or {}).get("summary") or {}
+        status.record("email", False, day=_emailed() or None,
+                      msg=f"waiting for VIX / put-call for {day} (VIX to {m.get('vix_date')}, put/call to {m.get('pcr_date')})")
     build_site(w, ind)
     if not send_now and not no_email:
         m = (md or {}).get("summary") or {}
@@ -144,6 +185,10 @@ def main():
             brief = None
         send_email(result, bt, zp, brief)
         EMAIL_STATE.write_text(json.dumps({"last_emailed": max(day, _emailed())}))
+        status.record("email", True, day=day, msg="sent")
+        site_status = Path(__file__).parent / "site" / "data" / "status.json"
+        if site_status.parent.exists():                 # the website is published after this script ends
+            site_status.write_text(status.FILE.read_text())
 
 
 if __name__ == "__main__":

@@ -2,18 +2,17 @@ name: Daily stock scan
 
 on:
   schedule:
-    # Times are UTC. The free Massive plan publishes a day's prices only after midnight New York time
-    # (checked: runs at 4:45 pm and ~7 pm New York never found the same day). So the runs start just after
-    # midnight New York and keep trying. The e-mail goes out on the first run that has the day's prices AND
-    # that day's VIX AND put/call ratio; every later run just exits. GitHub often starts these 5-60 min late.
-    #   05:10 UTC = 12:10 am New York (winter) / 1:10 am (summer)
-    #   05:45, 06:30, 08:00, 10:00, 12:00 UTC = retries up to 7 am New York (winter)
-    - cron: "10 5 * * 2-6"
-    - cron: "45 5 * * 2-6"
-    - cron: "30 6 * * 2-6"
-    - cron: "0 8 * * 2-6"
+    # Everything (prices, VIX, put/call, Zacks, website, e-mail) runs at 4:30 am New York.
+    # Times are UTC: 09:30 = 4:30 am in winter (EST), 08:30 = 4:30 am in summer (EDT). run.py ignores any
+    # automatic run before 4:25 am New York, so the other season's line simply does nothing. The later lines
+    # are retries in case something was missing; once the e-mail for the day is sent they just exit.
+    # GitHub sometimes starts scheduled runs 5-30 minutes late.
+    - cron: "30 8 * * 2-6"
+    - cron: "30 9 * * 2-6"
     - cron: "0 10 * * 2-6"
-    - cron: "0 12 * * 2-6"
+    - cron: "30 10 * * 2-6"
+    - cron: "30 11 * * 2-6"
+    - cron: "30 12 * * 2-6"
   workflow_dispatch:        # "Run workflow" button: also downloads older history and rebuilds everything
     inputs:
       mode:

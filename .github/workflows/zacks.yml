@@ -2,9 +2,13 @@ name: Zacks screen download
 
 on:
   schedule:
-    # 11:40 UTC = 6:40 am New York (winter) / 7:40 am (summer), after Zacks' overnight update.
-    # The website is rebuilt with it right away; the next day's e-mail uses it.
-    - cron: "40 11 * * 1-5"
+    # 4:00 am New York (retry 4:20 am), ready for the 4:30 am website + e-mail. Times are UTC, so there is one
+    # line for winter (EST, UTC-5) and one for summer (EDT, UTC-4); the "check" job skips the one that is
+    # not ~4 am New York and skips the retry if today's files are already in.
+    - cron: "0 9 * * 1-5"
+    - cron: "20 9 * * 1-5"
+    - cron: "0 8 * * 1-5"
+    - cron: "20 8 * * 1-5"
   workflow_dispatch:        # "Run workflow" button to test it any time
 
 permissions:
@@ -15,7 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: data/zacks
+      - id: c
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          HM=$(TZ=America/New_York date +%H%M); D=$(TZ=America/New_York date +%d-%m-%Y)
+          if [ "$HM" -lt 0355 ]; then echo "too early ($HM New York)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if ls data/zacks/zacks_rank_$D.csv data/zacks/zacks_targets_$D.csv >/dev/null 2>&1; then
+            echo "today's Zacks files are already in"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
   zacks:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -79,13 +102,17 @@ jobs:
           path: .zacks_state/state.enc
           key: zacks-state-${{ github.run_id }}
 
+      - name: Record download status (shown on the website)
+        if: always()
+        run: python -m scanner.status zacks ${{ job.status }}
+
       - name: Save the CSV to the repository
         if: always()
         run: |
           rm -rf .zacks_state
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
-          git add -A data/zacks
+          git add -A data/zacks data/status.json
           git diff --cached --quiet && exit 0
           git commit -m "Zacks screen $(TZ=America/New_York date +%d-%m-%Y)"
           for i in 1 2 3; do

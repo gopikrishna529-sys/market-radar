@@ -22,7 +22,11 @@ header{display:flex;align-items:center;gap:22px;padding:0 22px;height:56px;borde
 nav{display:flex;gap:2px;height:100%;overflow-x:auto}
 nav a{display:flex;align-items:center;padding:0 11px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
 nav a.on{color:var(--text);border-bottom-color:var(--accent)}nav a:hover{color:var(--text)}
-.asof{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.asof{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap;position:relative}
+.dsbtn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:5px 10px;border:1px solid #2b3846;border-radius:999px;background:#121a24;color:#cfd6de}.dsbtn:hover{border-color:#4c9ffe}
+.dsbtn i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.dspop{width:min(820px,94vw);white-space:normal}.dst{width:100%;border-collapse:collapse;margin-top:10px}.dst th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;padding:6px 8px;border-bottom:1px solid #2b3846}
+.dst td{padding:8px;border-bottom:1px solid #1d2733;vertical-align:top}
 main{padding:18px 22px 60px;max-width:1700px;margin:0 auto}
 h2{font-size:18px;margin:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
@@ -90,7 +94,7 @@ table.trades tbody tr{cursor:pointer} tr.sel td{background:#1d2a3a!important}
 /* ---------- phones ---------- */
 @media(max-width:760px){
   header{flex-wrap:wrap;height:auto;padding:8px 10px 0;gap:6px 10px}
-  .brand{font-size:16px}.asof{display:none}
+  .brand{font-size:16px}.asof{margin-left:6px}.dsbtn{font-size:11px;padding:4px 8px}
   .hsearch{flex:1;min-width:0;margin-left:0}.hsearch input{width:100%!important;font-size:16px}
   nav{order:3;flex:0 0 100%;height:40px;margin:0 -10px;padding:0 4px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
   nav a{padding:0 11px;font-size:14px}
@@ -1657,7 +1661,33 @@ window.addEventListener("hashchange",route);
 attachAC($("#gq"),t=>{ $("#gq").value=""; $("#gq").blur(); location.hash="#chart/"+encodeURIComponent(t); });
 $("#gq").addEventListener("keydown",e=>{ if(e.key==="Enter"){ const v=$("#gq").value.trim(); if(v){ const hit=searchStocks(v,1)[0]; location.hash="#chart/"+encodeURIComponent(hit?hit.ticker:v.toUpperCase()); $("#gq").value=""; $("#gq").blur(); } } });
 document.addEventListener("keydown",e=>{ if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); $("#gq").focus(); } });
-J("data/stocks.json").then(s=>$("#asof").textContent="Data to "+fd(s.date)).catch(()=>{});
+// ---- data status: when each source was last pulled (top right)
+Promise.all([J("data/stocks.json").catch(()=>({})),J("data/status.json").catch(()=>({}))]).then(([s,S])=>{
+  const ny=iso=>{ if(!iso) return "–"; const p={}; new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit",hour12:true})
+      .formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value); return `${fd(`${p.year}-${p.month}-${p.day}`)} ${p.hour}:${p.minute} ${p.dayPeriod}`; };
+  const pd=(S.massive||{}).day||s.date;
+  const rows=[["massive","📈 Prices","Massive · end-of-day bars for every US stock & ETF"],["zacks","🏅 Zacks","Zacks Rank, broker rating & price-target screens"],
+    ["vix","😨 VIX","Cboe · VIX, VIX3M, VIX9D closes"],["pcr","⚖️ Put/call ratio","Cboe · daily options statistics"],["site","🌐 Website","rebuilt with the data above"],["email","✉️ Daily e-mail","sent once prices, VIX and put/call for the day are all in"]];
+  let worst=0;
+  const body=rows.map(([k,l,sub])=>{ const r=S[k]; let st, lv;
+    if(!r){ st='<span class="muted">no record yet</span>'; lv=0; }
+    else if(!r.ok){ st=`<b class="down">❌ ${k==="email"?"waiting":"failed"}</b>`; lv=k==="email"?1:2; }
+    else if((k==="vix"||k==="pcr")&&pd&&r.day<pd){ st=`<b style="color:#f5a623">⚠ not in yet for ${fd(pd)}</b>`; lv=1; }
+    else if(k==="zacks"&&pd&&r.day&&r.day<pd){ st='<b style="color:#f5a623">⚠ older than the prices</b>'; lv=1; }
+    else { st='<b class="up">✅ OK</b>'; lv=0; }
+    worst=Math.max(worst,lv);
+    const files=k==="zacks"&&r&&r.files?Object.entries(r.files).map(([n,d])=>`${esc(n)} ${fd(d)}`).join(" · "):"";
+    return `<tr><td><b>${l}</b><div class="muted" style="font-size:11px">${sub}</div></td><td>${st}${r&&r.msg?`<div class="muted" style="font-size:11px;max-width:260px">${esc(r.msg)}</div>`:""}</td>
+      <td>${r&&r.day?fd(r.day):"–"}${files?`<div class="muted" style="font-size:11px">${files}</div>`:""}${r&&r.value!=null?`<div class="muted" style="font-size:11px">${k==="vix"?"VIX":"P/C"} ${r.value}</div>`:""}</td>
+      <td>${ny(r&&r.at)}</td><td>${r&&!r.ok&&r.last_ok?ny(r.last_ok):r&&r.ok?'<span class="muted">same</span>':"–"}</td></tr>`; }).join("");
+  const dot=["#26a69a","#f5a623","#ef5350"][worst];
+  $("#asof").innerHTML=`<span class="dsbtn" id="dsbtn"><i style="background:${dot}"></i>Data to ${fd(pd)} ▾</span>
+    <div class="mpop dspop" id="dspop"><div class="mtop"><div><div class="mt">Data status</div><div class="muted" style="font-size:12px">Everything runs at about 4:30 am New York time (GitHub can start it a few minutes late); later runs retry anything missing. Times below are New York time.</div></div><button class="mx" id="dsx">✕</button></div>
+      <table class="dst"><thead><tr><th>Source</th><th>Status</th><th>Data for</th><th>Last pull</th><th>Last success</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  const b=$("#dsbtn"), p=$("#dspop");
+  b.onclick=e=>{ e.stopPropagation(); p.classList.toggle("on"); }; $("#dsx").onclick=e=>{ e.stopPropagation(); p.classList.remove("on"); };
+  document.addEventListener("click",e=>{ if(!p.contains(e.target)) p.classList.remove("on"); });
+}).catch(()=>{});
 /* drag a column title onto another to move that column (every table); right-click a title to reset. Order is remembered. */
 (()=>{
   const lab=th=>(th.dataset.k||th.textContent.replace(/[▲▼]/g,"").trim());

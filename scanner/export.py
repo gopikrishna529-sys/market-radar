@@ -151,6 +151,9 @@ def build_site(w, ind):
     sm = ROOT / "data" / "sentiment.json"                   # market mood (VIX, put/call) for the banner
     if sm.exists():
         (data / "sentiment.json").write_text(json.dumps((json.loads(sm.read_text()) or {}).get("summary") or {}))
+    stf = ROOT / "data" / "status.json"                     # when each data source was last pulled
+    if stf.exists():
+        (data / "status.json").write_text(stf.read_text())
     zp = ROOT / "data" / "zportfolio.json"                  # Zacks portfolio (tracked forward, see zportfolio.py)
     if zp.exists():
         (data / "zportfolio.json").write_text(zp.read_text())
