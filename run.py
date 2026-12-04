@@ -4,13 +4,17 @@
     python run.py --force    manual run: also fills older history back to config history.start, then rebuilds all
     python run.py --no-email skip sending the email
     python run.py --site     after a Zacks download: rebuild the website (no email) even without a new day
+
+The daily e-mail goes out only once the day's prices AND that day's VIX AND put/call ratio are all in.
+If VIX or put/call is still missing, the website updates and the e-mail waits for the next scheduled run.
 """
 import json
 import sys
+from pathlib import Path
 
 from scanner.backtest import run_backtest
 from scanner.config import CONFIG
-from scanner.data_store import backfill_history, load_panel, update_prices, update_reference
+from scanner.data_store import backfill_history, load_panel, stored_dates, update_prices, update_reference
 from scanner.export import build_site
 from scanner.indicators import compute
 from scanner.massive import Massive
@@ -20,17 +24,48 @@ from scanner import zportfolio
 from scanner.holdings import update_holdings
 
 
+EMAIL_STATE = Path(__file__).parent / "data" / "email_state.json"
+
+
+def _emailed():
+    try:
+        return json.loads(EMAIL_STATE.read_text()).get("last_emailed", "")
+    except Exception:
+        return ""
+
+
+def _mood_ready(st, day):
+    """True when the market-mood file has VIX and the put/call ratio for `day` (or later)."""
+    m = (st or {}).get("summary") or {}
+    return (m.get("vix_date") or "") >= day and (m.get("pcr_date") or "") >= day
+
+
 def main():
     force = "--force" in sys.argv
+    no_email = "--no-email" in sys.argv
     client = Massive(base_url=CONFIG["api"]["base_url"],
                      requests_per_minute=CONFIG["api"]["requests_per_minute"])
     added = update_prices(client)
     if force:
         added += backfill_history(client)
+    have = stored_dates()
+    last_day = have[-1].isoformat() if have else ""
+    pending = bool(last_day) and _emailed() < last_day and not no_email   # prices are in, e-mail still waiting
     site_only = not added and not force and "--site" in sys.argv
-    if not added and not force and not site_only:
+    if not added and not force and not site_only and not pending:
         print("No new trading day - nothing to do.")
         return
+    if pending and not added and not force and not site_only:
+        try:                                        # cheap check first: are VIX and put/call in yet?
+            from scanner.sentiment import update as update_mood
+            st0 = update_mood([d.isoformat() for d in have])
+        except Exception as e:
+            print(f"market mood: {e}")
+            st0 = None
+        if not _mood_ready(st0, last_day):
+            m = (st0 or {}).get("summary") or {}
+            print(f"E-mail for {last_day} still waiting: VIX up to {m.get('vix_date')}, put/call up to {m.get('pcr_date')}")
+            return
     try:
         update_holdings()                           # S&P 500 / Nasdaq 100 / sector ETF members (once a day)
     except Exception as e:
@@ -42,15 +77,18 @@ def main():
         except Exception as e:
             print(f"AI picks: skipped ({e})")
 
-    def mood(w, daily_email=False):
-        """Refresh VIX / put-call. A new red alert gets its own e-mail unless today's full e-mail carries it."""
+    def mood(w, daily_email=None):
+        """Refresh VIX / put-call. A new red alert gets its own e-mail unless today's full e-mail carries it.
+        daily_email=None: the full e-mail goes out only if VIX and put/call for the latest price day are in."""
         try:
             from scanner.sentiment import update as update_mood, OUT as MOOD_FILE
             st = update_mood([d.strftime("%Y-%m-%d") for d in w["close"].index])
+            if daily_email is None:
+                daily_email = _mood_ready(st, w["close"].index[-1].strftime("%Y-%m-%d"))
             m = st.get("summary") or {}
             red = any(a["level"] == "red" for a in m.get("alerts", [])) or bool(m.get("changed"))
             if red and m.get("alert_key") != st.get("alert_sent"):
-                if not daily_email and "--no-email" not in sys.argv:
+                if not daily_email and not no_email:
                     from scanner.report import send_alert
                     send_alert(m)
                 st["alert_sent"] = m.get("alert_key")
@@ -61,7 +99,7 @@ def main():
             return None
     if site_only:                                   # new Zacks file, same prices: refresh the website only
         w = load_panel()
-        mood(w)
+        mood(w, daily_email=False)
         ind = compute(w)
         zportfolio.update(w, ind)                   # marks to market; buys only on a new price day
         ai_picks(w, ind)
@@ -77,10 +115,16 @@ def main():
           f"{len(result['rs_days'])} up-while-SPY-down, {len(result['rs_leaders'])} RS leaders")
     bt = run_backtest(w, ind)
     zp = zportfolio.update(w, ind)
-    md = mood(w, daily_email="--no-email" not in sys.argv)
+    day = w["close"].index[-1].strftime("%Y-%m-%d")
+    md = mood(w, daily_email=False if no_email else (True if force else None))
+    send_now = not no_email and (force or (_mood_ready(md, day) and _emailed() < day))
     ai_picks(w, ind)
     build_site(w, ind)
-    if "--no-email" not in sys.argv:
+    if not send_now and not no_email:
+        m = (md or {}).get("summary") or {}
+        print(f"E-mail for {day} waits for VIX / put-call (VIX up to {m.get('vix_date')}, put/call up to {m.get('pcr_date')}); "
+              "the next scheduled run sends it once both are in")
+    if send_now:
         try:
             from scanner.brief import build as build_brief
             brief = build_brief(w, ind, result, zp)
@@ -99,6 +143,7 @@ def main():
             print(f"morning brief: skipped ({e})")
             brief = None
         send_email(result, bt, zp, brief)
+        EMAIL_STATE.write_text(json.dumps({"last_emailed": max(day, _emailed())}))
 
 
 if __name__ == "__main__":

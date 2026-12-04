@@ -3,7 +3,7 @@ name: Zacks screen download
 on:
   schedule:
     # 11:40 UTC = 6:40 am New York (winter) / 7:40 am (summer), after Zacks' overnight update.
-    # The evening stock scan (22:30 UTC) then uses this file in the website and email.
+    # The website is rebuilt with it right away; the next day's e-mail uses it.
     - cron: "40 11 * * 1-5"
   workflow_dispatch:        # "Run workflow" button to test it any time
 

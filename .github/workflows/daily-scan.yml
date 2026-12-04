@@ -2,14 +2,18 @@ name: Daily stock scan
 
 on:
   schedule:
-    # Times are UTC. The free Massive plan only releases a day's data after that day ends,
-    # so there are three tries; whichever run finds the new day sends the email, the rest do nothing.
-    #   22:30 UTC = 5:30 pm New York (winter)
-    #   02:00 UTC = 9:00 pm New York
-    #   05:30 UTC = 12:30 am New York (data is always ready by then)
-    - cron: "30 22 * * 1-5"
-    - cron: "0 2 * * 2-6"
-    - cron: "30 5 * * 2-6"
+    # Times are UTC. The free Massive plan publishes a day's prices only after midnight New York time
+    # (checked: runs at 4:45 pm and ~7 pm New York never found the same day). So the runs start just after
+    # midnight New York and keep trying. The e-mail goes out on the first run that has the day's prices AND
+    # that day's VIX AND put/call ratio; every later run just exits. GitHub often starts these 5-60 min late.
+    #   05:10 UTC = 12:10 am New York (winter) / 1:10 am (summer)
+    #   05:45, 06:30, 08:00, 10:00, 12:00 UTC = retries up to 7 am New York (winter)
+    - cron: "10 5 * * 2-6"
+    - cron: "45 5 * * 2-6"
+    - cron: "30 6 * * 2-6"
+    - cron: "0 8 * * 2-6"
+    - cron: "0 10 * * 2-6"
+    - cron: "0 12 * * 2-6"
   workflow_dispatch:        # "Run workflow" button: also downloads older history and rebuilds everything
     inputs:
       mode:
