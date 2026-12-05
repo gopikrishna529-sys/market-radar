@@ -72,7 +72,7 @@ ACGL,Finance,Property-Casualty Insurers,33975079318.0,Bermuda,,nasdaq
 ACGLN,Finance,Property-Casualty Insurers,4944729854.0,Bermuda,,nasdaq
 ACGLO,Finance,Property-Casualty Insurers,5927816369.0,Bermuda,,nasdaq
 ACHC,Health Care,Medical Specialities,3456501348.0,United States,,nasdaq
-ACHR,Industrials,Aerospace,2781990544.0,United States,2020,nasdaq
+ACHR,Industrials,Aerospace,3334106342.0,United States,2020,nasdaq
 ACI,Consumer Staples,Food Chains,5650493900.0,United States,2020,nasdaq
 ACIC,Finance,Property-Casualty Insurers,485187079.0,United States,,nasdaq
 ACIU,Health Care,Biotechnology: Pharmaceutical Preparations,226955068.0,Switzerland,2016,nasdaq
@@ -222,7 +222,7 @@ AGO,Finance,Property-Casualty Insurers,3123908137.0,Bermuda,2004,nasdaq
 AGPU,Health Care,Industrial Specialties,87362010.0,United States,,nasdaq
 AGRO,Consumer Staples,Farming/Seeds/Milling,1176113998.0,Luxembourg,2011,nasdaq
 AGRZ,Consumer Staples,Farming/Seeds/Milling,3589267.0,Malaysia,2025,nasdaq
-AGX,Consumer Discretionary,Engineering & Construction,4434412161.0,United States,,nasdaq
+AGX,Consumer Discretionary,Engineering & Construction,4371476303.0,United States,,nasdaq
 AGXI,Industrials,Environmental Services,453723804.0,United States,,nasdaq
 AGYS,Technology,EDP Services,3324386145.0,United States,,nasdaq
 AHCO,Health Care,Medical/Nursing Services,1057388820.0,United States,2018,nasdaq
@@ -261,7 +261,7 @@ AIMDW,Technology,Computer peripheral equipment,310189.0,United States,,nasdaq
 AIN,Consumer Discretionary,Textiles,1941992000.0,United States,,nasdaq
 AIO,Finance,Finance/Investors Services,813881036.0,,2019,nasdaq
 AIOK,Consumer Discretionary,Marine Transportation,36975244.0,Cyprus,,nasdaq
-AIOS,Industrials,Metal Fabrications,51640850.0,China,2016,nasdaq
+AIOS,Industrials,Metal Fabrications,260307520.0,China,2016,nasdaq
 AIOT,Telecommunications,Telecommunications Equipment,312424784.0,United States,,nasdaq
 AIP,Technology,Semiconductors,1004648293.0,United States,2021,nasdaq
 AIR,Industrials,Aerospace,4576914807.0,United States,,nasdaq
@@ -446,7 +446,7 @@ AON,Finance,Specialty Insurers,71006885235.0,United States,,nasdaq
 AORT,Health Care,Medical/Dental Instruments,936763622.0,United States,,nasdaq
 AOS,Consumer Discretionary,Consumer Electronics/Appliances,8915412810.0,United States,,nasdaq
 AOSL,Technology,Semiconductors,850925208.0,Bermuda,2010,nasdaq
-AOUT,Consumer Discretionary,Recreational Games/Products/Toys,260249660.0,United States,,nasdaq
+AOUT,Consumer Discretionary,Recreational Games/Products/Toys,261354087.0,United States,,nasdaq
 AP,Industrials,Fluid Controls,151841467.0,United States,,nasdaq
 APA,Energy,Oil & Gas Production,15177850206.0,United States,,nasdaq
 APAC,Finance,Blank Checks,0.0,United States,2025,nasdaq
@@ -480,7 +480,7 @@ APTV,Consumer Discretionary,Auto Parts:O.E.M.,7705500767.0,United Kingdom,,nasda
 APUR,Finance,Blank Checks,0.0,United States,2026,nasdaq
 APURR,Finance,Blank Checks,0.0,United States,2026,nasdaq
 APUS,Health Care,Biotechnology: Pharmaceutical Preparations,6823629.0,,2025,nasdaq
-APVO,Health Care,Biotechnology: Pharmaceutical Preparations,1205793.0,United States,,nasdaq
+APVO,Health Care,Biotechnology: Pharmaceutical Preparations,1249293.0,United States,,nasdaq
 APWC,Industrials,Telecommunications Equipment,43706401.0,Taiwan,,nasdaq
 APXC,Other,Other,395066704.0,Canada,,nasdaq
 APXT,Finance,Blank Checks,0.0,United States,2025,nasdaq
@@ -593,7 +593,7 @@ ASYS,Technology,Industrial Machinery/Components,231106933.0,United States,,nasda
 ATAT,Consumer Discretionary,Hotels/Resorts,5437646544.0,China,2022,nasdaq
 ATCX,Basic Materials,Precious Metals,7625004.0,Brazil,,nasdaq
 ATEC,Health Care,Medical/Dental Instruments,1085978768.0,United States,2006,nasdaq
-ATEN,Telecommunications,Computer Communications Equipment,2476771516.0,United States,2014,nasdaq
+ATEN,Telecommunications,Computer Communications Equipment,2650504450.0,United States,2014,nasdaq
 ATER,Consumer Discretionary,Home Furnishings,374491863.0,United States,2019,nasdaq
 ATEX,Telecommunications,Telecommunications Equipment,2157596443.0,United States,2015,nasdaq
 ATGL,Technology,EDP Services,116554500.0,China,2023,nasdaq
@@ -753,7 +753,6 @@ BATRK,Consumer Discretionary,Services-Misc. Amusement & Recreation,3397163173.0,
 BAX,Health Care,Medical/Dental Instruments,13438119183.0,United States,,nasdaq
 BB,Technology,Computer Software: Prepackaged Software,6360494743.0,Canada,,nasdaq
 BBAI,Technology,Computer Software: Prepackaged Software,974816688.0,United States,2021,nasdaq
-BBAI.WS,Technology,Computer Software: Prepackaged Software,2984624.0,United States,,nasdaq
 BBAR,Finance,Commercial Banks,1709461120.0,Argentina,,nasdaq
 BBCI,Consumer Discretionary,Business Services,151371193.0,Malaysia,,nasdaq
 BBCIW,Consumer Discretionary,Business Services,3140147.0,Malaysia,,nasdaq
@@ -800,7 +799,7 @@ BCS,Finance,Commercial Banks,72329778279.0,United Kingdom,,nasdaq
 BCSF,Finance,Finance/Investors Services,676254185.0,United States,2018,nasdaq
 BCSS,Other,Other,0.0,,2025,nasdaq
 BCSS.WS,Other,Other,0.0,,,nasdaq
-BCTX,Health Care,Biotechnology: Pharmaceutical Preparations,27987281.0,Canada,,nasdaq
+BCTX,Health Care,Biotechnology: Pharmaceutical Preparations,28076717.0,Canada,,nasdaq
 BCTXL,Health Care,Biotechnology: Pharmaceutical Preparations,8077452.0,Canada,,nasdaq
 BCTXZ,Health Care,Biotechnology: Pharmaceutical Preparations,945717.0,Canada,,nasdaq
 BCV,Finance,Finance/Investors Services,0.0,United States,1972,nasdaq
@@ -926,7 +925,7 @@ BIOA,Health Care,Biotechnology: Pharmaceutical Preparations,272074373.0,United S
 BIOT,Consumer Discretionary,Package Goods/Cosmetics,5098058.0,Japan,,nasdaq
 BIOTW,Consumer Discretionary,Package Goods/Cosmetics,402554.0,Japan,,nasdaq
 BIOX,Industrials,Agricultural Chemicals,10618964.0,Argentina,,nasdaq
-BIP,Utilities,Oil & Gas Production,5665735010.0,,2026,nasdaq
+BIP,Utilities,Oil & Gas Production,36472178135.0,Canada,2026,nasdaq
 BIPFpA,Other,Other,,Bermuda,,nasdaq
 BIPFpB,Other,Other,,Bermuda,,nasdaq
 BIPH,Consumer Discretionary,Marine Transportation,6647874368.0,Canada,2021,nasdaq
@@ -1008,14 +1007,14 @@ BMRA,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,5725715
 BMRC,Finance,Major Banks,410690767.0,United States,,nasdaq
 BMRN,Health Care,Biotechnology: Pharmaceutical Preparations,12919438758.0,United States,1999,nasdaq
 BMY,Health Care,Biotechnology: Pharmaceutical Preparations,129022697653.0,United States,,nasdaq
-BN,Real Estate,Building operators,98007885600.0,,,nasdaq
+BN,Real Estate,Building operators,0.0,,,nasdaq
 BNAI,Technology,EDP Services,79304578.0,United States,2021,nasdaq
 BNAIW,Technology,EDP Services,479196.0,United States,2021,nasdaq
 BNC,Consumer Staples,Farming/Seeds/Milling,132906736.0,United States,,nasdaq
 BNCWW,Consumer Staples,Farming/Seeds/Milling,126810.0,United States,,nasdaq
 BNCWZ,Consumer Staples,Farming/Seeds/Milling,5126054.0,United States,,nasdaq
 BNED,Consumer Discretionary,Other Specialty Stores,444578369.0,United States,2015,nasdaq
-BNGO,Industrials,Biotechnology: Laboratory Analytical Instruments,14128890.0,United States,2018,nasdaq
+BNGO,Industrials,Biotechnology: Laboratory Analytical Instruments,17418863.0,United States,2018,nasdaq
 BNH,Real Estate,Building operators,20775632808.0,Canada,2020,nasdaq
 BNJ,Real Estate,Building operators,19857686016.0,Canada,2020,nasdaq
 BNKK,Consumer Discretionary,Package Goods/Cosmetics,6195269.0,United States,2020,nasdaq
@@ -1182,7 +1181,7 @@ BXMT,Real Estate,Real Estate Investment Trusts,1786030051.0,United States,,nasda
 BXP,Real Estate,Real Estate Investment Trusts,10098669683.0,United States,1997,nasdaq
 BXSL,Finance,Trusts Except Educational Religious and Charitable,0.0,,2021,nasdaq
 BY,Finance,Major Banks,1616835357.0,United States,2017,nasdaq
-BYAH,Consumer Discretionary,Package Goods/Cosmetics,7227862.0,China,2024,nasdaq
+BYAH,Consumer Discretionary,Package Goods/Cosmetics,11588745.0,China,2024,nasdaq
 BYD,Consumer Discretionary,Hotels/Resorts,5329660868.0,United States,1993,nasdaq
 BYFC,Finance,Savings Institutions,97123967.0,United States,,nasdaq
 BYND,Consumer Staples,Packaged Foods,121767852.0,United States,2019,nasdaq
@@ -1222,7 +1221,7 @@ CALX,Consumer Discretionary,Telecommunications Equipment,2153190146.0,United Sta
 CALY,Consumer Discretionary,Recreational Games/Products/Toys,3027042300.0,United States,,nasdaq
 CAMP,Health Care,Biotechnology: Pharmaceutical Preparations,297454908.0,United States,2024,nasdaq
 CAMT,Technology,Electronic Components,4863863945.0,Israel,2000,nasdaq
-CAN,Finance,Finance: Consumer Services,81522905.0,China,2019,nasdaq
+CAN,Finance,Finance: Consumer Services,3260916.0,China,2019,nasdaq
 CANF,Health Care,Biotechnology: Pharmaceutical Preparations,4624588.0,Israel,,nasdaq
 CANG,Finance,Finance: Consumer Services,50042698.0,China,2025,nasdaq
 CAPL,Energy,Oil Refining/Marketing,770718018.0,United States,2012,nasdaq
@@ -1230,7 +1229,7 @@ CAPN,Other,Other,0.0,United States,2024,nasdaq
 CAPNR,Finance,Blank Checks,0.0,United States,2024,nasdaq
 CAPNU,Other,Other,0.0,United States,2024,nasdaq
 CAPR,Health Care,Biotechnology: Pharmaceutical Preparations,128784783.0,United States,,nasdaq
-CAPS,Consumer Discretionary,RETAIL: Building Materials,1309539.0,United States,,nasdaq
+CAPS,Health Care,Biotechnology: Pharmaceutical Preparations,1309539.0,United States,,nasdaq
 CAQ,Other,Other,0.0,United States,2026,nasdaq
 CAQUU,Other,Other,0.0,United States,2026,nasdaq
 CAQUW,Other,Other,0.0,United States,2026,nasdaq
@@ -1267,7 +1266,7 @@ CBNA,Finance,Major Banks,341017629.0,United States,2024,nasdaq
 CBNK,Finance,Major Banks,643425516.0,United States,2018,nasdaq
 CBOE,Finance,Investment Bankers/Brokers/Service,41338273688.0,,2010,nasdaq
 CBRE,Finance,Real Estate,38995835129.0,United States,,nasdaq
-CBRL,Consumer Discretionary,Restaurants,1614739543.0,United States,1981,nasdaq
+CBRL,Consumer Discretionary,Restaurants,1620390445.0,United States,1981,nasdaq
 CBRS,Technology,Semiconductors,31150601231.0,United States,2026,nasdaq
 CBSH,Finance,Major Banks,7204313779.0,United States,,nasdaq
 CBT,Industrials,Major Chemicals,3833865655.0,United States,,nasdaq
@@ -1291,7 +1290,6 @@ CCEL,Health Care,Misc Health and Biotechnology Services,35072528.0,United States
 CCEP,Consumer Staples,Beverages (Production/Distribution),53043669386.0,United Kingdom,,nasdaq
 CCG,Finance,Specialty Insurers,36328677.0,China,,nasdaq
 CCGWW,Finance,Specialty Insurers,34825.0,China,,nasdaq
-CCHH,Consumer Discretionary,Restaurants,15542062.0,Malaysia,,nasdaq
 CCI,Real Estate,Real Estate Investment Trusts,35208568390.0,United States,,nasdaq
 CCID,Other,Other,0.0,,,nasdaq
 CCIF,Finance,Finance/Investors Services,0.0,,2019,nasdaq
@@ -1412,7 +1410,7 @@ CHOW,Technology,Computer Software: Prepackaged Software,13232517.0,,2025,nasdaq
 CHPG,Other,Other,0.0,United States,2025,nasdaq
 CHPGR,Other,Other,0.0,United States,2025,nasdaq
 CHPGU,Other,Other,0.0,United States,2025,nasdaq
-CHPT,Miscellaneous,Industrial Machinery/Components,226482483.0,United States,2019,nasdaq
+CHPT,Miscellaneous,Industrial Machinery/Components,250823270.0,United States,2019,nasdaq
 CHR,Technology,EDP Services,2932051.0,China,2018,nasdaq
 CHRD,Energy,Oil & Gas Production,6843613275.0,United States,,nasdaq
 CHRN,Industrials,Industrial Machinery/Components,2009796914.0,United States,,nasdaq
@@ -1423,7 +1421,7 @@ CHSCM,Industrials,Farming/Seeds/Milling,255134942.0,United States,,nasdaq
 CHSCN,Industrials,Farming/Seeds/Milling,269984066.0,United States,,nasdaq
 CHSCO,Industrials,Farming/Seeds/Milling,299375513.0,United States,,nasdaq
 CHSCP,Industrials,Farming/Seeds/Milling,311475708.0,United States,,nasdaq
-CHSN,Consumer Staples,Packaged Foods,39969017.0,China,2023,nasdaq
+CHSN,Consumer Staples,Packaged Foods,399690.0,China,2023,nasdaq
 CHT,Telecommunications,Telecommunications Equipment,37739977417.0,Taiwan,,nasdaq
 CHTR,Telecommunications,Cable & Other Pay Television Services,17286021149.0,United States,,nasdaq
 CHTRP,Telecommunications,Cable & Other Pay Television Services,2332577044.0,United States,,nasdaq
@@ -1464,7 +1462,7 @@ CISS,Consumer Discretionary,Marine Transportation,1767066.0,Greece,,nasdaq
 CITR,Industrials,Major Chemicals,49666778.0,,,nasdaq
 CIVB,Finance,Major Banks,546175783.0,United States,,nasdaq
 CIX,Consumer Discretionary,Industrial Machinery/Components,568226421.0,United States,1998,nasdaq
-CJMB,Consumer Discretionary,Business Services,3629453.0,United States,2025,nasdaq
+CJMB,Consumer Discretionary,Business Services,4093636.0,United States,2025,nasdaq
 CKX,Energy,Oil & Gas Production,30293918.0,United States,2003,nasdaq
 CL,Consumer Discretionary,Package Goods/Cosmetics,78259924505.0,United States,,nasdaq
 CLAR,Consumer Discretionary,Recreational Games/Products/Toys,166936356.0,United States,,nasdaq
@@ -1505,7 +1503,7 @@ CLWT,Consumer Discretionary,Professional and commerical equipment,9041986.0,Hong
 CLX,Consumer Discretionary,Specialty Chemicals,13567296878.0,United States,,nasdaq
 CLYD,Other,Other,59472657.0,United States,,nasdaq
 CLYM,Health Care,Biotechnology: Pharmaceutical Preparations,694872646.0,United States,2021,nasdaq
-CM,Finance,Commercial Banks,98844644963.0,Canada,,nasdaq
+CM,Finance,Commercial Banks,98049340415.0,Canada,,nasdaq
 CMBT,Consumer Discretionary,Marine Transportation,5382649215.0,,2015,nasdaq
 CMC,Industrials,Steel/Iron Ore,6489105293.0,United States,,nasdaq
 CMCL,Basic Materials,Precious Metals,350158281.0,Canada,,nasdaq
@@ -1668,7 +1666,7 @@ CRD.A,Other,Other,,United States,,nasdaq
 CRD.B,Other,Other,,United States,,nasdaq
 CRDF,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),65705867.0,United States,,nasdaq
 CRDL,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),115264318.0,Canada,,nasdaq
-CRDO,Technology,Semiconductors,21353217404.0,United States,2022,nasdaq
+CRDO,Technology,Semiconductors,21482738484.0,United States,2022,nasdaq
 CRE,Consumer Discretionary,Publishing,4873844.0,Hong Kong,2025,nasdaq
 CRESY,Finance,Real Estate,581278160.0,Argentina,1997,nasdaq
 CREX,Technology,EDP Services,28540928.0,United States,,nasdaq
@@ -1681,7 +1679,7 @@ CRI,Consumer Discretionary,Apparel,1332121213.0,United States,2003,nasdaq
 CRIS,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),3725624.0,United States,,nasdaq
 CRK,Energy,Oil & Gas Production,3787616098.0,United States,,nasdaq
 CRL,Health Care,Biotechnology: Commercial Physical & Biological Resarch,17238308753.0,United States,2000,nasdaq
-CRM,Technology,Computer Software: Prepackaged Software,150452630000.0,United States,2004,nasdaq
+CRM,Technology,Computer Software: Prepackaged Software,145516760000.0,United States,2004,nasdaq
 CRMD,Health Care,Biotechnology: Pharmaceutical Preparations,439445384.0,United States,,nasdaq
 CRML,Basic Materials,Metal Mining,648693568.0,British Virgin Islands,,nasdaq
 CRMLW,Basic Materials,Metal Mining,211699398.0,British Virgin Islands,,nasdaq
@@ -1803,10 +1801,10 @@ CXDO,Telecommunications,Telecommunications Equipment,157199010.0,United States,,
 CXII,Finance,Blank Checks,0.0,United States,2026,nasdaq
 CXIIU,Finance,Blank Checks,0.0,United States,2026,nasdaq
 CXIIW,Finance,Blank Checks,0.0,United States,2026,nasdaq
-CXM,Technology,Computer Software: Prepackaged Software,1444105735.0,United States,2021,nasdaq
+CXM,Technology,Computer Software: Prepackaged Software,1448137943.0,United States,2021,nasdaq
 CXT,Industrials,Metal Fabrications,3330875917.0,United States,,nasdaq
 CXW,Real Estate,Real Estate Investment Trusts,2809457508.0,United States,,nasdaq
-CYAB,Technology,Computer Software: Prepackaged Software,2700756.0,Israel,,nasdaq
+CYAB,Technology,Computer Software: Prepackaged Software,2936346.0,Israel,,nasdaq
 CYCU,Technology,EDP Services,6414601.0,United States,2025,nasdaq
 CYCUW,Technology,EDP Services,70219.0,United States,2025,nasdaq
 CYD,Industrials,Industrial Machinery/Components,766874502.0,Singapore,1994,nasdaq
@@ -1854,7 +1852,7 @@ DCBG,Finance,Major Banks,1004554025.0,United States,,nasdaq
 DCBO,Technology,Computer Software: Prepackaged Software,865455839.0,Canada,,nasdaq
 DCGO,Health Care,Medical/Nursing Services,21808014.0,United States,2020,nasdaq
 DCH,Consumer Discretionary,Auto Parts:O.E.M.,1025385415.0,United States,,nasdaq
-DCI,Industrials,Pollution Control Equipment,10684595691.0,United States,,nasdaq
+DCI,Industrials,Pollution Control Equipment,10670866125.0,United States,,nasdaq
 DCM,Technology,Electronic Components,12310702.0,United States,2003,nasdaq
 DCO,Industrials,Military/Government/Technical,2278141225.0,United States,,nasdaq
 DCOM,Finance,Major Banks,1677465500.0,United States,,nasdaq
@@ -1890,7 +1888,7 @@ DFP,Finance,Investment Managers,0.0,,2013,nasdaq
 DFSC,Technology,Computer Software: Prepackaged Software,2337834.0,Canada,,nasdaq
 DFSCW,Technology,Computer Software: Prepackaged Software,5258.0,Canada,,nasdaq
 DFTX,Health Care, Medicinal Chemicals and Botanical Products ,4589570321.0,United States,,nasdaq
-DG,Consumer Discretionary,Department/Specialty Retail Stores,29568716822.0,United States,2009,nasdaq
+DG,Consumer Discretionary,Department/Specialty Retail Stores,29270104758.0,United States,2009,nasdaq
 DGAC,Other,Other,0.0,,2026,nasdaq
 DGICA,Finance,Property-Casualty Insurers,661952034.0,United States,,nasdaq
 DGICB,Finance,Property-Casualty Insurers,1171232259.0,United States,1986,nasdaq
@@ -1921,7 +1919,7 @@ DK,Energy,Integrated oil Companies,3396817134.0,United States,2017,nasdaq
 DKI,Technology,Computer Software: Prepackaged Software,65325.0,Hong Kong,2025,nasdaq
 DKL,Energy,Natural Gas Distribution,2911970091.0,United States,2012,nasdaq
 DKNG,Consumer Discretionary,Services-Misc. Amusement & Recreation,8909444689.0,United States,2019,nasdaq
-DKS,Consumer Discretionary,Other Specialty Stores,13149569836.0,United States,2002,nasdaq
+DKS,Consumer Discretionary,Other Specialty Stores,12313530452.0,United States,2002,nasdaq
 DLB,Miscellaneous,Multi-Sector Companies,5154472459.0,United States,2005,nasdaq
 DLHC,Consumer Discretionary,Professional Services,41160219.0,United States,,nasdaq
 DLNG,Consumer Discretionary,Marine Transportation,109509853.0,Greece,,nasdaq
@@ -1968,7 +1966,7 @@ DOCU,Technology,Computer Software: Prepackaged Software,14331680019.0,United Sta
 DOGZ,Consumer Discretionary,Miscellaneous manufacturing industries,11333607.0,China,2017,nasdaq
 DOLE,Consumer Staples,Farming/Seeds/Milling,1197909599.0,Ireland,2021,nasdaq
 DOMH,Finance,Investment Bankers/Brokers/Service,20188027.0,United States,,nasdaq
-DOO,Consumer Discretionary,Industrial Specialties,4045606172.0,Canada,,nasdaq
+DOO,Consumer Discretionary,Industrial Specialties,4057059993.0,Canada,,nasdaq
 DORM,Consumer Discretionary,Auto Parts:O.E.M.,3977860096.0,United States,,nasdaq
 DOUG,Finance,Real Estate,132793036.0,United States,2021,nasdaq
 DOV,Industrials,Industrial Machinery/Components,28152407030.0,United States,,nasdaq
@@ -2160,8 +2158,8 @@ ELOG,Industrials,Integrated Freight & Logistics,61430083.0,China,2025,nasdaq
 ELOX,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),53331500.0,United States,,nasdaq
 ELPC,Utilities,Electric Utilities: Central,8240014260.0,Brazil,2023,nasdaq
 ELPW,Miscellaneous,Industrial Machinery/Components,2078129.0,China,,nasdaq
-ELRY,Other,Other,0.0,United States,2026,nasdaq
-ELRYW,Other,Other,0.0,United States,2026,nasdaq
+ELRY,Industrials,Aerospace,569790920.0,United States,2026,nasdaq
+ELRYW,Industrials,Aerospace,44360885.0,United States,2026,nasdaq
 ELS,Real Estate,Real Estate Investment Trusts,12345512342.0,United States,,nasdaq
 ELTK,Technology,Electrical Products,38840600.0,Israel,1997,nasdaq
 ELTX,Health Care,Biotechnology: Pharmaceutical Preparations,41045476.0,United States,2021,nasdaq
@@ -2357,7 +2355,7 @@ EXYN,Technology,Computer Software: Prepackaged Software,6884150.0,United States,
 EXYNW,Technology,Computer Software: Prepackaged Software,902774.0,United States,2026,nasdaq
 EYE,Health Care,Ophthalmic Goods,1437996332.0,United States,2017,nasdaq
 EYPT,Industrials,Biotechnology: Laboratory Analytical Instruments,32996953.0,United States,,nasdaq
-EZGO,Consumer Discretionary,Motor Vehicles,9303010.0,China,2021,nasdaq
+EZGO,Consumer Discretionary,Motor Vehicles,22453010.0,China,2021,nasdaq
 EZPW,Consumer Discretionary,Other Specialty Stores,1469292432.0,United States,1991,nasdaq
 F,Industrials,Auto Manufacturing,45203221715.0,United States,,nasdaq
 FpB,Other,Other,,United States,,nasdaq
@@ -2402,7 +2400,7 @@ FCDH,Consumer Discretionary,Advertising,2132845.0,Singapore,2023,nasdaq
 FCEL,Energy,Industrial Machinery/Components,888291118.0,United States,,nasdaq
 FCF,Finance,Major Banks,1889121165.0,United States,,nasdaq
 FCFS,Consumer Discretionary,Other Specialty Stores,7725356177.0,United States,1991,nasdaq
-FCHL,Consumer Discretionary,Services-Misc. Amusement & Recreation,22002284.0,Singapore,2025,nasdaq
+FCHL,Consumer Discretionary,Services-Misc. Amusement & Recreation,1620725.0,Singapore,2025,nasdaq
 FCN,Consumer Discretionary,Professional Services,5729375191.0,United States,1999,nasdaq
 FCNCA,Finance,Major Banks,23145187982.0,United States,,nasdaq
 FCNCN,Finance,Major Banks,244136001.0,United States,,nasdaq
@@ -2461,7 +2459,7 @@ FGII,Finance,Blank Checks,0.0,United States,2026,nasdaq
 FGIIU,Finance,Blank Checks,0.0,United States,2026,nasdaq
 FGIIW,Finance,Blank Checks,0.0,United States,2026,nasdaq
 FGIWW,Industrials,Industrial Specialties,17381.0,United States,2022,nasdaq
-FGL,Consumer Discretionary,Engineering & Construction,969587.0,Malaysia,2024,nasdaq
+FGL,Consumer Discretionary,Engineering & Construction,9724861.0,Malaysia,2024,nasdaq
 FGN,Finance,Life Insurance,2519448989.0,United States,2023,nasdaq
 FGSN,Finance,Life Insurance,0.0,United States,2025,nasdaq
 FHB,Finance,Major Banks,2716536183.0,United States,2016,nasdaq
@@ -2494,7 +2492,7 @@ FITBpA,Other,Other,,United States,,nasdaq
 FITBpI,Other,Other,,United States,,nasdaq
 FITBpK,Other,Other,,United States,,nasdaq
 FITBpM,Other,Other,,United States,,nasdaq
-FIVE,Consumer Discretionary,Department/Specialty Retail Stores,11781563490.0,United States,2012,nasdaq
+FIVE,Consumer Discretionary,Department/Specialty Retail Stores,11419186804.0,United States,2012,nasdaq
 FIVN,Technology,EDP Services,1923924607.0,United States,2014,nasdaq
 FIX,Industrials,Engineering & Construction,43748823375.0,United States,1997,nasdaq
 FIZZ,Consumer Staples,Beverages (Production/Distribution),3567679159.0,United States,,nasdaq
@@ -2627,7 +2625,7 @@ FTCI,Technology,Semiconductors,17148592.0,United States,2021,nasdaq
 FTDR,Consumer Discretionary,Diversified Commercial Services,6442196829.0,United States,,nasdaq
 FTEK,Industrials,Pollution Control Equipment,40893994.0,United States,,nasdaq
 FTF,Finance,Finance/Investors Services,214552536.0,United States,2003,nasdaq
-FTFT,Consumer Discretionary,Business Services,28886851.0,China,,nasdaq
+FTFT,Consumer Discretionary,Business Services,30528747.0,China,,nasdaq
 FTH,Health Care,Biotechnology: Pharmaceutical Preparations,239056491.0,United States,2021,nasdaq
 FTHA,Finance,Blank Checks,0.0,Cayman Islands,2026,nasdaq
 FTHAU,Finance,Blank Checks,0.0,Cayman Islands,2026,nasdaq
@@ -2826,7 +2824,7 @@ GLAS,Health Care, Medicinal Chemicals and Botanical Products ,190047443.0,,,nasd
 GLBE,Technology,Computer Software: Prepackaged Software,6196675290.0,Israel,2021,nasdaq
 GLBS,Consumer Discretionary,Marine Transportation,60754177.0,Greece,,nasdaq
 GLDG,Basic Materials,Precious Metals,149890732.0,,,nasdaq
-GLE,Technology,EDP Services,4450500.0,Hong Kong,2024,nasdaq
+GLE,Technology,EDP Services,5595173.0,Hong Kong,2024,nasdaq
 GLED,Finance,Blank Checks,0.0,,2026,nasdaq
 GLIBA,Telecommunications,Cable & Other Pay Television Services,1059477591.0,United States,,nasdaq
 GLIBK,Telecommunications,Cable & Other Pay Television Services,1059477591.0,United States,,nasdaq
@@ -2910,8 +2908,6 @@ GPGI,Finance,Finance: Consumer Services,4544212157.0,United States,,nasdaq
 GPI,Consumer Discretionary,Retail-Auto Dealers and Gas Stations,2940471445.0,United States,1997,nasdaq
 GPJA,Utilities,Electric Utilities: Central,164948241.0,United States,2017,nasdaq
 GPK,Consumer Discretionary,Containers/Packaging,3366543800.0,United States,,nasdaq
-GPMT,Real Estate,Real Estate Investment Trusts,8508767.0,United States,,nasdaq
-GPMTpA,Other,Other,,United States,,nasdaq
 GPN,Consumer Discretionary,Business Services,25304476152.0,United States,,nasdaq
 GPOR,Energy,Oil & Gas Production,2791584030.0,United States,2021,nasdaq
 GPRE,Industrials,Major Chemicals,852377220.0,United States,,nasdaq
@@ -2986,7 +2982,7 @@ GTERU,Finance,Blank Checks,0.0,Mexico,2025,nasdaq
 GTERW,Finance,Blank Checks,0.0,Mexico,2025,nasdaq
 GTES,Industrials,Industrial Machinery/Components,6095104455.0,United Kingdom,2018,nasdaq
 GTIM,Consumer Discretionary,Restaurants,14358739.0,United States,,nasdaq
-GTLB,Technology,Computer Software: Prepackaged Software,9034718000.0,United States,2021,nasdaq
+GTLB,Technology,Computer Software: Prepackaged Software,9019356376.0,United States,2021,nasdaq
 GTM,Technology,Computer Software: Prepackaged Software,956621314.0,United States,2020,nasdaq
 GTN,Industrials,Broadcasting,696174429.0,United States,,nasdaq
 GTX,Consumer Discretionary,Auto Parts:O.E.M.,4041940794.0,Switzerland,,nasdaq
@@ -3072,7 +3068,7 @@ HE,Utilities,Electric Utilities: Central,1383551312.0,United States,,nasdaq
 HEI,Industrials,Aerospace,51267208876.0,United States,2000,nasdaq
 HEI.A,Other,Other,,United States,,nasdaq
 HELE,Consumer Discretionary,Home Furnishings,839022077.0,Bermuda,,nasdaq
-HELP,Health Care,Biotechnology: Pharmaceutical Preparations,667990173.0,Canada,,nasdaq
+HELP,Health Care,Biotechnology: Pharmaceutical Preparations,818388610.0,Canada,,nasdaq
 HEPS,Consumer Discretionary,Catalog/Specialty Distribution,1165938064.0,Turkey,2021,nasdaq
 HEQ,Finance,Investment Managers,0.0,United States,2011,nasdaq
 HERE,Consumer Discretionary,Recreational Games/Products/Toys,83516955.0,China,2023,nasdaq
@@ -3170,7 +3166,7 @@ HQY,Consumer Discretionary,Business Services,8018940999.0,United States,2014,nas
 HR,Real Estate,Real Estate Investment Trusts,6965458587.0,United States,,nasdaq
 HRB,Consumer Discretionary,Other Consumer Services,5675313912.0,United States,,nasdaq
 HRI,Industrials,Misc Corporate Leasing Services,5278181451.0,United States,2016,nasdaq
-HRL,Consumer Staples,Meat/Poultry/Fish,10737344108.0,United States,,nasdaq
+HRL,Consumer Staples,Meat/Poultry/Fish,10737915985.0,United States,,nasdaq
 HRMY,Health Care,Biotechnology: Pharmaceutical Preparations,2105813916.0,United States,2020,nasdaq
 HROW,Health Care,Biotechnology: Pharmaceutical Preparations,1346314449.0,United States,,nasdaq
 HRTG,Finance,Property-Casualty Insurers,948237312.0,United States,2014,nasdaq
@@ -3269,7 +3265,7 @@ IBIO,Health Care,Biotechnology: Pharmaceutical Preparations,56421012.0,United St
 IBKR,Finance,Investment Bankers/Brokers/Service,34952427055.0,United States,2019,nasdaq
 IBM,Technology,Computer Manufacturing,259757002046.0,United States,,nasdaq
 IBN,Finance,Commercial Banks,131173262282.0,India,,nasdaq
-IBP,Consumer Discretionary,Homebuilding,6895057215.0,United States,2014,nasdaq
+IBP,Consumer Discretionary,Homebuilding,6898510278.0,United States,2014,nasdaq
 IBRX,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),5936149487.0,United States,2015,nasdaq
 IBTA,Consumer Discretionary,Advertising,1368222390.0,United States,2024,nasdaq
 ICCC,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,116187594.0,United States,1987,nasdaq
@@ -3396,7 +3392,7 @@ INLF,Industrials,Industrial Machinery/Components,1108176.0,China,2025,nasdaq
 INLX,Technology,Computer Software: Prepackaged Software,13559347.0,,2022,nasdaq
 INMB,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),36222122.0,United States,2019,nasdaq
 INMD,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,734316862.0,Israel,2019,nasdaq
-INN,Real Estate,Real Estate Investment Trusts,722246787.0,United States,2011,nasdaq
+INN,Real Estate,Real Estate Investment Trusts,906890787.0,United States,2011,nasdaq
 INNpE,Other,Other,,United States,,nasdaq
 INNpF,Other,Other,,United States,,nasdaq
 INNV,Health Care,Medical/Nursing Services,1315440718.0,United States,2021,nasdaq
@@ -3620,9 +3616,6 @@ KBONW,Finance,Blank Checks,0.0,United States,2026,nasdaq
 KBR,Industrials,Military/Government/Technical,4625677643.0,United States,2006,nasdaq
 KBSX,Consumer Discretionary,Recreational Games/Products/Toys,61777084.0,Taiwan,,nasdaq
 KC,Technology,Computer Software: Prepackaged Software,2119537221.0,China,2020,nasdaq
-KCA.U,Basic Materials,Major Chemicals,0.0,,,nasdaq
-KCAC.U,Finance,Blank Checks,0.0,,,nasdaq
-KCAC.WS,Other,Other,0.0,,,nasdaq
 KCHV,Other,Other,0.0,United States,2025,nasdaq
 KCHVR,Finance,Blank Checks,0.0,United States,2025,nasdaq
 KCHVU,Other,Other,0.0,United States,2025,nasdaq
@@ -3738,7 +3731,7 @@ KRUS,Consumer Discretionary,Restaurants,305179784.0,United States,2019,nasdaq
 KRYS,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),10615302340.0,United States,2017,nasdaq
 KSCP,Telecommunications,Telecommunications Equipment,17544710.0,United States,2022,nasdaq
 KSPI,Other,Other,17180118614.0,Kazakhstan,2024,nasdaq
-KSS,Consumer Discretionary,Department/Specialty Retail Stores,3075902953.0,United States,1992,nasdaq
+KSS,Consumer Discretionary,Department/Specialty Retail Stores,3010481752.0,United States,1992,nasdaq
 KT,Telecommunications,Telecommunications Equipment,7994712289.0,South Korea,,nasdaq
 KTB,Industrials,Garments and Clothing,4528699271.0,United States,2019,nasdaq
 KTCC,Technology,Electrical Products,12615111.0,United States,1983,nasdaq
@@ -3776,7 +3769,7 @@ LAFAR,Other,Other,0.0,France,2025,nasdaq
 LAFAU,Other,Other,0.0,France,2025,nasdaq
 LAKE,Health Care,Industrial Specialties,103534282.0,United States,1986,nasdaq
 LAMR,Real Estate,Real Estate Investment Trusts,15715510801.0,United States,1996,nasdaq
-LAND,Real Estate,Real Estate Investment Trusts,277507143.0,United States,1993,nasdaq
+LAND,Real Estate,Real Estate Investment Trusts,277507143.0,United States,2013,nasdaq
 LANDO,Real Estate,Real Estate Investment Trusts,794640188.0,United States,,nasdaq
 LANDP,Real Estate,Real Estate Investment Trusts,794856653.0,United States,,nasdaq
 LANV,Consumer Discretionary,Apparel,70346271.0,Cayman Islands,2022,nasdaq
@@ -3791,7 +3784,7 @@ LAUR,Real Estate,Other Consumer Services,4612645478.0,United States,2017,nasdaq
 LAW,Technology,Computer Software: Prepackaged Software,404638875.0,United States,2021,nasdaq
 LAZ,Finance,Investment Managers,4583310642.0,Bermuda,2005,nasdaq
 LB,Energy,Oil & Gas Production,6218768177.0,,2024,nasdaq
-LBGJ,Industrials,Industrial Machinery/Components,1591354.0,China,2024,nasdaq
+LBGJ,Industrials,Industrial Machinery/Components,21751354.0,China,2024,nasdaq
 LBRT,Energy,Oilfield Services/Equipment,2349140433.0,United States,2018,nasdaq
 LBRX,Health Care,Biotechnology: Pharmaceutical Preparations,1402614154.0,United States,2025,nasdaq
 LBTYA,Telecommunications,Cable & Other Pay Television Services,3443577981.0,United Kingdom,,nasdaq
@@ -3812,7 +3805,7 @@ LCUT,Consumer Discretionary,Industrial Machinery/Components,166637335.0,United S
 LDI,Finance,Finance: Consumer Services,149239420.0,United States,2021,nasdaq
 LDOS,Technology,EDP Services,17182953072.0,United States,,nasdaq
 LDP,Finance,Finance Companies,0.0,United States,2012,nasdaq
-LE,Consumer Discretionary,Clothing/Shoe/Accessory Stores,211429784.0,United States,,nasdaq
+LE,Consumer Discretionary,Clothing/Shoe/Accessory Stores,209907574.0,United States,,nasdaq
 LEA,Consumer Discretionary,Auto Parts:O.E.M.,4992695240.0,United States,,nasdaq
 LECO,Industrials,Industrial Machinery/Components,14577430807.0,United States,,nasdaq
 LEDR,Other,Other,0.0,United States,2026,nasdaq
@@ -3861,7 +3854,7 @@ LHAI,Finance,Real Estate,11856605.0,United States,2025,nasdaq
 LHSW,Technology,Computer Software: Prepackaged Software,5506993.0,China,2025,nasdaq
 LHX,Industrials,Industrial Machinery/Components,50241612782.0,United States,,nasdaq
 LI,Industrials,Auto Manufacturing,11458543196.0,China,2020,nasdaq
-LICN,Consumer Discretionary,Professional Services,1054359.0,China,2023,nasdaq
+LICN,Consumer Discretionary,Professional Services,1497159.0,China,2023,nasdaq
 LIDR,Consumer Discretionary,Auto Parts:O.E.M.,37919326.0,United States,2021,nasdaq
 LIEN,Finance,Finance: Consumer Services,194431427.0,United States,2022,nasdaq
 LIF,Technology,EDP Services,3400203759.0,United States,2024,nasdaq
@@ -4000,7 +3993,7 @@ LXEO,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),3
 LXRX,Health Care,Biotechnology: Pharmaceutical Preparations,930540253.0,United States,,nasdaq
 LXU,Basic Materials,Major Chemicals,740907474.0,United States,2003,nasdaq
 LYB,Industrials,Major Chemicals,17807429105.0,Netherlands,,nasdaq
-LYCA,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),2233293744.0,United States,2026,nasdaq
+LYCA,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),2473758948.0,United States,2026,nasdaq
 LYEL,Health Care,Biotechnology: Pharmaceutical Preparations,502966883.0,United States,2021,nasdaq
 LYFT,Consumer Discretionary,Business Services,6435573495.0,United States,2019,nasdaq
 LYG,Finance,Commercial Banks,69691155857.0,United Kingdom,,nasdaq
@@ -4012,7 +4005,7 @@ LZB,Consumer Discretionary,Home Furnishings,1065026251.0,United States,,nasdaq
 LZM,Basic Materials,Metal Mining,332683861.0,Isle of Man,,nasdaq
 LZM.WS,Basic Materials,Metal Mining,18081817.0,Isle of Man,,nasdaq
 LZMH,Technology,EDP Services,6243053.0,China,2025,nasdaq
-M,Consumer Discretionary,Department/Specialty Retail Stores,5341062411.0,United States,,nasdaq
+M,Consumer Discretionary,Department/Specialty Retail Stores,5299488624.0,United States,,nasdaq
 MA,Consumer Discretionary,Business Services,580874097532.0,United States,2006,nasdaq
 MAA,Real Estate,Real Estate Investment Trusts,13615283107.0,United States,1994,nasdaq
 MAAS,Finance,Investment Managers,6292158475.0,China,2019,nasdaq
@@ -4101,11 +4094,11 @@ MDLN,Health Care,Medical/Dental Instruments,50468883423.0,United States,2025,nas
 MDLZ,Consumer Staples,Packaged Foods,84114960285.0,United States,,nasdaq
 MDRN,Utilities,Environmental Services,75630701.0,,2026,nasdaq
 MDRR,Real Estate,Real Estate Investment Trusts,16594252.0,United States,2018,nasdaq
-MDT,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,118895866876.0,United States,,nasdaq
+MDT,Health Care,Biotechnology: Electromedical & Electrotherapeutic Apparatus,113993447783.0,United States,,nasdaq
 MDU,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),4047280008.0,United States,,nasdaq
 MDWD,Health Care, Medicinal Chemicals and Botanical Products ,220026418.0,Israel,2014,nasdaq
 MDXG,Health Care,Medical/Dental Instruments,425373098.0,United States,,nasdaq
-MDXH,Health Care,Medical Specialities,11450086.0,Belgium,2021,nasdaq
+MDXH,Health Care,Medical Specialities,576000.0,Belgium,2021,nasdaq
 MEC,Industrials,Industrial Specialties,332533692.0,United States,2019,nasdaq
 MED,Consumer Staples,Packaged Foods,129382647.0,United States,,nasdaq
 MEDP,Health Care,Biotechnology: Commercial Physical & Biological Resarch,17580204651.0,United States,2016,nasdaq
@@ -4541,7 +4534,7 @@ NFG,Utilities,Oil/Gas Transmission,7033287330.0,United States,,nasdaq
 NFGC,Basic Materials,Precious Metals,563420324.0,,2021,nasdaq
 NFJ,Finance,Finance: Consumer Services,0.0,United States,2005,nasdaq
 NFLX,Consumer Discretionary,Consumer Electronics/Video Chains,245394035963.0,United States,2002,nasdaq
-NG,Basic Materials,Precious Metals,3721023225.0,,2026,nasdaq
+NG,Basic Materials,Precious Metals,3721023225.0,United States,2026,nasdaq
 NGEN,Health Care,Biotechnology: Pharmaceutical Preparations,242136927.0,Canada,,nasdaq
 NGG,Utilities,Natural Gas Distribution,83095745005.0,United Kingdom,,nasdaq
 NGL,Utilities,Natural Gas Distribution,1839762620.0,United States,2011,nasdaq
@@ -4569,7 +4562,7 @@ NIM,Finance,Trusts Except Educational Religious and Charitable,0.0,United States
 NINE,Energy,Oilfield Services/Equipment,99533179.0,,2026,nasdaq
 NIO,Industrials,Auto Manufacturing,6289224225.0,United States,2018,nasdaq
 NIOBW,Basic Materials,Metal Mining,54927296.0,United States,,nasdaq
-NIPG,Consumer Discretionary,Services-Misc. Amusement & Recreation,27616951.0,Sweden,2024,nasdaq
+NIPG,Consumer Discretionary,Services-Misc. Amusement & Recreation,31883719.0,Sweden,2024,nasdaq
 NIQ,Technology,Computer Software: Programming Data Processing,5044262293.0,United States,2025,nasdaq
 NIU,Industrials,Auto Manufacturing,111379245.0,China,2018,nasdaq
 NIVF,Health Care,Misc Health and Biotechnology Services,401660.0,Singapore,,nasdaq
@@ -4637,7 +4630,7 @@ NOV,Consumer Discretionary,Oil and Gas Field Machinery,6378008464.0,United State
 NOVT,Miscellaneous,Industrial Machinery/Components,4839685078.0,United States,,nasdaq
 NOVTU,Miscellaneous,Industrial Machinery/Components,2076420059.0,United States,,nasdaq
 NOW,Technology,Computer Software: Prepackaged Software,91074120000.0,United States,2012,nasdaq
-NP,Finance,Specialty Insurers,3605593069.0,United States,2025,nasdaq
+NP,Finance,Specialty Insurers,3601523997.0,United States,2025,nasdaq
 NPAC,Finance,Blank Checks,0.0,United States,2025,nasdaq
 NPACU,Finance,Blank Checks,0.0,United States,2025,nasdaq
 NPACW,Finance,Blank Checks,0.0,United States,2025,nasdaq
@@ -4664,8 +4657,8 @@ NRIX,Health Care,Biotechnology: Pharmaceutical Preparations,1679388141.0,United 
 NRK,Finance,Trusts Except Educational Religious and Charitable,0.0,United States,2002,nasdaq
 NRO,Finance,Finance/Investors Services,0.0,United States,2003,nasdaq
 NRP,Energy,Coal Mining,1577594053.0,United States,2002,nasdaq
-NRSN,Health Care,Biotechnology: Pharmaceutical Preparations,2105561.0,Israel,2021,nasdaq
-NRSNW,Health Care,Biotechnology: Pharmaceutical Preparations,19538.0,Israel,2021,nasdaq
+NRSN,Health Care,Biotechnology: Pharmaceutical Preparations,4145622.0,Israel,2021,nasdaq
+NRSNW,Health Care,Biotechnology: Pharmaceutical Preparations,38468.0,Israel,2021,nasdaq
 NRT,Energy,Oil & Gas Production,58999912.0,United States,,nasdaq
 NRUC,Finance,Diversified Financial Services,0.0,United States,2019,nasdaq
 NRXP,Health Care,Biotechnology: Pharmaceutical Preparations,93532042.0,United States,2017,nasdaq
@@ -4696,13 +4689,13 @@ NTIC,Industrials,Industrial Specialties,69352423.0,United States,,nasdaq
 NTIP,Miscellaneous,Multi-Sector Companies,34702107.0,United States,,nasdaq
 NTLA,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,1617631851.0,United States,2016,nasdaq
 NTNX,Technology,Computer Software: Prepackaged Software,12964411504.0,United States,2016,nasdaq
-NTR,Industrials,Agricultural Chemicals,32840662520.0,Canada,2018,nasdaq
+NTR,Industrials,Agricultural Chemicals,32840662520.0,Canada,2004,nasdaq
 NTRA,Health Care,Medical Specialities,44198828046.0,United States,2015,nasdaq
 NTRB,Health Care,Industrial Specialties,63817336.0,United States,,nasdaq
-NTRP,Consumer Discretionary,Transportation Services,15306050.0,United States,,nasdaq
+NTRP,Consumer Discretionary,Transportation Services,16419113.0,United States,,nasdaq
 NTRS,Finance,Major Banks,30857040608.0,United States,,nasdaq
 NTRSO,Finance,Major Banks,3133356156.0,United States,,nasdaq
-NTSK,Technology,Computer Software: Prepackaged Software,15130004308.0,United States,2025,nasdaq
+NTSK,Technology,Computer Software: Prepackaged Software,15425908669.0,United States,2025,nasdaq
 NTST,Real Estate,Real Estate Investment Trusts,2373206766.0,United States,2020,nasdaq
 NTWK,Technology,Computer Software: Prepackaged Software,52631381.0,United States,,nasdaq
 NTWO,Other,Other,0.0,United States,2024,nasdaq
@@ -4729,7 +4722,7 @@ NVCT,Health Care,Biotechnology: Pharmaceutical Preparations,799886000.0,United S
 NVDA,Technology,Semiconductors,3626327000000.0,United States,1999,nasdaq
 NVEC,Technology,Semiconductors,409276235.0,United States,,nasdaq
 NVG,Finance,Investment Managers,0.0,United States,2002,nasdaq
-NVGS,Consumer Discretionary,Marine Transportation,1231963321.0,Marshall Islands,2013,nasdaq
+NVGS,Consumer Discretionary,Marine Transportation,1214659519.0,Marshall Islands,2013,nasdaq
 NVMI,Technology,Electronic Components,10874543870.0,Israel,2000,nasdaq
 NVNO,Health Care,Medical/Dental Instruments,3821543.0,United States,2018,nasdaq
 NVO,Health Care,Biotechnology: Pharmaceutical Preparations,184157630327.0,Denmark,,nasdaq
@@ -4858,7 +4851,7 @@ OIOWW,Utilities,Environmental Services,12563598.0,Singapore,,nasdaq
 OIS,Consumer Discretionary,Oil and Gas Field Machinery,472484464.0,United States,2001,nasdaq
 OKE,Utilities,Oil & Gas Production,57144027610.0,United States,,nasdaq
 OKLO,Utilities,Electric Utilities: Central,4437956001.0,United States,2021,nasdaq
-OKTA,Technology,Computer Software: Prepackaged Software,40574189180.0,United States,2017,nasdaq
+OKTA,Technology,Computer Software: Prepackaged Software,40607565114.0,United States,2017,nasdaq
 OKUR,Health Care,Biotechnology: Pharmaceutical Preparations,137305489.0,United States,2021,nasdaq
 OKYO,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),96037534.0,Guernsey,2022,nasdaq
 OLB,Consumer Discretionary,Business Services,3910805.0,United States,,nasdaq
@@ -4989,7 +4982,6 @@ OXLCL,Finance,Finance Companies,4140360000.0,United States,,nasdaq
 OXLCM,Finance,Investment Managers,4313960000.0,United States,,nasdaq
 OXLCN,Finance,Investment Managers,4168136000.0,United States,,nasdaq
 OXLCO,Finance,Investment Managers,4112584000.0,United States,,nasdaq
-OXLCZ,Finance,Finance Companies,4376456000.0,United States,,nasdaq
 OXM,Industrials,Garments and Clothing,359478576.0,United States,,nasdaq
 OXSQ,Finance,Blank Checks,94188620.0,United States,2003,nasdaq
 OXSQG,Consumer Discretionary,Other Consumer Services,1539752319.0,United States,,nasdaq
@@ -5097,7 +5089,7 @@ PCTTW,Industrials,Major Chemicals,39195406.0,United States,,nasdaq
 PCTY,Technology,Computer Software: Prepackaged Software,9526433806.0,United States,2014,nasdaq
 PCVX,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),8372485995.0,United States,2020,nasdaq
 PCYO,Utilities,Water Supply,232369415.0,United States,,nasdaq
-PD,Technology,Computer Software: Prepackaged Software,1154580136.0,United States,2019,nasdaq
+PD,Technology,Computer Software: Prepackaged Software,1145837007.0,United States,2019,nasdaq
 PDC,Technology,EDP Services,5210088.0,Japan,2023,nasdaq
 PDCC,Other,Other,0.0,,2024,nasdaq
 PDD,Consumer Discretionary,Business Services,121444186138.0,China,2018,nasdaq
@@ -5181,7 +5173,7 @@ PHK,Finance,Finance/Investors Services,0.0,United States,2003,nasdaq
 PHM,Consumer Discretionary,Homebuilding,23386381228.0,United States,,nasdaq
 PHOE,Consumer Discretionary,Engineering & Construction,421200000.0,Hong Kong,2025,nasdaq
 PHOS,Industrials,Mining & Quarrying of Nonmetallic Minerals (No Fuels),212508341.0,Canada,,nasdaq
-PHR,Consumer Discretionary,Business Services,637468595.0,United States,2019,nasdaq
+PHR,Consumer Discretionary,Business Services,641585920.0,United States,2019,nasdaq
 PHUN,Technology,EDP Services,31531426.0,Greece,2016,nasdaq
 PHVS,Health Care,Biotechnology: Pharmaceutical Preparations,2383986022.0,Netherlands,2021,nasdaq
 PHXEp,Other,Other,,,,nasdaq
@@ -5236,7 +5228,7 @@ PLX,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),27
 PLXS,Technology,Electrical Products,5572037791.0,United States,,nasdaq
 PLYX,Health Care,Biotechnology: Pharmaceutical Preparations,66793631.0,United States,,nasdaq
 PM,Health Care, Medicinal Chemicals and Botanical Products ,293144157424.0,United States,,nasdaq
-PMA,Consumer Discretionary,Engineering & Construction,234684000.0,Hong Kong,2024,nasdaq
+PMA,Consumer Discretionary,Engineering & Construction,324684000.0,Hong Kong,2024,nasdaq
 PMAX,Consumer Discretionary,Other Consumer Services,2765651.0,Hong Kong,2024,nasdaq
 PMCB,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),2833265.0,United States,,nasdaq
 PMEC,Consumer Discretionary,Diversified Commercial Services,11821215.0,Singapore,2023,nasdaq
@@ -5297,7 +5289,7 @@ POWI,Technology,Semiconductors,2504632988.0,United States,1997,nasdaq
 POWL,Energy,Electrical Products,6671900742.0,United States,,nasdaq
 POWW,Industrials,Ordnance And Accessories,320239496.0,United States,,nasdaq
 POWWP,Industrials,Ordnance And Accessories,2701493112.0,United States,,nasdaq
-PPBT,Health Care,Biotechnology: Pharmaceutical Preparations,1626867.0,Israel,2015,nasdaq
+PPBT,Health Care,Biotechnology: Pharmaceutical Preparations,1629590.0,Israel,2015,nasdaq
 PPC,Consumer Staples,Meat/Poultry/Fish,7107643499.0,United States,,nasdaq
 PPCB,Health Care,Biotechnology: Pharmaceutical Preparations,1918292.0,Australia,,nasdaq
 PPG,Consumer Discretionary,Paints/Coatings,27495423000.0,United States,,nasdaq
@@ -5375,7 +5367,7 @@ PSEC,Finance,Finance: Consumer Services,733777756.0,United States,2004,nasdaq
 PSECpA,Other,Other,,United States,,nasdaq
 PSF,Finance,Investment Managers,914961253.0,,2010,nasdaq
 PSFE,Consumer Discretionary,Business Services,141503929.0,United Kingdom,2021,nasdaq
-PSHG,Consumer Discretionary,Marine Transportation,23930557.0,Greece,,nasdaq
+PSHG,Consumer Discretionary,Marine Transportation,23637943.0,Greece,,nasdaq
 PSIG,Industrials,Integrated Freight & Logistics,5171032.0,Hong Kong,,nasdaq
 PSIX,Industrials,Industrial Machinery/Components,894016842.0,United States,,nasdaq
 PSMT,Consumer Discretionary,Department/Specialty Retail Stores,5426357427.0,United States,,nasdaq
@@ -5435,7 +5427,7 @@ QADR,Finance,Blank Checks,0.0,United States,2026,nasdaq
 QADRU,Finance,Blank Checks,0.0,United States,2026,nasdaq
 QADRW,Finance,Blank Checks,0.0,United States,2026,nasdaq
 QBTS,Technology,EDP Services,4013845453.0,United States,,nasdaq
-QCLS,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,3877779.0,United States,2014,nasdaq
+QCLS,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,6011327.0,United States,2014,nasdaq
 QCOM,Technology,Radio And Television Broadcasting And Communications Equipment,180840700000.0,United States,1991,nasdaq
 QCRH,Finance,Major Banks,1516639961.0,United States,,nasdaq
 QDEL,Health Care,Biotechnology: In Vitro & In Vivo Diagnostic Substances,581834746.0,United States,,nasdaq
@@ -5514,7 +5506,7 @@ RBCAA,Finance,Major Banks,1730060719.0,United States,1998,nasdaq
 RBKB,Finance,Banks,200765803.0,United States,2019,nasdaq
 RBLX,Technology,Computer Software: Prepackaged Software,40895860705.0,United States,2021,nasdaq
 RBNE,Consumer Discretionary,Marine Transportation,1911000.0,Cyprus,,nasdaq
-RBRK,Technology,Computer Software: Prepackaged Software,24636058818.0,United States,2024,nasdaq
+RBRK,Technology,Computer Software: Prepackaged Software,24858209876.0,United States,2024,nasdaq
 RC,Real Estate,Real Estate Investment Trusts,92948708.0,United States,2013,nasdaq
 RCpC,Other,Other,,United States,,nasdaq
 RCpE,Other,Other,,United States,,nasdaq
@@ -5603,7 +5595,7 @@ RFM,Finance,Finance/Investors Services,77923278.0,,2020,nasdaq
 RFMZ,Finance,Finance/Investors Services,280288712.0,,2021,nasdaq
 RGA,Finance,Life Insurance,17432725381.0,United States,,nasdaq
 RGC,Health Care, Medicinal Chemicals and Botanical Products ,2643063724.0,Hong Kong,2021,nasdaq
-RGCO,Utilities,Oil & Gas Production,228865548.0,United States,,nasdaq
+RGCO,Utilities,Oil & Gas Production,229417857.0,United States,,nasdaq
 RGEN,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),11086933119.0,United States,1986,nasdaq
 RGLD,Industrials,Precious Metals,21896156228.0,United States,,nasdaq
 RGNT,Health Care,Industrial Specialties,8007270.0,Israel,2025,nasdaq
@@ -5755,8 +5747,8 @@ RVMD,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),4
 RVMDW,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),1971504524.0,United States,,nasdaq
 RVP,Health Care,Medical/Dental Instruments,18171856.0,United States,2001,nasdaq
 RVSB,Finance,Savings Institutions,121375483.0,United States,,nasdaq
-RVSN,Industrials,Railroads,4152774.0,Israel,2022,nasdaq
-RVSNW,Industrials,Railroads,34995.0,Israel,2022,nasdaq
+RVSN,Industrials,Railroads,4930607.0,Israel,2022,nasdaq
+RVSNW,Industrials,Railroads,41550.0,Israel,2022,nasdaq
 RVT,Finance,Trusts Except Educational Religious and Charitable,1835264155.0,United States,1986,nasdaq
 RVTY,Industrials,Biotechnology: Laboratory Analytical Instruments,17399458472.0,United States,,nasdaq
 RWAY,Finance,Finance: Consumer Services,259672604.0,United States,2021,nasdaq
@@ -6002,7 +5994,7 @@ SIDU,Telecommunications,Telecommunications Equipment,125519404.0,United States,2
 SIEB,Finance,Investment Bankers/Brokers/Service,74315007.0,United States,,nasdaq
 SIF,Industrials,Aerospace,100660190.0,United States,1969,nasdaq
 SIFY,Technology,Computer Software: Programming Data Processing,919195264.0,India,,nasdaq
-SIG,Consumer Discretionary,Consumer Specialties,3890732854.0,Bermuda,,nasdaq
+SIG,Consumer Discretionary,Consumer Specialties,3769151600.0,Bermuda,,nasdaq
 SIGA,Health Care,Biotechnology: Pharmaceutical Preparations,215565045.0,United States,,nasdaq
 SIGI,Finance,Property-Casualty Insurers,6040623887.0,United States,,nasdaq
 SIGIP,Finance,Property-Casualty Insurers,877863888.0,United States,,nasdaq
@@ -6017,7 +6009,6 @@ SIND,Basic Materials,Precious Metals,1676831746.0,United States,2026,nasdaq
 SINT,Health Care,Medical/Dental Instruments,10128043.0,United States,2014,nasdaq
 SION,Health Care,Biotechnology: Pharmaceutical Preparations,140682616.0,United States,2025,nasdaq
 SIRI,Consumer Discretionary,Broadcasting,11230244113.0,United States,,nasdaq
-SITC,Real Estate,Real Estate Investment Trusts,35180662.0,United States,,nasdaq
 SITE,Consumer Discretionary,Professional and commerical equipment,5020126031.0,United States,2016,nasdaq
 SITM,Technology,Semiconductors,14269868535.0,United States,2019,nasdaq
 SJ,Technology,EDP Services,46709045.0,China,2019,nasdaq
@@ -6302,7 +6293,7 @@ SUMAU,Finance,Blank Checks,0.0,Canada,2026,nasdaq
 SUNB,Consumer Discretionary,Diversified Commercial Services,34668159111.0,United States,2026,nasdaq
 SUNE,Consumer Discretionary,Engineering & Construction,11723594.0,United States,,nasdaq
 SUNS,Real Estate,Real Estate Investment Trusts,142215957.0,United States,,nasdaq
-SUPA,Other,Other,13922191.0,United States,2019,nasdaq
+SUPA,Technology,EDP Services,177659001.0,United States,2019,nasdaq
 SUPN,Health Care,Biotechnology: Pharmaceutical Preparations,6348048435.0,United Kingdom,,nasdaq
 SUPV,Finance,Commercial Banks,418814367.0,,2016,nasdaq
 SUPX,Other,Other,176166822.0,Hong Kong,2024,nasdaq
@@ -6328,7 +6319,7 @@ SVRN,Consumer Discretionary,Marine Transportation,35255962.0,Greece,,nasdaq
 SVV,Consumer Discretionary,Other Specialty Stores,1471645141.0,United States,2023,nasdaq
 SW,Consumer Discretionary,Containers/Packaging,22114057308.0,Ireland,2024,nasdaq
 SWAG,Consumer Discretionary,Advertising,30615380.0,United States,2021,nasdaq
-SWBI,Industrials,Ordnance And Accessories,885563510.0,United States,,nasdaq
+SWBI,Industrials,Ordnance And Accessories,888116254.0,United States,,nasdaq
 SWIM,Industrials,Plastic Products,1029493234.0,United States,2021,nasdaq
 SWK,Consumer Discretionary,Industrial Machinery/Components,16258445351.0,United States,,nasdaq
 SWKS,Technology,Semiconductors,19243987563.0,United States,,nasdaq
@@ -6401,7 +6392,7 @@ TCBK,Finance,Major Banks,1493800620.0,United States,,nasdaq
 TCBS,Finance,Banks,52269548.0,United States,2021,nasdaq
 TCBX,Finance,Banks,598577521.0,United States,,nasdaq
 TCGX,Finance,Blank Checks,0.0,United States,2026,nasdaq
-TCI,Real Estate,Real Estate Investment Trusts,385659066.0,United States,,nasdaq
+TCI,Real Estate,Real Estate Investment Trusts,391669798.0,United States,,nasdaq
 TCMD,Health Care,Medical/Dental Instruments,616037758.0,United States,2016,nasdaq
 TCOM,Consumer Discretionary,Business Services,25024485522.0,China,2003,nasdaq
 TCPA,Utilities,Natural Gas Distribution,0.0,Canada,2025,nasdaq
@@ -6410,7 +6401,7 @@ TCRT,Health Care,Biotechnology: Pharmaceutical Preparations,10100062.0,United St
 TCRX,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),10033421.0,United States,2021,nasdaq
 TCX,Technology,EDP Services,170165237.0,Canada,,nasdaq
 TCXB,Other,Other,0.0,United States,2026,nasdaq
-TD,Finance,Commercial Banks,183621053178.0,Canada,,nasdaq
+TD,Finance,Commercial Banks,182555132612.0,Canada,,nasdaq
 TDAC,Other,Other,0.0,United States,2025,nasdaq
 TDACU,Other,Other,0.0,United States,2024,nasdaq
 TDACW,Other,Other,0.0,United States,2025,nasdaq
@@ -6494,7 +6485,7 @@ TILE,Consumer Discretionary,Home Furnishings,1764070039.0,United States,,nasdaq
 TIMB,Telecommunications,Telecommunications Equipment,9247958691.0,Brazil,2020,nasdaq
 TIPT,Finance,Property-Casualty Insurers,626515091.0,United States,,nasdaq
 TISI,Consumer Discretionary,Other Consumer Services,115931634.0,United States,,nasdaq
-TITN,Consumer Discretionary,Other Specialty Stores,527842880.0,United States,2007,nasdaq
+TITN,Consumer Discretionary,Other Specialty Stores,527863919.0,United States,2007,nasdaq
 TJX,Consumer Discretionary,Clothing/Shoe/Accessory Stores,150543154770.0,United States,,nasdaq
 TK,Consumer Discretionary,Marine Transportation,1160662866.0,Bermuda,,nasdaq
 TKC,Telecommunications,Telecommunications Equipment,3766400000.0,Turkey,,nasdaq
@@ -6519,7 +6510,7 @@ TLSA,Health Care,Biotechnology: Pharmaceutical Preparations,127259131.0,United K
 TLSI,Health Care,Medical Specialities,153630595.0,United States,2021,nasdaq
 TLSIW,Health Care,Medical Specialities,25296604.0,United States,2021,nasdaq
 TLX,Health Care,Biotechnology: Pharmaceutical Preparations,3230886471.0,Australia,,nasdaq
-TLYS,Consumer Discretionary,Clothing/Shoe/Accessory Stores,89314814.0,United States,2012,nasdaq
+TLYS,Consumer Discretionary,Clothing/Shoe/Accessory Stores,89315544.0,United States,2012,nasdaq
 TM,Industrials,Auto Manufacturing,276175984512.0,Japan,,nasdaq
 TMC,Basic Materials,Metal Mining,1092196522.0,Canada,,nasdaq
 TMCI,Health Care,Medical/Dental Instruments,290429015.0,United States,2021,nasdaq
@@ -6698,7 +6689,7 @@ TXMD,Health Care,Biotechnology: Pharmaceutical Preparations,20718108.0,United St
 TXN,Technology,Semiconductors,269215010500.0,United States,,nasdaq
 TXNM,Utilities,Electric Utilities: Central,6520546072.0,United States,,nasdaq
 TXO,Energy,Oil & Gas Production,701119817.0,United States,2023,nasdaq
-TXR,Other,Other,4455790800.0,,2026,nasdaq
+TXR,Other,Other,4323543293.0,,2026,nasdaq
 TXRH,Consumer Discretionary,Restaurants,12833698335.0,United States,2004,nasdaq
 TXT,Industrials,Aerospace,14174543243.0,United States,,nasdaq
 TY,Finance,Finance Companies,1831083000.0,United States,,nasdaq
@@ -6750,7 +6741,7 @@ ULBI,Miscellaneous,Industrial Machinery/Components,261688369.0,United States,199
 ULCC,Consumer Discretionary,Air Freight/Delivery Services,1979286763.0,United States,2021,nasdaq
 ULH,Industrials,Trucking Freight/Courier Services,750344542.0,United States,2005,nasdaq
 ULS,Health Care,Precision Instruments,16603488847.0,United States,2024,nasdaq
-ULTA,Consumer Discretionary,Other Specialty Stores,27207006372.0,United States,2007,nasdaq
+ULTA,Consumer Discretionary,Other Specialty Stores,26716214742.0,United States,2007,nasdaq
 UMAC,Technology,Radio And Television Broadcasting And Communications Equipment,718977073.0,United States,2024,nasdaq
 UMBF,Finance,Major Banks,9453826346.0,United States,,nasdaq
 UMBFO,Finance,Major Banks,1942109261.0,United States,,nasdaq
@@ -6905,7 +6896,7 @@ VJET,Health Care,Medical/Dental Instruments,1364147.0,United States,2018,nasdaq
 VKI,Finance,Finance Companies,359244702.0,United States,1993,nasdaq
 VKQ,Finance,Trusts Except Educational Religious and Charitable,468138457.0,United States,,nasdaq
 VKTX,Health Care,Biotechnology: Pharmaceutical Preparations,4395689855.0,United States,2015,nasdaq
-VLGEA,Consumer Staples,Food Chains,491125900.0,United States,,nasdaq
+VLGEA,Consumer Staples,Food Chains,491107258.0,United States,,nasdaq
 VLN,Technology,Semiconductors,165309539.0,,,nasdaq
 VLO,Energy,Integrated oil Companies,99525475828.0,United States,,nasdaq
 VLOS,Other,Other,0.0,United States,2024,nasdaq
@@ -6976,7 +6967,7 @@ VSNT,Industrials,Broadcasting,4740502177.0,United States,,nasdaq
 VST,Utilities,Electric Utilities: Central,45397432798.0,United States,,nasdaq
 VSTM,Health Care,Biotechnology: Pharmaceutical Preparations,1165006863.0,United States,2012,nasdaq
 VSTS,Consumer Discretionary,Consumer Specialties,2131873611.0,United States,2023,nasdaq
-VSXY,Consumer Discretionary,Clothing/Shoe/Accessory Stores,5527647903.0,United States,2021,nasdaq
+VSXY,Consumer Discretionary,Clothing/Shoe/Accessory Stores,5534842837.0,United States,2021,nasdaq
 VTEX,Technology,Computer Software: Prepackaged Software,558768937.0,United Kingdom,2021,nasdaq
 VTGN,Health Care,Biotechnology: Pharmaceutical Preparations,8225735.0,United States,,nasdaq
 VTIX,Technology,Computer peripheral equipment,15224840.0,United States,,nasdaq
@@ -6993,8 +6984,8 @@ VVR,Finance,Trusts Except Educational Religious and Charitable,0.0,United States
 VVV,Industrials,Major Chemicals,4955598435.0,United States,2016,nasdaq
 VVVV,Health Care,Medical/Dental Instruments,3213533009.0,,2026,nasdaq
 VVX,Consumer Discretionary,Diversified Commercial Services,2544970026.0,United States,2014,nasdaq
-VWAV,Technology,Computer Software: Prepackaged Software,289506.0,United States,,nasdaq
-VWAVW,Technology,Computer Software: Prepackaged Software,707974.0,United States,,nasdaq
+VWAV,Technology,Computer Software: Prepackaged Software,2435400.0,United States,,nasdaq
+VWAVW,Technology,Computer Software: Prepackaged Software,5955660.0,United States,,nasdaq
 VYGR,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),115435133.0,United States,2015,nasdaq
 VYLR,Consumer Staples,Farming/Seeds/Milling,47718839675.0,United States,2026,nasdaq
 VYX,Miscellaneous,Office Equipment/Supplies/Services,1290672936.0,United States,,nasdaq
@@ -7326,14 +7317,14 @@ ZOAR,Health Care,Biotechnology: Pharmaceutical Preparations,498478140.0,,2026,na
 ZONE,Consumer Discretionary,Specialty Chemicals,23115330.0,,2024,nasdaq
 ZOOZ,Technology,Industrial Machinery/Components,35562660.0,Israel,,nasdaq
 ZOOZW,Technology,Industrial Machinery/Components,154585.0,Israel,,nasdaq
-ZS,Technology,EDP Services,49732237717.0,United States,2018,nasdaq
+ZS,Technology,EDP Services,49732640417.0,United States,2018,nasdaq
 ZSQR,Finance,Finance: Consumer Services,107527329.0,United States,2020,nasdaq
 ZSTK,Finance,Finance: Consumer Services,41628694.0,Canada,2021,nasdaq
 ZTG,Consumer Discretionary,Professional Services,7375494.0,Macau,2025,nasdaq
 ZTO,Industrials,Trucking Freight/Courier Services,15513498964.0,China,2016,nasdaq
 ZTR,Finance,Investment Managers,0.0,United States,1988,nasdaq
 ZTS,Health Care,Biotechnology: Pharmaceutical Preparations,31936449154.0,United States,2013,nasdaq
-ZUMZ,Consumer Discretionary,Clothing/Shoe/Accessory Stores,203590541.0,United States,2005,nasdaq
+ZUMZ,Consumer Discretionary,Clothing/Shoe/Accessory Stores,202737872.0,United States,2005,nasdaq
 ZURA,Health Care,Biotechnology: Biological Products (No Diagnostic Substances),97288665.0,Cayman Islands,,nasdaq
 ZVIA,Consumer Staples,Beverages (Production/Distribution),67970931.0,United States,2021,nasdaq
 ZVRA,Health Care,Biotechnology: Pharmaceutical Preparations,592070979.0,United States,,nasdaq
