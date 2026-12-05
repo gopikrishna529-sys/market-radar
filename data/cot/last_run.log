@@ -1,4 +1,15 @@
 legacy: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'comm_long': 'comm_positions_long_all', 'comm_short': 'comm_positions_short_all', 'spec_long': 'noncomm_positions_long_all', 'spec_short': 'noncomm_positions_short_all', 'small_long': 'nonrept_positions_long_all', 'small_short': 'nonrept_positions_short_all'}
-  legacy: 759 rows
-latest CFTC report: positions as of 24-Nov-26
-No new COT report - nothing to do.
+  legacy: 1,142 rows
+latest CFTC report: positions as of 01-Dec-26
+  Oats: NOT in the latest report
+universe: 383 markets (44 majors)
+legacy: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'comm_long': 'comm_positions_long_all', 'comm_short': 'comm_positions_short_all', 'spec_long': 'noncomm_positions_long_all', 'spec_short': 'noncomm_positions_short_all', 'small_long': 'nonrept_positions_long_all', 'small_short': 'nonrept_positions_short_all'}
+  legacy: 50,000 rows
+  legacy: 100,000 rows
+  legacy: 150,000 rows
+  legacy: 178,597 rows
+tff: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'dealer_long': 'dealer_positions_long_all', 'dealer_short': 'dealer_positions_short_all', 'am_long': 'asset_mgr_positions_long', 'am_short': 'asset_mgr_positions_short', 'lev_long': 'lev_money_positions_long', 'lev_short': 'lev_money_positions_short'}
+  tff: 19,482 rows
+prices: 43/43 tickers (all ok)
+wrote 261 week files, 360 market files
+COT e-mail sent to gopikrishna529@gmail.com: COT 01-Dec-26: buy PL, SI, GC, HE, PA, ZW, NG, LE · sell ZB, 6S · 8 on watch
