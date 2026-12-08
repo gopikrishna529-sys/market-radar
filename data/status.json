@@ -7,10 +7,10 @@
   "last_ok": "2026-12-07T23:00:46Z"
  },
  "zacks": {
-  "at": "2026-12-07T21:19:38Z",
-  "ok": true,
+  "at": "2026-12-08T20:23:16Z",
+  "ok": false,
   "day": "2026-12-07",
-  "msg": null,
+  "msg": "download failed - the site keeps using the last good file",
   "last_ok": "2026-12-07T21:19:38Z",
   "files": {
    "targets": "2026-12-07",
