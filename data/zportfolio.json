@@ -1340,7 +1340,9 @@
    "vs_ema": 7.0,
    "to_target": 22.2,
    "chg": -2.24,
-   "cost": 197.75
+   "cost": 197.75,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "IMVT",
@@ -1361,7 +1363,9 @@
    "vs_ema": 9.4,
    "to_target": 27.3,
    "chg": -0.64,
-   "cost": 37.47
+   "cost": 37.47,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "WMG",
@@ -1382,7 +1386,9 @@
    "vs_ema": 8.4,
    "to_target": 14.9,
    "chg": 1.84,
-   "cost": 33.8
+   "cost": 33.8,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
