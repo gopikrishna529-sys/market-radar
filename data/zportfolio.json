@@ -1423,7 +1423,9 @@
    "vs_ema": 3.4,
    "to_target": 29.9,
    "chg": 1.27,
-   "cost": 193.62
+   "cost": 193.62,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "ATRC",
@@ -1444,7 +1446,9 @@
    "vs_ema": 8.3,
    "to_target": 10.9,
    "chg": -0.81,
-   "cost": 61.01
+   "cost": 61.01,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "CHYM",
@@ -1465,7 +1469,9 @@
    "vs_ema": 14.0,
    "to_target": 14.6,
    "chg": 0.08,
-   "cost": 36.16
+   "cost": 36.16,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "NAVN",
@@ -1486,7 +1492,9 @@
    "vs_ema": 9.4,
    "to_target": 10.2,
    "chg": -1.57,
-   "cost": 28.75
+   "cost": 28.75,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "PTGX",
@@ -1507,7 +1515,9 @@
    "vs_ema": 4.2,
    "to_target": 26.9,
    "chg": -0.98,
-   "cost": 143.2
+   "cost": 143.2,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
