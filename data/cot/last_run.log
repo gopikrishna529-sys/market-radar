@@ -1,4 +1,4 @@
 legacy: columns {'date': 'report_date_as_yyyy_mm_dd', 'code': 'cftc_contract_market_code', 'name': 'market_and_exchange_names', 'oi': 'open_interest_all', 'group': 'commodity_group_name', 'subgroup': 'commodity_subgroup_name', 'comm_long': 'comm_positions_long_all', 'comm_short': 'comm_positions_short_all', 'spec_long': 'noncomm_positions_long_all', 'spec_short': 'noncomm_positions_short_all', 'small_long': 'nonrept_positions_long_all', 'small_short': 'nonrept_positions_short_all'}
-  legacy: 1,142 rows
+  legacy: 764 rows
 latest CFTC report: positions as of 01-Dec-26
 No new COT report - nothing to do.
