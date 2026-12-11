@@ -1670,7 +1670,9 @@
    "vs_ema": 1.5,
    "to_target": 15.1,
    "chg": -7.21,
-   "cost": 113.82
+   "cost": 113.82,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "HAS",
@@ -1691,7 +1693,9 @@
    "vs_ema": 6.2,
    "to_target": 10.6,
    "chg": -2.39,
-   "cost": 117.33
+   "cost": 117.33,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "LSCC",
@@ -1712,7 +1716,9 @@
    "vs_ema": 15.9,
    "to_target": 19.0,
    "chg": -1.92,
-   "cost": 136.75
+   "cost": 136.75,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "R",
@@ -1733,7 +1739,9 @@
    "vs_ema": 0.3,
    "to_target": 10.9,
    "chg": -5.87,
-   "cost": 275.74
+   "cost": 275.74,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "SMMT",
@@ -1754,7 +1762,9 @@
    "vs_ema": 39.0,
    "to_target": 22.1,
    "chg": -3.62,
-   "cost": 24.77
+   "cost": 24.77,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "VCEL",
@@ -1775,7 +1785,9 @@
    "vs_ema": 12.1,
    "to_target": 13.5,
    "chg": -4.4,
-   "cost": 59.52
+   "cost": 59.52,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
