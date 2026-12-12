@@ -1831,7 +1831,9 @@
    "vs_ema": 15.3,
    "to_target": 24.8,
    "chg": -5.05,
-   "cost": 103.18
+   "cost": 103.18,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "STE",
@@ -1852,7 +1854,9 @@
    "vs_ema": 2.6,
    "to_target": 15.1,
    "chg": 0.87,
-   "cost": 251.33
+   "cost": 251.33,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
