@@ -1948,7 +1948,9 @@
    "vs_ema": 2.5,
    "to_target": 31.4,
    "chg": 0.16,
-   "cost": 18.58
+   "cost": 18.58,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "DNTH",
@@ -1969,7 +1971,9 @@
    "vs_ema": 8.9,
    "to_target": 48.5,
    "chg": 0.06,
-   "cost": 99.06
+   "cost": 99.06,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
