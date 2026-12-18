@@ -215,7 +215,6 @@ ALGS,"Aligos Therapeutics, Inc. Common Stock",CS,XNAS
 ALGT,Allegiant Travel Company,CS,XNAS
 ALH,Alliance Laundry Holdings Inc.,CS,XNYS
 ALHC,"Alignment Healthcare, Inc. Common Stock",CS,XNAS
-ALIS,Calisa Acquisition Corp Ordinary shares,CS,XNAS
 ALIT,"Alight, Inc.",CS,XNYS
 ALK,"Alaska Air Group, Inc.",CS,XNYS
 ALKS,Alkermes Inc. plc,CS,XNAS
@@ -806,7 +805,6 @@ BUDA,"Buda Juice, Inc.",CS,XASE
 BULL,Webull Corporation Class A Ordinary Shares,CS,XNAS
 BUR,Burford Capital Limited,CS,XNYS
 BURL,"BURLINGTON STORES, INC.",CS,XNYS
-BURU,"Nuburu, Inc.",CS,XASE
 BUSE,First Busey Corporation Class A Common Stock,CS,XNAS
 BUUU,BUUU Group Limited Class A Ordinary Share,CS,XNAS
 BV,"BrightView Holdings, Inc. Common Stock",CS,XNYS
@@ -2151,6 +2149,7 @@ GUER,"Guerrilla RF, Inc. Common Stock",CS,XNAS
 GURE,"Gulf Resources, Inc. (NV) Common Stock",CS,XNAS
 GUTS,"Fractyl Health, Inc. Common Stock",CS,XNAS
 GVA,Granite Construction Inc.,CS,XNYS
+GVAI,Goodvision AI Holding Limited Class A Ordinary shares,CS,XNAS
 GVH,Globavend Holdings Limited Ordinary Shares,CS,XNAS
 GWAV,"Greenwave Technology Solutions, Inc. Common Stock",CS,XNAS
 GWRE,"GUIDEWIRE SOFTWARE, INC.",CS,XNYS
@@ -2461,7 +2460,6 @@ INTT,inTEST Corporation,CS,XASE
 INTU,Intuit Inc,CS,XNAS
 INTZ,Intrusion Inc New,CS,XNAS
 INUV,"Inuvo, Inc.",CS,XASE
-INV,"Innventure, Inc. Common Stock",CS,XNAS
 INVA,"Innoviva, Inc. Common Stock",CS,XNAS
 INVE,"INVE Technologies, Inc. Common Stock",CS,XNAS
 INVH,Invitation Homes Inc. Common Stock,CS,XNYS
@@ -3990,7 +3988,6 @@ RECT,Rectitude Holdings Ltd Ordinary Shares,CS,XNAS
 REED,"Reed's, Inc.",CS,XASE
 REF,Reformation Inc.,CS,XNYS
 REFI,"Chicago Atlantic Real Estate Finance, Inc. Common Stock",CS,XNAS
-REFR,Research Frontiers Inc,CS,XNAS
 REG,Regency Centers Corporation,CS,XNAS
 REGN,Regeneron Pharmaceuticals Inc,CS,XNAS
 REI,Ring Energy Inc.,CS,XASE
@@ -6862,6 +6859,7 @@ DIM,WisdomTree International MidCap Dividend Fund,ETF,ARCX
 DINK,Roundhill S&P 500 Defensive Income ETF,ETF,BATS
 DINT,Davis Select International ETF,ETF,BATS
 DIPR,Corgi Space & Satellite Communications ETF,ETF,BATS
+DIRT,Northern Trust Rare Earth & Critical Metals ETF,ETF,XNAS
 DISK,Tema Memory ETF,ETF,ARCX
 DISV,Dimensional International Small Cap Value ETF,ETF,BATS
 DIV,Global X SuperDividend U.S. ETF,ETF,ARCX
@@ -7639,7 +7637,6 @@ GARY,Mango Growth ETF,ETF,XNAS
 GASZ,Corgi Natural Gas Power & Turbines ETF,ETF,BATS
 GAUG,FT Vest U.S. Equity Moderate Buffer ETF - August,ETF,BATS
 GAVA,Grayscale Avalanche Staking ETF Common Units of Fractional Undivided Beneficial Interest,ETF,XNAS
-GBHI,Gabelli High Income ETF,ETF,ARCX
 GBIL,Goldman Sachs Access Treasury 0-1 Year ETF,ETF,ARCX
 GBND,Goldman Sachs Core Bond ETF,ETF,ARCX
 GBUG,Sprott Active Gold & Silver Miners ETF,ETF,XNAS
@@ -7831,6 +7828,7 @@ GVIP,Goldman Sachs Hedge Industry VIP ETF,ETF,ARCX
 GVLE,Goldman Sachs Value Opportunities ETF,ETF,XNAS
 GVLU,Gotham 1000 Value ETF,ETF,ARCX
 GVUS,Goldman Sachs MarketBeta Russell 1000 Value Equity ETF,ETF,ARCX
+GWTT,Northern Trust US Gigawatt ETF,ETF,XNAS
 GWX,State Street SPDR S&P International Small Cap ETF,ETF,ARCX
 GXC,State Street SPDR S&P China ETF,ETF,ARCX
 GXDW,Global X Funds Global X Dorsey Wright Thematic ETF,ETF,XNAS
@@ -8361,6 +8359,7 @@ JANW,AllianzIM U.S. Equity Buffer20 Jan ETF,ETF,BATS
 JANZ,TrueShares Structured Outcome (January) ETF,ETF,BATS
 JAPN,Horizon Kinetics Japan Owner Operator ETF,ETF,XNAS
 JAVA,JPMorgan Active Value ETF,ETF,ARCX
+JBAI,Bitwise Janus Henderson AI Infrastructure Credit ETF,ETF,ARCX
 JBBB,Janus Henderson B-BBB CLO ETF,ETF,BATS
 JBLG,Leverage Shares 2X Long JBL Daily ETF,ETF,BATS
 JBND,JPMorgan Active Bond ETF,ETF,XNYS
