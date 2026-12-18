@@ -2035,7 +2035,9 @@
    "vs_ema": 4.8,
    "to_target": 11.3,
    "chg": 1.82,
-   "cost": 222.64
+   "cost": 222.64,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "ENTG",
@@ -2056,7 +2058,9 @@
    "vs_ema": 10.9,
    "to_target": 14.7,
    "chg": 6.75,
-   "cost": 161.46
+   "cost": 161.46,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "IOT",
@@ -2077,7 +2081,9 @@
    "vs_ema": 4.7,
    "to_target": 21.7,
    "chg": 5.76,
-   "cost": 42.81
+   "cost": 42.81,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "LOAR",
@@ -2098,7 +2104,9 @@
    "vs_ema": 10.1,
    "to_target": 14.1,
    "chg": -0.26,
-   "cost": 77.33
+   "cost": 77.33,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "SEZL",
@@ -2119,7 +2127,9 @@
    "vs_ema": 7.5,
    "to_target": 22.5,
    "chg": 4.4,
-   "cost": 153.44
+   "cost": 153.44,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
