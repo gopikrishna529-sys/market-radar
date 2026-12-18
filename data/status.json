@@ -7,14 +7,14 @@
   "last_ok": "2026-12-17T17:59:54Z"
  },
  "zacks": {
-  "at": "2026-12-18T14:34:07Z",
-  "ok": false,
-  "day": "2026-12-17",
-  "msg": "download failed - the site keeps using the last good file",
-  "last_ok": "2026-12-17T14:47:47Z",
+  "at": "2026-12-18T15:15:40Z",
+  "ok": true,
+  "day": "2026-12-18",
+  "msg": null,
+  "last_ok": "2026-12-18T15:15:40Z",
   "files": {
-   "rank": "2026-12-17",
-   "targets": "2026-12-17"
+   "targets": "2026-12-18",
+   "rank": "2026-12-18"
   }
  },
  "vix": {
