@@ -188,7 +188,7 @@
    "sector_etf": "XLY",
    "sector": "Consumer Discretionary",
    "vs_ema": 5.5,
-   "to_target": 31.9,
+   "to_target": 32.1,
    "chg": -0.09,
    "entry_date": "2026-11-27",
    "entry": 45.1225,
@@ -500,7 +500,7 @@
    "sector_etf": "XLK",
    "sector": "Technology",
    "vs_ema": 12.1,
-   "to_target": 4.5,
+   "to_target": 5.2,
    "chg": -1.72,
    "entry_date": "2026-11-27",
    "entry": 26.9535,
@@ -1155,7 +1155,7 @@
    "rank_now": 1,
    "broker_now": 1.31,
    "vs_ema": 13.9,
-   "to_target": 4.2,
+   "to_target": 4.7,
    "chg": -0.28,
    "cost": 116.29,
    "shares": 1,
@@ -1466,9 +1466,9 @@
    "sector": "Health Care",
    "last": 59.92,
    "rank_now": 3,
-   "broker_now": 1.7,
+   "broker_now": 1.56,
    "vs_ema": 3.3,
-   "to_target": 16.6,
+   "to_target": 19.7,
    "chg": -1.69,
    "cost": 60.5,
    "shares": 1,
@@ -1577,7 +1577,7 @@
    "sector_etf": "XLRE",
    "sector": "Real Estate",
    "last": 65.04,
-   "rank_now": 2,
+   "rank_now": 1,
    "broker_now": 1.15,
    "vs_ema": 10.2,
    "to_target": 4.3,
@@ -1917,7 +1917,7 @@
    "sector_etf": "XLU",
    "sector": "Utilities",
    "last": 15.58,
-   "rank_now": 1,
+   "rank_now": 3,
    "broker_now": 1.25,
    "vs_ema": 13.1,
    "to_target": 15.0,
@@ -2030,7 +2030,7 @@
    "sector_etf": "XLI",
    "sector": "Industrials",
    "last": 231.49,
-   "rank_now": 1,
+   "rank_now": 2,
    "broker_now": 1.0,
    "vs_ema": 7.8,
    "to_target": 7.1,
@@ -2369,7 +2369,7 @@
    "sector_etf": "XLV",
    "sector": "Health Care",
    "last": 53.81,
-   "rank_now": 2,
+   "rank_now": 3,
    "broker_now": 1.87,
    "vs_ema": 9.0,
    "to_target": 8.2,
@@ -2486,7 +2486,9 @@
    "vs_ema": 3.4,
    "to_target": 19.3,
    "chg": 1.21,
-   "cost": 102.08
+   "cost": 102.08,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "TXN",
@@ -2507,7 +2509,9 @@
    "vs_ema": 3.1,
    "to_target": 15.8,
    "chg": 0.63,
-   "cost": 293.7
+   "cost": 293.7,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "URI",
@@ -2528,7 +2532,9 @@
    "vs_ema": 4.2,
    "to_target": 15.4,
    "chg": 2.46,
-   "cost": 1131.42
+   "cost": 1131.42,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
