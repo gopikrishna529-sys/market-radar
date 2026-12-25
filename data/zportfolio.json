@@ -2569,7 +2569,9 @@
    "vs_ema": 5.8,
    "to_target": 15.6,
    "chg": -2.13,
-   "cost": 22.5
+   "cost": 22.5,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "LB",
@@ -2590,7 +2592,9 @@
    "vs_ema": 7.2,
    "to_target": 14.3,
    "chg": 1.31,
-   "cost": 83.02
+   "cost": 83.02,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
