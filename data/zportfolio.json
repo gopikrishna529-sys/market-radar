@@ -2657,7 +2657,9 @@
    "vs_ema": 9.8,
    "to_target": 25.3,
    "chg": -1.0,
-   "cost": 73.25
+   "cost": 73.25,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
