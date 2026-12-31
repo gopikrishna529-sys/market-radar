@@ -71,7 +71,7 @@
    "signal_close": 75.86,
    "last": 81.19,
    "rank_now": 3,
-   "broker_now": 1.36,
+   "broker_now": 1.55,
    "sector_etf": "XLV",
    "sector": "Health Care",
    "vs_ema": 3.9,
@@ -503,11 +503,11 @@
    "signal_close": 26.44,
    "last": 32.55,
    "rank_now": 3,
-   "broker_now": null,
+   "broker_now": 1.38,
    "sector_etf": "XLK",
    "sector": "Technology",
    "vs_ema": 12.9,
-   "to_target": -0.7,
+   "to_target": 1.8,
    "chg": -2.08,
    "entry_date": "2026-11-27",
    "entry": 26.9535,
@@ -732,9 +732,9 @@
    "sector": "Technology",
    "last": 198.36,
    "rank_now": 3,
-   "broker_now": 1.84,
+   "broker_now": null,
    "vs_ema": 18.1,
-   "to_target": -4.3,
+   "to_target": -4.5,
    "chg": 5.28,
    "cost": 161.39,
    "shares": 1,
@@ -1585,7 +1585,7 @@
    "sector_etf": "XLRE",
    "sector": "Real Estate",
    "last": 64.67,
-   "rank_now": 1,
+   "rank_now": 2,
    "broker_now": 1.15,
    "vs_ema": 7.8,
    "to_target": 4.9,
@@ -2269,7 +2269,7 @@
    "rank_now": 2,
    "broker_now": 1.43,
    "vs_ema": 3.1,
-   "to_target": 18.8,
+   "to_target": 16.3,
    "chg": -0.68,
    "cost": 26.78,
    "shares": 1,
@@ -2491,7 +2491,7 @@
    "sector_etf": "XLY",
    "sector": "Consumer Discretionary",
    "last": 103.04,
-   "rank_now": 1,
+   "rank_now": 2,
    "broker_now": 1.06,
    "vs_ema": 3.8,
    "to_target": 18.2,
@@ -2692,7 +2692,9 @@
    "vs_ema": 4.6,
    "to_target": 10.4,
    "chg": -0.96,
-   "cost": 34.05
+   "cost": 34.05,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "PWR",
@@ -2713,7 +2715,9 @@
    "vs_ema": 6.3,
    "to_target": 17.5,
    "chg": 0.0,
-   "cost": 669.24
+   "cost": 669.24,
+   "shares": 1,
+   "sized": "shares"
   },
   {
    "ticker": "QMCO",
@@ -2734,7 +2738,9 @@
    "vs_ema": 28.1,
    "to_target": 23.4,
    "chg": 3.89,
-   "cost": 22.96
+   "cost": 22.96,
+   "shares": 1,
+   "sized": "shares"
   }
  ],
  "blocked": [
