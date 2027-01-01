@@ -260,6 +260,7 @@ AMAT,Applied Materials Inc,CS,XNAS
 AMBA,"Ambarella, Inc. Ordinary Shares",CS,XNAS
 AMBP,Ardagh Metal Packaging S.A.,CS,XNYS
 AMBQ,"Ambiq Micro, Inc.",CS,XNYS
+AMBX,"Ambros Therapeutics, Inc. Common Stock",CS,XNAS
 AMC,"AMC ENTERTAINMENT HOLDINGS, INC.",CS,XNYS
 AMCI,AMC Robotics Corporation Common Stock,CS,XNAS
 AMCR,Amcor plc Ordinary Shares,CS,XNYS
@@ -506,6 +507,7 @@ AXG,Solowin Holdings Class A Ordinary Share,CS,XNAS
 AXGN,"Axogen, Inc. Common Stock",CS,XNAS
 AXIL,"AXIL Brands, Inc.",CS,XASE
 AXIN,Axiom Intelligence Acquisition Corp 1 Class A Ordinary Shares,CS,XNAS
+AXMVV,"Axiom Solutions International, Inc. Common Stock When Issued",CS,XNAS
 AXNX,Axonex AI Group Limited Class A Ordinary Shares,CS,XNAS
 AXON,"Axon Enterprise, Inc. Common Stock",CS,XNAS
 AXP,American Express Company,CS,XNYS
@@ -1542,6 +1544,7 @@ EHGO,Eshallgo International Inc Class A Ordinary Shares,CS,XNAS
 EHLD,Euroholdings Ltd. Common Stock,CS,XNAS
 EHTH,"eHealth, Inc.",CS,XNAS
 EIG,"Employers Holdings, Inc.",CS,XNYS
+EIGQ,"EigenQ Holdings, Inc. Common Stock",CS,XNAS
 EIKN,"Eikon Therapeutics, Inc. Common Stock",CS,XNAS
 EIX,Edison International,CS,XNYS
 EJH,E-Home Household Service Holdings Limited Ordinary Shares,CS,XNAS
@@ -1718,7 +1721,6 @@ FBIO,"Fortress Biotech, Inc.",CS,XNAS
 FBIZ,"First Business Financial Services, Inc.",CS,XNAS
 FBK,FB Financial Corporation,CS,XNYS
 FBLA,"FB Bancorp, Inc. Common Stock",CS,XNAS
-FBLG,"FibroBiologics, Inc. Common Stock",CS,XNAS
 FBLL,Football Manager SPAC Inc. Class A ordinary shares,CS,XNAS
 FBNC,First Bancorp/NC,CS,XNAS
 FBP,First BanCorp.,CS,XNYS
@@ -1804,6 +1806,7 @@ FJET,"Starfighters Space, Inc.",CS,XASE
 FKWL,Franklin Wireless Corp. Common Stock,CS,XNAS
 FLD,"Fold Holdings, Inc. Class A Common Stock",CS,XNAS
 FLEX,Flex Ltd. Ordinary Shares,CS,XNAS
+FLEXV,Flex Ltd. Ex Distribution When Issued Ordinary Shares,CS,XNAS
 FLG,"Flagstar Bank, National Association",CS,XNYS
 FLGT,"Fulgent Genetics, Inc. Common Stock",CS,XNAS
 FLL,"Full House Resorts, Inc.",CS,XNAS
@@ -2043,6 +2046,7 @@ GLP,Global Partners LP,CS,XNYS
 GLPI,"Gaming and Leisure Properties, Inc.",CS,XNAS
 GLRE,"Greenlight Captial RE, LTD. Class A",CS,XNAS
 GLSI,"Greenwich LifeSciences, Inc.",CS,XNAS
+GLTK,GlobalTech Corporation Common Stock,CS,XNAS
 GLUE,"Monte Rosa Therapeutics, Inc. Common Stock",CS,XNAS
 GLW,Corning Incorporated,CS,XNYS
 GLXG,Galaxy Payroll Group Limited Class A Ordinary Shares,CS,XNAS
@@ -2260,7 +2264,6 @@ HOST,Host Digital Inc.,CS,XASE
 HOUR,"Hour Loop, Inc. Common Stock",CS,XNAS
 HOV,"Hovnanian Enterprises, Inc. Class A",CS,XNYS
 HOVR,New Horizon Aircraft Ltd. Class A Ordinary Share,CS,XNAS
-HOWL,"Werewolf Therapeutics, Inc. Common Stock",CS,XNAS
 HP,"Helmerich & Payne, Inc.",CS,XNYS
 HPAI,Helport AI Limited Ordinary Shares,CS,XNAS
 HPE,Hewlett Packard Enterprise Company,CS,XNYS
@@ -2288,11 +2291,11 @@ HST,"Host Hotels & Resorts, Inc.",CS,XNAS
 HSTM,HealthStream Inc,CS,XNAS
 HSY,The Hershey Company,CS,XNYS
 HTB,"HomeTrust Bancshares, Inc.",CS,XNYS
-HTCO,High-Trend International Group Class A Ordinary Shares,CS,XNAS
 HTCR,"Heartcore Enterprises, Inc. Common Stock",CS,XNAS
 HTFL,"Heartflow, Inc. Common Stock",CS,XNAS
 HTGC,"Hercules Capital, Inc.",CS,XNYS
 HTH,HILLTOP HOLDINGS INC.,CS,XNYS
+HTI,High-Trend International Group Class A Ordinary Shares,CS,XNAS
 HTLD,Heartland Express Inc,CS,XNAS
 HTLM,HomesToLife Ltd Ordinary Shares,CS,XNAS
 HTO,H2O America Common Stock,CS,XNAS
@@ -2593,6 +2596,7 @@ KBDC,"Kayne Anderson BDC, Inc.",CS,XNYS
 KBH,KB Home,CS,XNYS
 KBON,Karbon Capital Partners Corp. Class A Ordinary Shares,CS,XNAS
 KBR,"KBR, Inc.",CS,XNYS
+KBRw,"KBR, Inc.",CS,XNYS
 KBSX,FST Corp. Ordinary Shares,CS,XNAS
 KCHV,Kochav Defense Acquisition Corp. Class A Ordinary Shares,CS,XNAS
 KD,"Kyndryl Holdings, Inc.",CS,XNYS
@@ -2813,7 +2817,6 @@ LOAN,"Manhattan Bridge Capital, Inc",CS,XNAS
 LOAR,Loar Holdings Inc.,CS,XNYS
 LOB,"Live Oak Bancshares, Inc.",CS,XNYS
 LOBO,LOBO TECHNOLOGIES LTD. Class A Ordinary Shares,CS,XNAS
-LOCL,Local Bounti Corporation,CS,XNYS
 LOCO,"El Pollo Loco Holdings, Inc.",CS,XNAS
 LODE,Comstock Inc.,CS,XASE
 LOGI,Logitech International SA,CS,XNAS
@@ -2988,7 +2991,6 @@ MFA,"MFA Financial, Inc",CS,XNYS
 MFC,Manulife Financial Corp.,CS,XNYS
 MFI,mF International Limited Class A Ordinary Shares,CS,XNAS
 MFIC,MidCap Financial Investment Corporation Common Stock,CS,XNAS
-MFICL,MidCap Financial Investment Corporation 8.00% Notes due 2028,CS,XNAS
 MFIN,Medallion Financial Corp,CS,XNAS
 MFP,"Midera Food Processing, Inc. Common Stock",CS,XNAS
 MG,Mistras Group Inc.,CS,XNYS
@@ -3156,6 +3158,7 @@ MTUS,Metallus Inc.,CS,XNYS
 MTVA,MetaVia Inc. Common Stock,CS,XNAS
 MTW,"The Manitowoc Company, Inc.",CS,XNYS
 MTX,Minerals Technologies Inc,CS,XNYS
+MTXL,"Eos SENOLYTIX, Inc. Common Stock",CS,XNAS
 MTZ,"MasTec, Inc.",CS,XNYS
 MU,"Micron Technology, Inc.",CS,XNAS
 MUR,Murphy Oil Corp.,CS,XNYS
@@ -3342,7 +3345,6 @@ NSAI,NorthStrive Acquisition Corp I. Class A Ordinary Shares,CS,XNAS
 NSC,Norfolk Southern Corp.,CS,XNYS
 NSIT,Insight Enterprises Inc,CS,XNAS
 NSLR,Neostellar Capital Corp. Common Stock,CS,XNAS
-NSLRL,Neostellar Capital Corp. 6.00% Notes due 2026,CS,XNAS
 NSP,"Insperity, Inc",CS,XNYS
 NSPR,"InspireMD, Inc.",CS,XNAS
 NSRX,Nasus Pharma Ltd.,CS,XASE
@@ -3440,7 +3442,6 @@ OC,Owens Corning,CS,XNYS
 OCAC,Ocean Capital Acquisition Corporation,CS,XNYS
 OCC,Optical Cable Corp.,CS,XNAS
 OCCI,"OFS Credit Company, Inc. Common Stock",CS,XNAS
-OCCIN,"OFS Credit Company, Inc. 5.25% Series E Term Preferred Stock Due 2026",CS,XNAS
 OCFC,OceanFirst Financial Corp,CS,XNAS
 OCG,Oriental Culture Holding LTD Ordinary Shares,CS,XNAS
 OCGN,"Ocugen, Inc. Common Stock",CS,XNAS
@@ -3863,7 +3864,6 @@ PTON,"Peloton Interactive, Inc. Class A Common Stock",CS,XNAS
 PTOR,Praetorian Acquisition Corp. Class A Ordinary Shares,CS,XNAS
 PTRN,Pattern Group Inc. Series A Common Stock,CS,XNAS
 PUBM,"PubMatic, Inc. Class A Common Stock",CS,XNAS
-PULM,"Pulmatrix, Inc. Common Stock",CS,XNAS
 PUMP,ProPetro Holding Corp.,CS,XNYS
 PURR,Hyperliquid Strategies Inc Common Stock,CS,XNAS
 PUSA,Powerus Corporation Common Stock,CS,XNAS
@@ -4024,7 +4024,6 @@ RICK,"RCI Hospitality Holdings, Inc.",CS,XNAS
 RIG,Transocean LTD.,CS,XNYS
 RIGL,Rigel Pharmaceuticals Inc. (New),CS,XNAS
 RILY,"BRC Group Holdings, Inc. Common Stock",CS,XNAS
-RILYG,"BRC Group Holdings, Inc. 5.00% Senior Notes due 2026",CS,XNAS
 RILYL,"BRC Group Holdings, Inc. Depositary Shares each representing 1/1000th in a share of 7.375% Series B Cumulative Perpetual Preferred Stock, par value $0.0001",CS,XNAS
 RILYT,"BRC Group Holdings, Inc. 6.00% Senior Notes Due 2028",CS,XNAS
 RILYZ,"BRC Group Holdings, Inc. 5.25% Senior Notes due 2028",CS,XNAS
@@ -4120,7 +4119,6 @@ RVSN,Rail Vision Ltd. Ordinary Share,CS,XNAS
 RVTY,"Revvity, Inc.",CS,XNYS
 RWAY,Runway Growth Finance Corp. Common Stock,CS,XNAS
 RWAYI,Runway Growth Finance Corp. 7.25% Notes due 2031,CS,XNAS
-RWAYL,Runway Growth Finance Corp. 7.50% Notes due 2027,CS,XNAS
 RWAYM,Runway Growth Finance Corp. 7.75% Notes Due 2031,CS,XNAS
 RWT,"Redwood Trust, Inc.",CS,XNYS
 RXO,"RXO, Inc.",CS,XNYS
@@ -4306,7 +4304,7 @@ SKYW,Skywest Inc,CS,XNAS
 SKYX,SKYX Platforms Corp. Common Stock,CS,XNAS
 SLAB,Silicon Laboratories Inc,CS,XNAS
 SLB,SLB Limited,CS,XNYS
-SLBT,SL Science Holding Limited Ordinary Shares,CS,XNAS
+SLBT,SL Science Holding Limited Class A Ordinary Shares,CS,XNAS
 SLDB,Solid Biosciences Inc. Common Stock,CS,XNAS
 SLDE,"Slide Insurance Holdings, Inc. Common Stock",CS,XNAS
 SLDP,"Solid Power, Inc. Class A Common Stock",CS,XNAS
@@ -4346,7 +4344,6 @@ SMR,NuScale Power Corporation,CS,XNYS
 SMRT,"SmartRent, Inc.",CS,XNYS
 SMSI,Smith Micro Software Inc,CS,XNAS
 SMTC,Semtech Corp,CS,XNAS
-SMTI,Sanara MedTech Inc. Common Stock,CS,XNAS
 SMTK,"SmartKem, Inc. Common Stock",CS,XNAS
 SMWB,Similarweb Ltd.,CS,XNYS
 SMX,SMX (Security Matters) Public Limited Company Ordinary Shares,CS,XNAS
@@ -4508,7 +4505,6 @@ SUPN,"Supernus, Inc. Common Stock",CS,XNAS
 SUPX,SuperX AI Technology Limited Ordinary Shares,CS,XNAS
 SURG,"SurgePays, Inc. Common Stock",CS,XNAS
 SVA,"Sinovac Biotech, Ltd",CS,XNAS
-SVAQ,Silicon Valley Acquisition Corp. Class A Ordinary Shares,CS,XNAS
 SVC,Service Properties Trust Common Stock,CS,XNAS
 SVCC,Stellar V Capital Corp. Class A Ordinary Shares,CS,XNAS
 SVCO,"Silvaco Group, Inc. Common Stock",CS,XNAS
@@ -4801,6 +4797,7 @@ TY,TRI-Continental Corporation,CS,XNYS
 TYGO,"Tigo Energy, Inc. Common Stock",CS,XNAS
 TYL,"Tyler Technologies, Inc.",CS,XNYS
 TYRA,"Tyra Biosciences, Inc. Common Stock",CS,XNAS
+TZICw,"Trinzic, Inc.",CS,XNYS
 TZOO,Travelzoo Common Stock,CS,XNAS
 U,Unity Software Inc.,CS,XNYS
 UA,"Under Armour, Inc. Class C Common Stock, $0.0003 1/3 par value",CS,XNYS
@@ -4859,7 +4856,6 @@ UP,Wheels Up Experience Inc.,CS,XNYS
 UPB,"Upstream Bio, Inc. Common Stock",CS,XNAS
 UPBD,"Upbound Group, Inc. Common Stock",CS,XNAS
 UPC,Universe Pharmaceuticals Inc. Class A Ordinary Shares,CS,XNAS
-UPLD,"Upland Software, Inc.",CS,XNAS
 UPS,"United Parcel Service, Inc. Class B",CS,XNYS
 UPST,"Upstart Holdings, Inc. Common stock",CS,XNAS
 UPWK,Upwork Inc. Common Stock,CS,XNAS
@@ -4987,7 +4983,6 @@ VRCA,Verrica Pharmaceuticals Inc. Common Stock,CS,XNAS
 VRDN,"Viridian Therapeutics, Inc. Common Stock",CS,XNAS
 VREX,Varex Imaging Corporation Common Stock,CS,XNAS
 VRM,"Vroom, Inc. Common Stock",CS,XNAS
-VRNS,"Varonis Systems, Inc.",CS,XNAS
 VRRM,Verra Mobility Corporation Class A Common Stock,CS,XNAS
 VRSA,Versa Bancorp Common Stock,CS,XNAS
 VRSK,"Verisk Analytics, Inc. Common Stock",CS,XNAS
@@ -5353,7 +5348,6 @@ CMMB,Chemomab Therapeutics Ltd. American Depositary Share,ADRC,XNAS
 CMPS,COMPASS Pathways Plc American Depository Shares,ADRC,XNAS
 CNF,"CNFinance Holdings Limited American Depositary Shares, each representing two hundred (200) Ordinary Shares",ADRC,XNYS
 COE,"51Talk Online Education Group American Depositary Shares, each representing sixty (60) Class A Ordinary Shares",ADRC,XASE
-CPAC,CEMENTOS PACASMAYO S.A.A.,ADRC,XNYS
 CRESY,Cresud SA,ADRC,XNAS
 CUVL,Clinuvel Pharmaceuticals Limited American Depositary Shares,ADRC,XNAS
 CX,Cemex S.A.B. de C.V.,ADRC,XNYS
@@ -5790,6 +5784,7 @@ AIBF,iShares Future AI Beneficiaries ETF,ETF,ARCX
 AIBN,Defiance AI Infrastructure Bond ETF,ETF,ARCX
 AIBU,Direxion Daily AI and Big Data Bull 2X ETF,ETF,ARCX
 AICH,China AI ETF,ETF,XNAS
+AIDI,Aligned Pathway International Equity Strategy ETF,ETF,ARCX
 AIED,Defiance LLM Catalyst Momentum ETF,ETF,ARCX
 AIEQ,Amplify AI Powered Equity ETF,ETF,ARCX
 AIFD,TCW Artificial Intelligence ETF,ETF,XNAS
@@ -5814,7 +5809,6 @@ AIVL,WisdomTree U.S. AI Enhanced Value Fund,ETF,ARCX
 AIX,Defiance US 100 Tech AI Moat ETF,ETF,XNAS
 AJAN,Innovator Equity Defined Protection ETF - 2 Yr to January 2028,ETF,BATS
 AJUL,Innovator Equity Defined Protection ETF - 2 Yr to July 2028,ETF,BATS
-AKAF,The Frontier Economic Fund,ETF,XNYS
 AKAL,T-REX 2X Long AKAM Daily Target ETF,ETF,BATS
 AKRE,Akre Focus ETF,ETF,ARCX
 ALA,Corgi ALAB 2x Daily ETF,ETF,BATS
@@ -5921,6 +5915,7 @@ ARKD,ARK DIET Q1 Buffer ETF,ETF,BATS
 ARKE,ARK DIET Q3 Buffer ETF,ETF,BATS
 ARKF,ARK Blockchain & Fintech Innovation ETF,ETF,BATS
 ARKG,ARK Genomic Revolution ETF,ETF,BATS
+ARKH,ARK Biotech Innovation ETF,ETF,BATS
 ARKI,ARK DIET Q2 Buffer ETF,ETF,BATS
 ARKK,ARK Innovation ETF,ETF,BATS
 ARKQ,ARK Autonomous Technology & Robotics ETF,ETF,BATS
@@ -5974,6 +5969,8 @@ AUGU,AllianzIM U.S. Equity Buffer15 Uncapped Aug ETF,ETF,BATS
 AUGW,AllianzIM U.S. Equity Buffer20 Aug ETF,ETF,BATS
 AUGZ,TrueShares Structured Outcome (August) ETF,ETF,BATS
 AUMI,Themes Gold Miners ETF,ETF,XNAS
+AUSB,Aligned Pathway U.S. Bond Strategy ETF,ETF,ARCX
+AUSE,Aligned Pathway U.S. Equity Strategy ETF,ETF,ARCX
 AUSF,Global X Adaptive U.S. Factor ETF,ETF,ARCX
 AUSM,Allspring Ultra Short Municipal ETF,ETF,ARCX
 AV,Corgi Aerospace & Commercial Aviation ETF,ETF,BATS
@@ -6402,6 +6399,7 @@ CATH,Global X S&P 500 Catholic Values ETF,ETF,XNAS
 CAUG,Corgi U.S. Equities 15% Structured Buffer ETF - August Series,ETF,BATS
 CAV,VanEck California 0-5 Year Muni Ladder ETF,ETF,BATS
 CAYN,Calamos Least-Of Autocallable Income ETF,ETF,ARCX
+CBIF,Manning & Napier Callodine BDC Income ETF,ETF,ARCX
 CBIL,Corgi 3-12 Month T-Bill ETF,ETF,BATS
 CBLS,Clough Hedged Equity ETF,ETF,ARCX
 CBOA,Calamos Bitcoin Structured Alt Protection ETF - April,ETF,BATS
@@ -6761,7 +6759,6 @@ DECW,AllianzIM U.S. Equity Buffer20 Dec ETF,ETF,BATS
 DECZ,TrueShares Structured Outcome (December) ETF,ETF,BATS
 DEED,First Trust Securitized Plus ETF,ETF,ARCX
 DEEF,Xtrackers FTSE Developed ex US Multifactor ETF,ETF,ARCX
-DEEP,Acquirers Small and Micro Deep Value ETF,ETF,ARCX
 DEFR,Aptus Deferred Income ETF,ETF,BATS
 DEHP,Dimensional Emerging Markets High Profitability ETF,ETF,ARCX
 DEM,WisdomTree Emerging Markets High Dividend Fund,ETF,ARCX
@@ -7644,7 +7641,7 @@ GDEC,FT Vest U.S. Equity Moderate Buffer ETF - December,ETF,BATS
 GDIV,Harbor Dividend Growth Leaders ETF,ETF,XNYS
 GDMA,Gadsden Dynamic Multi-Asset ETF,ETF,BATS
 GDMN,WisdomTree Efficient Gold Plus Gold Miners Strategy Fund,ETF,BATS
-GDOC,Goldman Sachs Future Health Care Equity ETF,ETF,ARCX
+GDOC,Goldman Sachs Health Care Opportunities ETF,ETF,ARCX
 GDT,WisdomTree Efficient TIPS Plus Gold Fund,ETF,BATS
 GDX,VanEck Gold Miners ETF,ETF,ARCX
 GDXJ,VanEck Junior Gold Miners ETF,ETF,ARCX
@@ -7792,7 +7789,7 @@ GSVF,Guidestone Funds Value Equity Index ETF,ETF,ARCX
 GSWO,Goldman Sachs ActiveBeta World Equity ETF,ETF,BATS
 GSXF,Guidestone Funds International Equity Index ETF,ETF,ARCX
 GSY,Invesco Ultra Short Duration ETF,ETF,ARCX
-GTEK,Goldman Sachs Future Tech Leaders Equity ETF,ETF,ARCX
+GTEK,Goldman Sachs Global Tech Innovation ETF,ETF,ARCX
 GTIP,Goldman Sachs Access Inflation Protected USD Bond ETF,ETF,BATS
 GTND,Goaltender ETF,ETF,ARCX
 GTO,Invesco Total Return Bond ETF,ETF,ARCX
@@ -7813,7 +7810,7 @@ GVAL,Cambria Global Value ETF,ETF,BATS
 GVI,iShares Intermediate Government/Credit Bond ETF,ETF,BATS
 GVIP,Goldman Sachs Hedge Industry VIP ETF,ETF,ARCX
 GVLE,Goldman Sachs Value Opportunities ETF,ETF,XNAS
-GVLU,Gotham 1000 Value ETF,ETF,ARCX
+GVLU,Gotham 1000 ETF,ETF,ARCX
 GVUS,Goldman Sachs MarketBeta Russell 1000 Value Equity ETF,ETF,
 GWTT,Northern Trust US Gigawatt ETF,ETF,XNAS
 GWX,State Street SPDR S&P International Small Cap ETF,ETF,ARCX
@@ -9855,7 +9852,6 @@ RSSL,Global X Russell 2000 ETF,ETF,ARCX
 RSST,Return Stacked U.S. Stocks & Managed Futures ETF,ETF,BATS
 RSSX,Return Stacked U.S. Stocks & Gold/Bitcoin ETF,ETF,BATS
 RSSY,Return Stacked U.S. Stocks & Futures Yield ETF,ETF,BATS
-RTAI,Rareview Tax Advantaged Income ETF,ETF,BATS
 RTH,VanEck Retail ETF,ETF,XNAS
 RTHY,F/m Long-Term Treasury Inflation-Protected Security (TIPS) ETF,ETF,XNAS
 RTOO,VistaShares Robotics Supercycle ETF,ETF,ARCX
@@ -10194,6 +10190,7 @@ SPCU,Defiance Daily Target 2X Long SPCX ETF,ETF,BATS
 SPD,Simplify US Equity PLUS Downside Convexity ETF,ETF,ARCX
 SPDF,Defender Risk Adaptive 500 ETF,ETF,BATS
 SPDG,State Street SPDR Portfolio S&P Sector Neutral Dividend ETF,ETF,ARCX
+SPDI,SP Funds Equity Income ETF,ETF,ARCX
 SPDN,Direxion Daily S&P 500 Bear 1X ETF,ETF,ARCX
 SPDV,AAM S&P 500 High Dividend Value ETF,ETF,ARCX
 SPDW,State Street SPDR Portfolio Developed World ex-US ETF,ETF,ARCX
@@ -10230,6 +10227,7 @@ SPTM,State Street SPDR Portfolio S&P 1500 Composite Stock Market ETF,ETF,ARCX
 SPTS,State Street SPDR Portfolio Short Term Treasury Index ETF,ETF,ARCX
 SPTU,State Street SPDR Portfolio Ultra Short TBill Index ETF,ETF,ARCX
 SPUC,Simplify US Equity Income ETF,ETF,ARCX
+SPUR,SP Funds S&P U.S. Small Cap ETF,ETF,ARCX
 SPUS,SP Funds S&P 500 Sharia  ETF,ETF,ARCX
 SPUT,Innovator Equity Premium Income - Daily PutWrite ETF,ETF,ARCX
 SPUU,Direxion Daily S&P 500 Bull 2X ETF,ETF,ARCX
@@ -10359,6 +10357,7 @@ TAXS,Northern Trust Short-Term Tax-Exempt Bond ETF,ETF,XNAS
 TAXT,Northern Trust Tax-Exempt Bond ETF,ETF,XNAS
 TAXX,BondBloxx IR+M Tax Aware Short Duration ETF,ETF,ARCX
 TBF,ProShares Short 20+ Year Treasury ETF,ETF,ARCX
+TBFB,The Brinsmere Fund - Balanced ETF,ETF,ARCX
 TBFC,The Brinsmere Fund  Conservative ETF,ETF,ARCX
 TBFG,The Brinsmere Fund  Growth ETF,ETF,ARCX
 TBG,TBG Dividend Focus ETF,ETF,ARCX
@@ -10808,7 +10807,6 @@ VBCJ,Vanguard Target Maturity 2036 Corporate Bond ETF,ETF,XNAS
 VBIL,Vanguard 0-3 Month Treasury Bill ETF,ETF,XNAS
 VBK,Vanguard Morningstar Small-Cap Growth ETF,ETF,ARCX
 VBNB,VanEck BNB ETF Common Shares of Beneficial Interest,ETF,XNAS
-VBND,Vident U.S. Bond Strategy ETF,ETF,ARCX
 VBR,Vanguard Morningstar Small-Cap Value ETF,ETF,ARCX
 VCEB,Vanguard ESG U.S. Corporate Bond ETF,ETF,BATS
 VCHY,Vanguard U.S. High-Yield Corporate Bond Index ETF,ETF,BATS
@@ -10861,7 +10859,6 @@ VGUS,Vanguard Ultra-Short Treasury ETF,ETF,XNAS
 VGVT,Vanguard Government Securities Active ETF,ETF,ARCX
 VHT,Vanguard Health Care ETF,ETF,ARCX
 VIAG,Leverage Shares 2X Long VIAV Daily ETF,ETF,BATS
-VIDI,Vident International Equity Strategy,ETF,ARCX
 VIG,Vanguard Dividend Appreciation ETF,ETF,ARCX
 VIGI,Vanguard International Dividend Appreciation ETF,ETF,XNAS
 VIOG,Vanguard S&P Small-Cap 600 Growth ETF,ETF,ARCX
@@ -10940,7 +10937,6 @@ VTWV,Vanguard Russell 2000 Value ETF,ETF,XNAS
 VUG,Vanguard Morningstar Growth ETF,ETF,ARCX
 VUS,Virtus US Dividend ETF,ETF,ARCX
 VUSB,Vanguard Ultra-Short Bond ETF,ETF,BATS
-VUSE,Vident U.S. Equity Strategy ETF,ETF,ARCX
 VUSG,Vanguard Wellington U.S. Growth Active ETF,ETF,BATS
 VUSI,Voya Ultra Short Income ETF,ETF,ARCX
 VUSM,Vanguard U.S. Small-Mid Cap Active ETF,ETF,ARCX
